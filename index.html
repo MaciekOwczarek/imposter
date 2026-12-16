@@ -4,11 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#14213a">
-<title>Kto jest imposterem? Osjaków 2026</title>
-<meta name="claude:search" content="Polska gra imprezowa Kto jest imposterem: wszyscy dostają to samo tajne słowo, a imposter tylko podpowiedź i musi blefować. Można grać na jednym telefonie podawanym z rąk do rąk albo hostować grę, do której inni dołączają na swoich telefonach. Host ustawia liczbę imposterów lub losowy przedział, słowo, podpowiedź i opcjonalnie widoczną kategorię. Świąteczna edycja Osjaków 2026 z kolorowymi kreskówkowymi ilustracjami: zimowa wioska, karty z ozdobnymi ramkami i scena odkrycia impostera, w stylu gry towarzyskiej, podobnej do Spyfall lub Undercover.">
-<meta name="description" content="Świąteczna gra imprezowa: wszyscy znają tajne słowo, oprócz impostera. Osjaków 2026.">
+<title>Kto jest imposterem? · Osjaków 2026</title>
+<meta name="description" content="Świąteczna gra imprezowa / Christmas party game: wszyscy znają tajne słowo, oprócz impostera. Osjaków 2026.">
 <meta property="og:title" content="Kto jest imposterem? · Osjaków 2026">
-<meta property="og:description" content="Świąteczna gra imprezowa na jednym telefonie. Wszyscy znają tajne słowo, oprócz impostera!">
+<meta property="og:description" content="Świąteczna gra imprezowa · Christmas party game. PL / EN">
 <meta property="og:type" content="website">
 <meta property="og:image" content="img/og.jpg">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -21,6 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+
 :root{color-scheme:light dark;--bg:light-dark(#f7efe9,#140d1c);--sf:light-dark(#ffffff,#21162d);--sf2:light-dark(#efe3dc,#2c1f3b);--ink:light-dark(#1b1022,#f6ecf2);--mut:light-dark(#6d5a6f,#b9a6bd);--red:#e8384f;--gold:light-dark(#b8860b,#f2c14e);--line:light-dark(#e2d3cc,#3a2a4a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -38,14 +38,9 @@ html{-webkit-text-size-adjust:100%}body{touch-action:manipulation;-webkit-tap-hi
 img{max-width:100%}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-#goHost,#goJoin,#roomNote{display:none!important}
 main{padding-top:max(16px,env(safe-area-inset-top))}
-</style>
-</head>
-<body>
-<main>
 
-<style>
+
 .hero{position:relative;border-radius:24px;background:linear-gradient(170deg,#0f2a3d,#14213a 45%,#1a1028);color:#f6ecf2;padding:22px 20px 0;overflow:hidden}
 .hero>*{position:relative}
 .hero h1{font-size:clamp(32px,9vw,48px)}
@@ -60,24 +55,8 @@ main{padding-top:max(16px,env(safe-area-inset-top))}
 .menu small{font-weight:400;color:var(--mut);font-size:13px;display:block}
 .menu .pri small{color:#ffe0e4}
 .note{font-size:13px;color:var(--mut);margin:12px 2px 0}
-</style>
-<section data-view="home">
-  <div class="hero">
-    <div class="snow" aria-hidden="true"></div>
-    <div class="badge">Osjaków 2026</div>
-    <h1>Kto jest <em>imposterem?</em></h1>
-    <p>Świąteczna edycja. Wszyscy znają tajne słowo, oprócz jednej osoby. Mówcie skojarzenia, blefujcie i głosujcie.</p>
-    <img class="art" src="img/hero.jpg" width="1152" height="864" alt="Zimowa wioska nocą: grupa przyjaciół w czapkach Mikołaja i rogach renifera, a w środku zamaskowany imposter w czerwonym kapturze">
-  </div>
-  <div class="menu">
-    <button class="pri" id="goSingle"><span>Zagraj<small>Jeden telefon, podawany z rąk do rąk</small></span><span>→</span></button>
-    <button id="goHost" disabled><span>Hostuj grę<small id="hostSub">Łączenie…</small></span><span>→</span></button>
-    <button id="goJoin" disabled><span>Dołącz na swoim telefonie<small id="joinSub">Łączenie…</small></span><span>→</span></button>
-  </div>
-  <p class="note" id="roomNote">Tryb na wielu telefonach działa dla osób, którym udostępnisz tę stronę i które są zalogowane w Claude. Na imprezę bez kont najlepiej działa tryb jednego telefonu.</p>
-</section>
 
-<style>
+
 .top{display:flex;align-items:center;gap:10px;margin:4px 0 16px}
 .top h2{font-size:24px;flex:1}
 .back{min-height:44px;padding:0 14px;background:transparent;border:1.5px solid var(--line)}
@@ -104,65 +83,8 @@ main{padding-top:max(16px,env(safe-area-inset-top))}
 .lobby li span{color:var(--mut);font-size:13px}
 .warn{color:var(--red);font-size:14px;margin:8px 0 0}
 .start{width:100%;min-height:58px;font-size:18px;margin-top:6px}
-</style>
-<section data-view="setup" hidden>
-  <div class="top"><button class="back" data-back>←</button><h2 id="setupTitle">Ustawienia</h2></div>
 
-  <div class="box" id="namesBox">
-    <h3>Gracze</h3>
-    <div class="names" id="names"></div>
-    <form class="row" id="addForm" style="margin-top:8px;flex-wrap:nowrap"><input type="text" id="newName" placeholder="Imię gracza" maxlength="20" autocomplete="off"><button type="submit" style="flex:none">Dodaj</button></form>
-  </div>
 
-  <div class="box" id="lobbyBox" hidden>
-    <img class="pic" src="img/lobby.jpg" width="1024" height="1024" alt="" style="margin-bottom:14px;max-height:220px;object-fit:cover">
-    <h3>Lobby <span id="lobbyCount" style="color:var(--mut);font-weight:500"></span></h3>
-    <label class="tog"><input type="checkbox" id="hostPlays"> Ja (host) też gram</label>
-    <div class="row" style="margin-bottom:10px;flex-wrap:nowrap"><input type="text" id="hostNick" placeholder="Twój nick" maxlength="20"></div>
-    <ul class="lobby" id="lobby"></ul>
-    <p class="note" id="lobbyHint">Udostępnij tę stronę znajomym (przycisk Share u góry). Niech otworzą ją na telefonach i wybiorą „Dołącz”.</p>
-  </div>
-
-  <div class="box">
-    <h3>Imposterzy</h3>
-    <div class="seg" id="impSeg"><button data-v="fixed">Stała liczba</button><button data-v="range">Losowo z przedziału</button></div>
-    <div class="row" id="impFixed"><span class="lbl">Liczba imposterów</span><div class="step" data-key="imp"><button type="button" data-d="-1">−</button><output></output><button type="button" data-d="1">+</button></div></div>
-    <div id="impRange">
-      <div class="row" style="margin-bottom:8px"><span class="lbl">Minimum</span><div class="step" data-key="min"><button type="button" data-d="-1">−</button><output></output><button type="button" data-d="1">+</button></div></div>
-      <div class="row"><span class="lbl">Maksimum</span><div class="step" data-key="max"><button type="button" data-d="-1">−</button><output></output><button type="button" data-d="1">+</button></div></div>
-      <p class="note">Nikt nie wie, ilu jest imposterów. Minimum 0 oznacza, że czasem nie ma żadnego.</p>
-    </div>
-  </div>
-
-  <div class="box">
-    <h3>Słowo</h3>
-    <div class="seg" id="wordSeg"><button data-v="bank">Losowe z kategorii</button><button data-v="custom">Własne słowo</button></div>
-    <div class="row" id="catTools" style="margin-bottom:10px"><button type="button" class="ghost" id="catAll" style="min-height:40px;font-size:14px">Zaznacz wszystkie</button><button type="button" class="ghost" id="catNone" style="min-height:40px;font-size:14px">Odznacz</button><span class="note" id="catCount" style="margin:0"></span></div>
-    <div class="chips" id="cats"></div>
-    <div id="wordCustom"><input type="text" id="word" placeholder="np. Zakopane" maxlength="40" autocomplete="off"><p class="note">Słowo zobaczą wszyscy oprócz imposterów. Nie pokazuj ekranu innym.</p></div>
-    <label class="tog" style="margin:14px 0 0"><input type="checkbox" id="catOn"> Pokaż kategorię na kartach (wszystkim, także imposterom)</label>
-    <input type="text" id="customCat" placeholder="Kategoria, np. Miasta" maxlength="30" autocomplete="off" style="margin-top:10px">
-  </div>
-
-  <div class="box">
-    <h3>Podpowiedź dla impostera</h3>
-    <label class="tog"><input type="checkbox" id="hintOn"> Imposter dostaje podpowiedź</label>
-    <div id="hintWrap">
-      <div class="seg" id="hintSeg"><button data-v="bank">Automatyczna</button><button data-v="custom">Własna</button></div>
-      <input type="text" id="hint" placeholder="np. góry" maxlength="40" autocomplete="off">
-    </div>
-  </div>
-
-  <div class="box">
-    <h3>Czas na dyskusję</h3>
-    <div class="row"><span class="lbl">Minuty (0 = bez limitu)</span><div class="step" data-key="minutes"><button type="button" data-d="-1">−</button><output></output><button type="button" data-d="1">+</button></div></div>
-  </div>
-
-  <p class="warn" id="setupWarn"></p>
-  <button class="pri start" id="startBtn">Rozdaj karty</button>
-</section>
-
-<style>
 .pass{text-align:center;padding-top:8px}
 .pass .who{font-size:clamp(34px,10vw,52px);margin:6px 0 18px;overflow-wrap:anywhere}
 .pass .cnt{color:var(--mut);font-size:14px}
@@ -180,18 +102,8 @@ main{padding-top:max(16px,env(safe-area-inset-top))}
 .card .ct{display:inline-block;background:#ffffff22;border-radius:999px;padding:6px 14px;font-size:15px;margin-bottom:16px}
 .card .s{margin-top:14px;font-size:16px;opacity:.9}
 .acts{display:grid;gap:10px;margin-top:16px}
-</style>
-<section data-view="pass" hidden>
-  <div class="top"><button class="back" data-back="setup">←</button><h2>Rozdawanie</h2></div>
-  <div class="pass">
-    <div class="cnt" id="passCnt"></div>
-    <div class="big who" id="passWho"></div>
-    <button class="card" id="passCard" aria-live="polite"></button>
-    <div class="acts"><button class="pri" id="passNext" disabled>Ukryj i podaj dalej</button></div>
-  </div>
-</section>
 
-<style>
+
 .disc{text-align:center}
 .disc .k{color:var(--mut);font-size:14px}
 .disc .starter{font-size:clamp(30px,9vw,46px);margin:6px 0 20px;overflow-wrap:anywhere}
@@ -202,80 +114,21 @@ main{padding-top:max(16px,env(safe-area-inset-top))}
 .rules{text-align:start;font-size:15px;color:var(--mut);margin:16px 0 0;padding-left:20px}
 .mycard{margin-bottom:16px}
 .mycard .card{max-width:300px}
-</style>
-<section data-view="disc" hidden>
-  <div class="top"><button class="back" data-back="setup">←</button><h2>Dyskusja</h2></div>
-  <div class="mycard" id="hostCardWrap" hidden><button class="card" id="hostCard"></button></div>
-  <div class="disc">
-    <div class="k">Pierwsze skojarzenie mówi</div>
-    <div class="big starter" id="starter"></div>
-    <div id="clockWrap"><div class="clock" id="clock">0:00</div><div class="bar"><i id="barFill"></i></div></div>
-    <div class="acts">
-      <div class="row" style="flex-wrap:nowrap"><button style="flex:1" id="clockBtn">Start czasu</button><button class="ghost" style="flex:1" id="clockReset">Od nowa</button></div>
-      <button class="pri" id="revealBtn">Pokaż imposterów</button>
-    </div>
-    <ol class="rules">
-      <li>Po kolei każdy mówi jedno słowo kojarzące się z tajnym słowem.</li>
-      <li>Imposter nie zna słowa, więc musi zgadywać i blefować.</li>
-      <li>Po 1–2 rundach głosujecie, kto jest imposterem.</li>
-      <li>Złapany imposter może jeszcze wygrać, jeśli zgadnie słowo.</li>
-    </ol>
-  </div>
-</section>
 
-<style>
+
 .rev{text-align:center}
 .rev .k{color:var(--mut);font-size:14px;margin-top:14px}
 .imps{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:12px 0 8px}
 .imps span{background:var(--red);color:#fff;border-radius:999px;padding:10px 18px;font-weight:700;font-size:18px}
 .pic{display:block;width:100%;height:auto;border-radius:22px;box-shadow:0 10px 30px #0004;margin-bottom:6px}
 .rev .word{font-size:clamp(30px,9vw,46px);margin:8px 0;overflow-wrap:anywhere}
-</style>
-<section data-view="reveal" hidden>
-  <div class="top"><button class="back" data-back="home">←</button><h2>Odkrycie</h2></div>
-  <div class="rev">
-    <img class="pic" src="img/reveal.jpg" width="1024" height="1024" alt="Imposter złapany: przyjaciele wskazują na niego palcami i się śmieją, a jemu zsuwa się maska">
-    <div class="k" id="revImpK">Imposterzy</div>
-    <div class="imps" id="revImps"></div>
-    <div class="k">Tajne słowo</div>
-    <div class="big word" id="revWord"></div>
-    <div class="k" id="revHint"></div>
-    <div class="acts" id="revActs"><button class="pri" id="againBtn">Nowa runda</button><button class="ghost" id="toSetup">Zmień ustawienia</button></div>
-    <p class="note" id="revWait" hidden>Czekaj, aż host zacznie nową rundę.</p>
-  </div>
-</section>
 
-<style>
+
 .wait{text-align:center;padding:0 0 20px}
 .pulse{width:72px;height:72px;border-radius:50%;background:var(--red);margin:0 auto 20px;animation:p 1.6s ease-in-out infinite}
 @keyframes p{50%{transform:scale(.82);opacity:.6}}
-</style>
-<section data-view="join" hidden>
-  <div class="top"><button class="back" data-back="home">←</button><h2>Dołącz do gry</h2></div>
-  <form id="joinForm" class="box">
-    <h3>Twój nick</h3>
-    <input type="text" id="nick" maxlength="20" placeholder="np. Kasia" autocomplete="off" required>
-    <button class="pri start" type="submit" style="margin-top:12px">Dołącz</button>
-  </form>
-  <div id="joinWait" class="wait" hidden>
-    <img class="pic" src="img/lobby.jpg" width="1024" height="1024" alt="Przyjaciele przy kominku z telefonami i kakao czekają na start gry" style="margin-bottom:18px">
-    <h2 style="font-size:22px" id="joinMsg">Jesteś w lobby</h2>
-    <p class="note" id="joinSub2">Czekaj, aż host rozda karty.</p>
-  </div>
-</section>
-
-<section data-view="pcard" hidden>
-  <div class="top"><button class="back" data-back="join">←</button><h2>Twoja karta</h2></div>
-  <button class="card" id="pCard"></button>
-  <div class="disc" style="margin-top:18px">
-    <div class="k">Pierwsze skojarzenie mówi</div>
-    <div class="big starter" id="pStarter"></div>
-    <p class="note">Dotknij karty, aby ją odkryć lub schować. Host zdecyduje, kiedy pokazać imposterów.</p>
-  </div>
-</section>
 
 
-<style>
 /* sizing for phones and tablets */
 .card{container-type:inline-size}
 .card .k,.card .ct{font-size:clamp(12px,4.2cqi,18px)}
@@ -328,8 +181,259 @@ main{padding-top:max(16px,env(safe-area-inset-top))}
   .card{width:calc((100vh - 110px) * .728);width:calc((100dvh - 110px) * .728);min-width:200px;padding:13% 11%}
   .top{margin-bottom:8px}
 }
+
+.langsw{display:inline-flex;gap:2px;background:#0b1428aa;border-radius:999px;padding:3px;float:right;position:relative;z-index:2}
+.langsw button{min-height:36px;padding:0 12px;border-radius:999px;background:transparent;color:#cfd8ea;font-size:14px}
+.langsw button[aria-pressed=true]{background:#f2c14e;color:#1a1020}
+.langsw.dark{float:none;background:var(--sf2)}.langsw.dark button{color:var(--ink)}.langsw.dark button[aria-pressed=true]{color:#1a1020}
+.roombox{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center}
+.qr{width:132px;height:132px;background:#fff;border-radius:14px;padding:4px}
+.qr:empty{background:var(--sf2)}
+.qr svg{display:block;width:100%;height:100%}
+.roominfo .k{font-size:13px;color:var(--mut)}
+.code{font-family:Unbounded,sans-serif;font-weight:800;font-size:clamp(30px,9vw,44px);letter-spacing:.08em;line-height:1.1}
+.link{font-size:12px;color:var(--mut);margin-top:6px;overflow-wrap:anywhere}
+.sm{min-height:40px;font-size:14px}
+.codein{font-family:Unbounded,sans-serif;font-size:26px!important;letter-spacing:.2em;text-transform:uppercase;text-align:center}
+.lobby li{align-items:center}
+.lobby .nm{color:var(--ink);font-size:16px;font-weight:600}
+.lobby .kick{min-height:36px;width:40px;padding:0;background:transparent;border:1.5px solid var(--line)}
+@media (max-width:420px){.roombox{grid-template-columns:1fr;justify-items:center;text-align:center}.qr{width:170px;height:170px}}
+main{padding-top:max(16px,env(safe-area-inset-top))}
+.share{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.share>*{min-height:44px;border-radius:12px;padding:0 14px;font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:8px;background:var(--sf2);color:var(--ink);text-decoration:none;cursor:pointer}
+.share .wa{background:#25d366;color:#06301a}
+.qr{cursor:zoom-in}
+.log{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+.log summary{cursor:pointer;font-weight:700;font-size:15px;min-height:32px}
+.log ol{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px;max-height:260px;overflow:auto;font-size:14px}
+.log li{display:flex;gap:8px}.log time{color:var(--mut);font-variant-numeric:tabular-nums;flex:none}
+.scores{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+.scores li{display:grid;grid-template-columns:2em minmax(0,1fr) auto;align-items:center;gap:8px;background:var(--sf2);border-radius:12px;padding:8px 12px;text-align:start}
+.scores li b{font-family:Unbounded,sans-serif;font-size:18px}
+.scores li.top{background:#f2c14e;color:#1a1020}
+.scores .bar2{height:6px;border-radius:6px;background:var(--red);margin-top:4px}
+.scores .pl{font-weight:600}.scores .rk{color:var(--mut);font-weight:700}.scores li.top .rk{color:#1a1020}
+.av{display:inline-block;width:1.4em;text-align:center;margin-right:4px}
+.win{flex-wrap:nowrap}.win button{flex:1;min-height:56px;font-size:16px}
+.win button[aria-pressed=true]{background:var(--red);color:#fff}
+.cardctl{display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:12px}
+.cardctl .note{margin:0;text-align:center}
+.eye{min-width:200px}
+.overlay{position:fixed;inset:0;z-index:50;background:#0b1428e6;display:grid;place-items:center;padding:20px}
+.ovcard{background:var(--sf);color:var(--ink);border-radius:24px;padding:22px;width:min(420px,100%);text-align:center;max-height:100%;overflow:auto}
+.qrbig{background:#fff;border-radius:16px;padding:10px;width:min(320px,70vw);margin:12px auto 0}
+.qrbig svg{display:block;width:100%;height:auto}
+.ovcard .share{justify-content:center}
+#toasts{position:fixed;left:50%;transform:translateX(-50%);top:calc(10px + env(safe-area-inset-top));z-index:60;display:grid;gap:8px;width:min(420px,calc(100% - 32px));pointer-events:none}
+.toast{background:#14213aee;color:#fff;border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600;box-shadow:0 6px 18px #0005;animation:tin .25s ease-out;justify-self:center}
+@keyframes tin{from{transform:translateY(-12px);opacity:0}}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden}
+#confetti i{position:absolute;top:-20px;width:9px;height:14px;border-radius:2px;animation:fall 2.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.9}}
+.share.off{opacity:.4;pointer-events:none}
+
 </style>
+</head>
+<body>
+<main>
+
+<section data-view="home">
+  <div class="hero">
+    <div class="snow" aria-hidden="true"></div>
+    <div class="langsw" role="group" aria-label="Język / Language"><button data-lang="pl">PL</button><button data-lang="en">EN</button></div>
+    <div class="badge">Osjaków 2026</div>
+    <h1 data-th="h1">Kto jest <em>imposterem?</em></h1>
+    <p data-t="intro"></p>
+    <img class="art" src="img/hero.jpg" width="1152" height="864" data-ta="heroAlt" alt="">
+  </div>
+  <div class="menu">
+    <button class="pri" id="goSingle"><span><span data-t="mSingle"></span><small data-t="mSingleSub"></small></span><span>→</span></button>
+    <button id="goHost"><span><span data-t="mHost"></span><small data-t="mHostSub"></small></span><span>→</span></button>
+    <button id="goJoin"><span><span data-t="mJoin"></span><small data-t="mJoinSub"></small></span><span>→</span></button>
+  </div>
+  <p class="note" data-t="homeNote"></p>
+</section>
+
+<section data-view="setup" hidden>
+  <div class="top"><button class="back" data-back="home" aria-label="←">←</button><h2 id="setupTitle"></h2></div>
+
+  <div class="box" id="namesBox">
+    <h3 data-t="players"></h3>
+    <div class="names" id="names"></div>
+    <form class="row" id="addForm" style="margin-top:8px;flex-wrap:nowrap"><input type="text" id="newName" data-tp="namePh" maxlength="20" autocomplete="off"><button type="submit" style="flex:none" data-t="add"></button></form>
+  </div>
+
+  <div class="box" id="lobbyBox" hidden>
+    <div class="roombox">
+      <div class="qr" id="qr" aria-hidden="true"></div>
+      <div class="roominfo">
+        <div class="k" data-t="roomCode"></div>
+        <div class="code" id="roomCode">·····</div>
+        <div class="note" id="roomStatus" style="margin:2px 0 10px"></div>
+        <div class="link" id="roomLink"></div>
+      </div>
+    </div>
+    <div class="share" id="hostShare">
+      <a class="wa" data-share="wa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg><span data-t="shareWa"></span></a>
+      <button type="button" data-share="native" data-t="shareMore"></button>
+      <button type="button" data-share="code" data-t="copyCode"></button>
+      <button type="button" data-share="link" data-t="copyLink"></button>
+      <button type="button" data-share="qr" data-t="qrBig"></button>
+    </div>
+    <h3 style="margin-top:16px"><span data-t="lobby"></span> <span id="lobbyCount" style="color:var(--mut);font-weight:500"></span></h3>
+    <label class="tog"><input type="checkbox" id="hostPlays"> <span data-t="hostPlays"></span></label>
+    <div class="row" style="margin-bottom:10px;flex-wrap:nowrap" id="hostNickRow"><input type="text" id="hostNick" data-tp="hostNickPh" maxlength="20" autocomplete="off"></div>
+    <ul class="lobby" id="lobby"></ul>
+    <p class="note" data-t="lobbyHint"></p>
+    <details class="log" id="logBox"><summary><span data-t="logT"></span> <span id="logCount"></span></summary><ol id="log"></ol></details>
+  </div>
+
+  <div class="box" id="scoreBox" hidden>
+    <h3><span data-t="scoresT"></span> <span id="roundNo" style="color:var(--mut);font-weight:500"></span></h3>
+    <ol class="scores" id="scores"></ol>
+    <button type="button" class="ghost sm" id="resetScores" data-t="resetScores" style="margin-top:10px"></button>
+  </div>
+
+  <div class="box">
+    <h3 data-t="imposters"></h3>
+    <div class="seg" id="impSeg"><button data-v="fixed" data-t="fixed"></button><button data-v="range" data-t="range"></button></div>
+    <div class="row" id="impFixed"><span class="lbl" data-t="impCount"></span><div class="step" data-key="imp"><button type="button" data-d="-1">−</button><output></output><button type="button" data-d="1">+</button></div></div>
+    <div id="impRange">
+      <div class="row" style="margin-bottom:8px"><span class="lbl" data-t="min"></span><div class="step" data-key="min"><button type="button" data-d="-1">−</button><output></output><button type="button" data-d="1">+</button></div></div>
+      <div class="row"><span class="lbl" data-t="max"></span><div class="step" data-key="max"><button type="button" data-d="-1">−</button><output></output><button type="button" data-d="1">+</button></div></div>
+      <p class="note" data-t="rangeNote"></p>
+    </div>
+  </div>
+
+  <div class="box">
+    <h3 data-t="word"></h3>
+    <div class="seg" id="wordSeg"><button data-v="bank" data-t="wBank"></button><button data-v="custom" data-t="wCustom"></button></div>
+    <div class="row" id="catTools" style="margin-bottom:10px"><button type="button" class="ghost sm" id="catAll" data-t="selAll"></button><button type="button" class="ghost sm" id="catNone" data-t="selNone"></button><span class="note" id="catCount" style="margin:0"></span></div>
+    <div class="chips" id="cats"></div>
+    <div id="wordCustom"><input type="text" id="word" data-tp="wordPh" maxlength="40" autocomplete="off"><p class="note" data-t="wordNote"></p></div>
+    <label class="tog" style="margin:14px 0 0"><input type="checkbox" id="catOn"> <span data-t="catOn"></span></label>
+    <input type="text" id="customCat" data-tp="catPh" maxlength="30" autocomplete="off" style="margin-top:10px">
+  </div>
+
+  <div class="box">
+    <h3 data-t="hintT"></h3>
+    <label class="tog"><input type="checkbox" id="hintOn"> <span data-t="hintOn"></span></label>
+    <div id="hintWrap">
+      <div class="seg" id="hintSeg"><button data-v="bank" data-t="hAuto"></button><button data-v="custom" data-t="hOwn"></button></div>
+      <input type="text" id="hint" data-tp="hintPh" maxlength="40" autocomplete="off">
+    </div>
+  </div>
+
+  <div class="box">
+    <h3 data-t="timerT"></h3>
+    <div class="row"><span class="lbl" data-t="minutes"></span><div class="step" data-key="minutes"><button type="button" data-d="-1">−</button><output></output><button type="button" data-d="1">+</button></div></div>
+    <div class="row" style="margin-top:12px"><span class="lbl" data-t="langT"></span><div class="langsw dark" role="group" aria-label="Język / Language"><button data-lang="pl">PL</button><button data-lang="en">EN</button></div></div>
+  </div>
+
+  <p class="warn" id="setupWarn"></p>
+  <button class="pri start" id="startBtn"></button>
+</section>
+
+<section data-view="pass" hidden>
+  <div class="top"><button class="back" data-back="setup" aria-label="←">←</button><h2 data-t="passT"></h2></div>
+  <div class="pass">
+    <div class="cnt" id="passCnt"></div>
+    <div class="big who" id="passWho"></div>
+    <button class="card" id="passCard" aria-live="polite"></button>
+    <div class="acts"><button class="pri" id="passNext" disabled></button></div>
+  </div>
+</section>
+
+<section data-view="disc" hidden>
+  <div class="top"><button class="back" data-back="setup" aria-label="←">←</button><h2 data-t="discT"></h2></div>
+  <div class="mycard" id="hostCardWrap" hidden><button class="card" id="hostCard"></button><div class="cardctl"><button type="button" class="ghost sm eye" data-eye="hostCard"></button></div></div>
+  <div class="disc">
+    <div class="k" data-t="starts"></div>
+    <div class="big starter" id="starter"></div>
+    <div class="note" id="discInfo" style="margin:-10px 0 14px"></div>
+    <div id="clockWrap"><div class="clock" id="clock">0:00</div><div class="bar"><i id="barFill"></i></div></div>
+    <div class="acts">
+      <div class="row" style="flex-wrap:nowrap"><button style="flex:1" id="clockBtn"></button><button class="ghost" style="flex:1" id="clockReset" data-t="reset"></button></div>
+      <button class="pri" id="revealBtn" data-t="revealBtn"></button>
+    </div>
+    <ol class="rules"><li data-t="r1"></li><li data-t="r2"></li><li data-t="r3"></li><li data-t="r4"></li></ol>
+  </div>
+</section>
+
+<section data-view="reveal" hidden>
+  <div class="top"><button class="back" data-back="home" aria-label="←">←</button><h2 data-t="revT"></h2></div>
+  <div class="rev">
+    <img class="pic" src="img/reveal.jpg" width="1024" height="1024" data-ta="revAlt" alt="">
+    <div class="k" id="revImpK"></div>
+    <div class="imps" id="revImps"></div>
+    <div class="k" data-t="secret"></div>
+    <div class="big word" id="revWord"></div>
+    <div class="k" id="revHint"></div>
+    <div id="winBox" hidden>
+      <div class="k" data-t="whoWon"></div>
+      <div class="row win"><button type="button" id="winImp" data-t="winImp"></button><button type="button" id="winPl" data-t="winPl"></button></div>
+      <p class="note" data-t="pointsRule" style="margin-top:6px"></p>
+    </div>
+    <div id="revScoresWrap" hidden><div class="k" data-t="scoresT"></div><ol class="scores" id="revScores"></ol></div>
+    <div class="acts" id="revActs"><button class="pri" id="againBtn" data-t="again"></button><button class="ghost" id="toSetup" data-t="change"></button></div>
+    <p class="note" id="revWait" hidden data-t="waitHost"></p>
+  </div>
+</section>
+
+<section data-view="join" hidden>
+  <div class="top"><button class="back" data-back="home" aria-label="←">←</button><h2 data-t="joinT"></h2></div>
+  <form id="joinForm" class="box">
+    <h3 data-t="roomCode"></h3>
+    <input type="text" id="joinCode" class="codein" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCDE" required>
+    <h3 style="margin-top:14px" data-t="nickT"></h3>
+    <input type="text" id="nick" maxlength="20" data-tp="nickPh" autocomplete="off" required>
+    <p class="warn" id="joinErr"></p>
+    <button class="pri start" type="submit" id="joinBtn" data-t="joinBtn"></button>
+  </form>
+  <div id="joinWait" class="wait" hidden>
+    <img class="pic" src="img/lobby.jpg" width="1024" height="1024" alt="" style="margin-bottom:18px">
+    <h2 style="font-size:22px" id="joinMsg"></h2>
+    <p class="note" id="joinSub"></p>
+    <ul class="lobby" id="pLobby" style="max-width:420px;margin:12px auto 0"></ul>
+    <button class="ghost" id="retryBtn" hidden style="margin-top:14px" data-t="retry"></button>
+    <button class="ghost" id="inviteBtn" style="margin-top:14px" data-t="invite"></button>
+    <div id="pScoresWrap" hidden style="max-width:420px;margin:18px auto 0;text-align:start"><div class="k" data-t="scoresT" style="text-align:center"></div><ol class="scores" id="pScores"></ol></div>
+  </div>
+</section>
+
+<section data-view="pcard" hidden>
+  <div class="top"><button class="back" data-back="join" aria-label="←">←</button><h2 data-t="pcardT"></h2></div>
+  <button class="card" id="pCard"></button>
+  <div class="cardctl"><button type="button" class="ghost eye" data-eye="pCard"></button><p class="note" data-t="autoHide"></p></div>
+  <div class="disc" style="margin-top:10px">
+    <div class="k" data-t="starts"></div>
+    <div class="big starter" id="pStarter"></div>
+    <p class="note" data-t="pcardNote"></p>
+  </div>
+</section>
+
+<div class="overlay" id="shareOv" hidden role="dialog" aria-modal="true">
+  <div class="ovcard">
+    <div class="k" data-t="roomCode"></div>
+    <div class="code" id="ovCode"></div>
+    <div class="qrbig" id="ovQr"></div>
+    <p class="note" data-t="scanHint"></p>
+    <div class="share">
+      <a class="wa" data-share="wa" target="_blank" rel="noopener"><span data-t="shareWa"></span></a>
+      <button type="button" data-share="native" data-t="shareMore"></button>
+      <button type="button" data-share="link" data-t="copyLink"></button>
+    </div>
+    <button type="button" class="pri" id="ovClose" data-t="close" style="width:100%;margin-top:12px"></button>
+  </div>
+</div>
+<div id="toasts" aria-live="polite"></div>
+<div id="confetti" aria-hidden="true"></div>
 </main>
+
+<script src="js/words.js"></script>
+<script src="js/peerjs-1.5.5.min.js"></script>
+<script src="js/qrcode-2.0.4.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -337,258 +441,363 @@ const $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const rand=n=>Math.floor(Math.random()*n);
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=rand(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const BANKS=window.BANKS;
 
-const BANK={"Jedzenie": [["Pizza", "Włochy"], ["Pierogi", "ciasto"], ["Sushi", "ryż"], ["Bigos", "kapusta"], ["Lody", "zimno"], ["Rosół", "niedziela"], ["Kebab", "noc"], ["Naleśniki", "patelnia"], ["Popcorn", "kino"], ["Czekolada", "słodkie"], ["Zapiekanka", "bułka"], ["Oscypek", "góry"], ["Pączek", "tłusty"], ["Hamburger", "bułka"], ["Spaghetti", "sos"], ["Gołąbki", "liść"], ["Schabowy", "panierka"], ["Żurek", "jajko"], ["Barszcz", "buraki"], ["Frytki", "ziemniak"], ["Jajecznica", "śniadanie"], ["Tost", "chleb"], ["Kanapka", "masło"], ["Sernik", "twaróg"], ["Szarlotka", "jabłko"], ["Makowiec", "święta"], ["Kiełbasa", "grill"], ["Kotlet mielony", "obiad"], ["Placki ziemniaczane", "tarka"], ["Pomidorówka", "makaron"], ["Ogórek kiszony", "słoik"], ["Kopytka", "kluski"], ["Lasagne", "warstwy"], ["Tacos", "Meksyk"], ["Kurczak", "skrzydełka"], ["Ryba", "ości"], ["Krewetki", "morze"], ["Ser żółty", "dziurki"], ["Jogurt", "kubek"], ["Płatki śniadaniowe", "mleko"], ["Owsianka", "rano"], ["Gofry", "bita śmietana"], ["Tiramisu", "kawa"], ["Ramen", "pałeczki"], ["Kluski śląskie", "dziurka"], ["Pasztet", "pieczywo"], ["Galaretka", "trzęsie się"], ["Chleb", "piekarnia"], ["Rogal", "Marcin"], ["Hot dog", "parówka"]], "Owoce i warzywa": [["Banan", "żółty"], ["Truskawka", "lato"], ["Arbuz", "pestki"], ["Ananas", "kolce"], ["Cytryna", "kwaśne"], ["Jabłko", "sad"], ["Gruszka", "kształt"], ["Winogrona", "kiść"], ["Pomarańcza", "witamina"], ["Mandarynka", "święta"], ["Kiwi", "włochate"], ["Mango", "egzotyka"], ["Wiśnia", "pestka"], ["Śliwka", "powidła"], ["Malina", "krzak"], ["Borówka", "las"], ["Kokos", "palma"], ["Awokado", "guacamole"], ["Ziemniak", "ziemia"], ["Marchewka", "królik"], ["Pomidor", "czerwony"], ["Ogórek", "zielony"], ["Cebula", "łzy"], ["Czosnek", "zapach"], ["Papryka", "kolory"], ["Brokuł", "drzewko"], ["Kalafior", "biały"], ["Kapusta", "głowa"], ["Sałata", "liście"], ["Dynia", "Halloween"], ["Kukurydza", "kolba"], ["Groszek", "strączek"], ["Fasola", "puszka"], ["Rzodkiewka", "chrupie"], ["Burak", "barszcz"], ["Pieczarka", "grzyb"], ["Szpinak", "Popeye"], ["Por", "długi"], ["Seler", "zupa"], ["Bakłażan", "fioletowy"]], "Napoje": [["Kawa", "poranek"], ["Herbata", "czajnik"], ["Piwo", "pianka"], ["Wino", "winnica"], ["Wódka", "wesele"], ["Sok pomarańczowy", "śniadanie"], ["Cola", "bąbelki"], ["Woda gazowana", "butelka"], ["Mleko", "krowa"], ["Kakao", "kubek"], ["Lemoniada", "lato"], ["Kompot", "obiad"], ["Szampan", "Sylwester"], ["Grzaniec", "jarmark"], ["Energetyk", "noc"], ["Koktajl", "blender"], ["Mojito", "mięta"], ["Drink z palemką", "wakacje"], ["Kefir", "kwaśne"], ["Zielona herbata", "zdrowie"], ["Espresso", "mała filiżanka"], ["Cappuccino", "pianka"], ["Bubble tea", "kulki"], ["Whisky", "lód"], ["Nalewka", "babcia"], ["Kisiel", "łyżka"], ["Herbata z cytryną", "przeziębienie"], ["Smoothie", "owoce"], ["Tonik", "gorzki"], ["Oranżada", "PRL"]], "Zwierzęta": [["Żyrafa", "szyja"], ["Pingwin", "lód"], ["Kangur", "skok"], ["Sowa", "noc"], ["Rekin", "morze"], ["Słoń", "duży"], ["Wiewiórka", "orzech"], ["Bocian", "gniazdo"], ["Żubr", "las"], ["Krokodyl", "rzeka"], ["Pszczoła", "miód"], ["Kot", "mruczenie"], ["Delfin", "woda"], ["Lis", "rudy"], ["Pies", "smycz"], ["Koń", "siodło"], ["Krowa", "łąka"], ["Świnia", "błoto"], ["Owca", "wełna"], ["Kura", "jajko"], ["Kaczka", "staw"], ["Żaba", "skrzek"], ["Wąż", "syk"], ["Lew", "grzywa"], ["Tygrys", "paski"], ["Zebra", "paski"], ["Małpa", "banan"], ["Niedźwiedź", "sen zimowy"], ["Wilk", "wycie"], ["Jeż", "kolce"], ["Kret", "kopiec"], ["Mysz", "ser"], ["Chomik", "kołowrotek"], ["Papuga", "gadanie"], ["Motyl", "skrzydła"], ["Pająk", "sieć"], ["Ślimak", "skorupa"], ["Wieloryb", "ocean"], ["Ośmiornica", "macki"], ["Flaming", "różowy"], ["Panda", "bambus"], ["Koala", "Australia"], ["Wielbłąd", "pustynia"], ["Hipopotam", "paszcza"], ["Nosorożec", "róg"], ["Bóbr", "tama"], ["Dzik", "las"], ["Jeleń", "poroże"], ["Kogut", "poranek"], ["Komar", "swędzenie"]], "Miejsca": [["Lotnisko", "walizka"], ["Szpital", "biały"], ["Plaża", "piasek"], ["Kino", "ciemność"], ["Biblioteka", "cisza"], ["Siłownia", "pot"], ["Zoo", "klatka"], ["Kościół", "dzwon"], ["Szkoła", "dzwonek"], ["Dworzec", "czekanie"], ["Wesele", "muzyka"], ["Sauna", "ciepło"], ["Basen", "woda"], ["Stacja benzynowa", "hot dog"], ["Supermarket", "koszyk"], ["Apteka", "recepta"], ["Bank", "pieniądze"], ["Restauracja", "menu"], ["Bar mleczny", "tanio"], ["Poczta", "kolejka"], ["Więzienie", "krata"], ["Cmentarz", "znicze"], ["Park", "ławka"], ["Las", "drzewa"], ["Góry", "szlak"], ["Jezioro", "łódka"], ["Camping", "namiot"], ["Hotel", "recepcja"], ["Muzeum", "eksponat"], ["Teatr", "kurtyna"], ["Stadion", "kibice"], ["Klub", "parkiet"], ["Fryzjer", "lustro"], ["Myjnia", "piana"], ["Warsztat", "klucz"], ["Plac zabaw", "huśtawka"], ["Zamek", "wieża"], ["Statek", "pokład"], ["Metro", "podziemie"], ["Winda", "przyciski"], ["Strych", "kurz"], ["Piwnica", "ciemno"], ["Kuchnia", "garnki"], ["Łazienka", "prysznic"], ["Biuro", "komputer"], ["Uczelnia", "wykład"], ["Lunapark", "karuzela"], ["Akwarium", "ryby"], ["Spa", "masaż"], ["Ogród", "grządki"]], "Zawody": [["Strażak", "czerwony"], ["Lekarz", "recepta"], ["Pilot", "niebo"], ["Kucharz", "nóż"], ["Nauczyciel", "kreda"], ["Policjant", "mundur"], ["Fryzjer", "nożyczki"], ["Programista", "ekran"], ["Listonosz", "torba"], ["Dentysta", "ból"], ["Kelner", "napiwek"], ["Rolnik", "pole"], ["Aktor", "scena"], ["Hydraulik", "rura"], ["Elektryk", "kabel"], ["Mechanik", "smar"], ["Piekarz", "wcześnie"], ["Kierowca", "droga"], ["Taksówkarz", "licznik"], ["Weterynarz", "zwierzęta"], ["Pielęgniarka", "zastrzyk"], ["Ratownik", "gwizdek"], ["Żołnierz", "koszary"], ["Prawnik", "paragraf"], ["Sędzia", "młotek"], ["Księgowy", "faktura"], ["Architekt", "projekt"], ["Budowlaniec", "kask"], ["Malarz", "pędzel"], ["Fotograf", "aparat"], ["Dziennikarz", "wywiad"], ["Sprzedawca", "kasa"], ["Kasjer", "paragon"], ["Bibliotekarz", "książki"], ["Ogrodnik", "sekator"], ["Stolarz", "drewno"], ["Krawiec", "igła"], ["Astronauta", "kosmos"], ["Naukowiec", "laboratorium"], ["Detektyw", "lupa"], ["Pszczelarz", "ul"], ["Rybak", "sieć"], ["Górnik", "kopalnia"], ["Kominiarz", "szczęście"], ["Ksiądz", "kazanie"], ["Muzyk", "koncert"], ["DJ", "impreza"], ["Youtuber", "kamera"], ["Influencer", "obserwujący"], ["Kurier", "paczka"], ["Barman", "shaker"], ["Trener", "gwizdek"], ["Psycholog", "kanapa"], ["Tłumacz", "języki"]], "Przedmioty": [["Parasol", "deszcz"], ["Lustro", "odbicie"], ["Klucz", "drzwi"], ["Okulary", "oczy"], ["Świeca", "ogień"], ["Plecak", "szkoła"], ["Zegarek", "czas"], ["Poduszka", "sen"], ["Drabina", "wysokość"], ["Pilot do TV", "kanapa"], ["Ładowarka", "prąd"], ["Walizka", "podróż"], ["Szczoteczka do zębów", "rano"], ["Latarka", "ciemność"], ["Nożyczki", "cięcie"], ["Długopis", "pisanie"], ["Portfel", "kieszeń"], ["Kubek", "ucho"], ["Widelec", "obiad"], ["Młotek", "gwóźdź"], ["Śrubokręt", "śruba"], ["Taśma klejąca", "rolka"], ["Zapalniczka", "płomień"], ["Grzebień", "włosy"], ["Ręcznik", "kąpiel"], ["Koc", "ciepło"], ["Budzik", "dzwonek"], ["Kalendarz", "daty"], ["Kłódka", "zamknięcie"], ["Wazon", "kwiaty"], ["Obraz", "ściana"], ["Doniczka", "roślina"], ["Wiadro", "woda"], ["Miotła", "podłoga"], ["Odkurzacz", "hałas"], ["Żelazko", "koszula"], ["Termometr", "gorączka"], ["Waga", "kilogramy"], ["Pędzel", "farba"], ["Ołówek", "gumka"], ["Linijka", "centymetry"], ["Kostka do gry", "szczęście"], ["Lornetka", "daleko"], ["Kompas", "północ"], ["Mapa", "droga"], ["Wieszak", "szafa"], ["Szczypce", "chwytanie"], ["Sznurek", "węzeł"], ["Gwizdek", "sędzia"], ["Torba", "zakupy"]], "Dom i AGD": [["Lodówka", "zimno"], ["Pralka", "pranie"], ["Zmywarka", "naczynia"], ["Mikrofalówka", "podgrzewanie"], ["Piekarnik", "ciasto"], ["Czajnik", "wrzątek"], ["Toster", "chleb"], ["Ekspres do kawy", "poranek"], ["Kanapa", "salon"], ["Łóżko", "sypialnia"], ["Szafa", "ubrania"], ["Wanna", "piana"], ["Prysznic", "woda"], ["Kominek", "ogień"], ["Kaloryfer", "zima"], ["Firanka", "okno"], ["Dywan", "podłoga"], ["Lampa", "światło"], ["Telewizor", "wieczór"], ["Biurko", "praca"], ["Krzesło", "siedzenie"], ["Stół", "obiad"], ["Półka", "książki"], ["Dzwonek do drzwi", "gość"], ["Wycieraczka", "buty"], ["Balkon", "widok"], ["Garaż", "samochód"], ["Kosz na śmieci", "worek"], ["Suszarka do włosów", "gorące powietrze"], ["Blender", "koktajl"], ["Robot sprzątający", "automat"], ["Klimatyzacja", "lato"], ["Wentylator", "wiatr"], ["Zamrażarka", "lód"], ["Kuchenka gazowa", "płomień"], ["Sedes", "łazienka"], ["Umywalka", "mydło"], ["Domofon", "przycisk"], ["Rolety", "słońce"], ["Hamak", "relaks"]], "Sport": [["Narty", "śnieg"], ["Szachy", "król"], ["Boks", "rękawice"], ["Rower", "pedały"], ["Tenis", "rakieta"], ["Piłka nożna", "bramka"], ["Siatkówka", "siatka"], ["Koszykówka", "kosz"], ["Pływanie", "basen"], ["Bieganie", "maraton"], ["Skoki narciarskie", "skocznia"], ["Hokej", "krążek"], ["Golf", "dołek"], ["Łyżwiarstwo", "lód"], ["Snowboard", "deska"], ["Surfing", "fala"], ["Kajakarstwo", "wiosło"], ["Żeglarstwo", "żagiel"], ["Wspinaczka", "lina"], ["Judo", "kimono"], ["Karate", "pas"], ["Szermierka", "szpada"], ["Łucznictwo", "strzała"], ["Podnoszenie ciężarów", "sztanga"], ["Formuła 1", "bolid"], ["Żużel", "tor"], ["Kolarstwo", "peleton"], ["Gimnastyka", "kółka"], ["Piłka ręczna", "rzut"], ["Rugby", "jajo"], ["Baseball", "kij"], ["Badminton", "lotka"], ["Ping-pong", "stół"], ["Darts", "tarcza"], ["Bilard", "kij"], ["Kręgle", "strike"], ["Jeździectwo", "koń"], ["Biathlon", "karabin"], ["Triathlon", "trzy"], ["Nurkowanie", "butla"], ["Skateboarding", "deska"], ["Paralotniarstwo", "niebo"], ["MMA", "klatka"], ["Curling", "szczotka"], ["Crossfit", "wysiłek"]], "Hobby i zabawy": [["Wędkarstwo", "cierpliwość"], ["Karaoke", "mikrofon"], ["Joga", "mata"], ["Gry planszowe", "kości"], ["Fotografia", "obiektyw"], ["Szydełkowanie", "włóczka"], ["Gotowanie", "przepis"], ["Ogrodnictwo", "nasiona"], ["Czytanie", "książka"], ["Malowanie", "płótno"], ["Taniec", "parkiet"], ["Grzybobranie", "koszyk"], ["Puzzle", "kawałki"], ["Origami", "papier"], ["Majsterkowanie", "narzędzia"], ["Kolekcjonowanie znaczków", "album"], ["Gry wideo", "pad"], ["Podróże", "paszport"], ["Escape room", "zagadki"], ["Paintball", "kulki"], ["Kręgle", "tor"], ["Bilard", "bila"], ["Sudoku", "liczby"], ["Krzyżówka", "hasło"], ["Rysowanie", "szkicownik"], ["Pisanie", "pamiętnik"], ["Pieczenie", "piekarnik"], ["Medytacja", "spokój"], ["Morsowanie", "przerębel"], ["Geocaching", "skrytka"], ["Modelarstwo", "klej"], ["Lepienie z gliny", "koło"], ["Robienie na drutach", "sweter"], ["Obserwowanie ptaków", "lornetka"], ["Astronomia", "teleskop"], ["Kalambury", "pokazywanie"], ["Chowany", "szukanie"], ["Berek", "gonienie"], ["Klocki Lego", "budowanie"], ["Latawiec", "wiatr"]], "Polska": [["Wawel", "smok"], ["Bałtyk", "zimna woda"], ["Tatry", "szczyt"], ["Wigilia", "opłatek"], ["Andrzejki", "wosk"], ["Malbork", "zamek"], ["Tłusty czwartek", "słodkie"], ["Śmigus-dyngus", "woda"], ["Kraków", "smok"], ["Mazury", "jeziora"], ["Pałac Kultury", "Warszawa"], ["Disco polo", "wesele"], ["Maluch", "samochód"], ["Majówka", "grill"], ["Zakopane", "Krupówki"], ["Gdańsk", "żuraw"], ["Wrocław", "krasnale"], ["Poznań", "koziołki"], ["Toruń", "pierniki"], ["Hel", "półwysep"], ["Bieszczady", "połoniny"], ["Sopot", "molo"], ["Wieliczka", "sól"], ["Częstochowa", "pielgrzymka"], ["Giewont", "krzyż"], ["Morskie Oko", "jezioro"], ["Wisła", "rzeka"], ["Syrenka", "miecz"], ["Kopernik", "planety"], ["Chopin", "fortepian"], ["Maria Skłodowska", "Nobel"], ["Mickiewicz", "Pan Tadeusz"], ["Lajkonik", "Kraków"], ["Pierniki", "Toruń"], ["Biedronka", "zakupy"], ["Żabka", "hot dog"], ["Polonez", "taniec"], ["Krakowiak", "taniec"], ["Mazurek", "hymn"], ["Kaszuby", "jeziora"], ["Puszcza Białowieska", "żubry"], ["Juwenalia", "studenci"], ["Woodstock", "muzyka"], ["Wielka Orkiestra", "serduszko"], ["Kolędy", "śpiew"], ["Pisanki", "Wielkanoc"], ["Zapiekanka z Kazimierza", "Kraków"], ["Kiełbasa krakowska", "wędlina"], ["Ptasie mleczko", "pianka"]], "Kraje i miasta świata": [["Paryż", "wieża"], ["Londyn", "zegar"], ["Rzym", "Koloseum"], ["Nowy Jork", "taksówka"], ["Tokio", "neon"], ["Egipt", "piramidy"], ["Hiszpania", "corrida"], ["Grecja", "wyspy"], ["Japonia", "sushi"], ["Chiny", "mur"], ["Indie", "przyprawy"], ["Brazylia", "karnawał"], ["Meksyk", "sombrero"], ["Australia", "kangur"], ["Kanada", "klon"], ["Norwegia", "fiordy"], ["Islandia", "wulkan"], ["Szwajcaria", "zegarki"], ["Holandia", "wiatraki"], ["Niemcy", "autostrada"], ["Rosja", "zima"], ["Turcja", "bazar"], ["Tajlandia", "plaże"], ["Wenecja", "gondola"], ["Barcelona", "Gaudí"], ["Amsterdam", "rowery"], ["Dubaj", "wieżowiec"], ["Las Vegas", "kasyno"], ["Hollywood", "gwiazdy"], ["Afryka", "safari"], ["Antarktyda", "lód"], ["Sahara", "piasek"], ["Amazonia", "dżungla"], ["Hawaje", "surfing"], ["Malediwy", "bungalow"], ["Kuba", "cygara"], ["Irlandia", "koniczyna"], ["Szkocja", "kilt"], ["Wiedeń", "walc"], ["Praga", "most"], ["Berlin", "mur"], ["Lizbona", "tramwaj"], ["Stambuł", "meczet"], ["Rio de Janeiro", "pomnik"], ["Himalaje", "szczyt"]], "Filmy i bajki": [["Titanic", "statek"], ["Shrek", "ogr"], ["Harry Potter", "różdżka"], ["Gwiezdne wojny", "miecz"], ["Król Lew", "sawanna"], ["Kraina Lodu", "śnieg"], ["Matrix", "pigułka"], ["Park Jurajski", "dinozaury"], ["Szczęki", "rekin"], ["Kevin sam w domu", "święta"], ["Toy Story", "zabawki"], ["Gdzie jest Nemo", "rybka"], ["Piraci z Karaibów", "statek"], ["Władca Pierścieni", "pierścień"], ["Avengers", "bohaterowie"], ["Batman", "noc"], ["Spider-Man", "sieć"], ["Kopciuszek", "pantofelek"], ["Śpiąca Królewna", "sen"], ["Królewna Śnieżka", "jabłko"], ["Mała Syrenka", "ocean"], ["Pinokio", "nos"], ["Piotruś Pan", "latanie"], ["Alicja w Krainie Czarów", "królik"], ["Kubuś Puchatek", "miód"], ["Smerfy", "niebieski"], ["Reksio", "pies"], ["Bolek i Lolek", "bracia"], ["Krecik", "kopiec"], ["Pszczółka Maja", "łąka"], ["Scooby-Doo", "zagadki"], ["Minionki", "żółte"], ["Kung Fu Panda", "sztuki walki"], ["Madagaskar", "zoo"], ["Epoka lodowcowa", "mamut"], ["Rocky", "boks"], ["Terminator", "robot"], ["Indiana Jones", "kapelusz"], ["James Bond", "agent"], ["Szybcy i wściekli", "samochody"], ["Barbie", "róż"], ["Kiler", "pomyłka"], ["Miś", "Bareja"], ["Seksmisja", "przyszłość"], ["Chłopaki nie płaczą", "kultowy"], ["Hobbit", "podróż"], ["Gremliny", "północ"], ["Avatar", "niebiescy"], ["Coco", "muzyka"], ["Auta", "wyścigi"]], "Postacie": [["Święty Mikołaj", "prezenty"], ["Zębowa wróżka", "moneta"], ["Dracula", "krew"], ["Frankenstein", "potwór"], ["Czarownica", "miotła"], ["Smok Wawelski", "jaskinia"], ["Robin Hood", "łuk"], ["Sherlock Holmes", "fajka"], ["Superman", "peleryna"], ["Myszka Miki", "uszy"], ["Kaczor Donald", "marynarz"], ["Garfield", "lasagne"], ["Mario", "wąsy"], ["Pikachu", "błyskawica"], ["Sonic", "szybkość"], ["Yoda", "mądrość"], ["Darth Vader", "oddech"], ["Gandalf", "czarodziej"], ["Hulk", "zielony"], ["Kapitan Hak", "hak"], ["Czerwony Kapturek", "wilk"], ["Jaś i Małgosia", "piernik"], ["Calineczka", "mała"], ["Pippi", "warkocze"], ["Asterix", "Galowie"], ["Tarzan", "dżungla"], ["Zorro", "maska"], ["Robocop", "policja"], ["Joker", "uśmiech"], ["Elsa", "lód"], ["Shrek", "bagno"], ["Kot w butach", "szpada"], ["Mumia", "bandaże"], ["Wampir", "kły"], ["Wilkołak", "pełnia"], ["Pirat", "skarb"], ["Rycerz", "zbroja"], ["Królowa", "korona"], ["Ninja", "cień"], ["Kowboj", "lasso"]], "Marki": [["Coca-Cola", "czerwona"], ["McDonald's", "frytki"], ["Apple", "jabłko"], ["Samsung", "telefon"], ["IKEA", "meble"], ["Lego", "klocki"], ["Nike", "swoosh"], ["Adidas", "paski"], ["Netflix", "serial"], ["Google", "wyszukiwanie"], ["Amazon", "paczka"], ["Tesla", "elektryk"], ["Ferrari", "czerwone"], ["Mercedes", "gwiazda"], ["BMW", "Bawaria"], ["Toyota", "Japonia"], ["Starbucks", "kawa"], ["KFC", "kurczak"], ["Allegro", "aukcja"], ["Orlen", "paliwo"], ["Biedronka", "owad"], ["Lidl", "promocja"], ["Żabka", "sklep"], ["InPost", "paczkomat"], ["Spotify", "muzyka"], ["YouTube", "filmiki"], ["Facebook", "znajomi"], ["Instagram", "zdjęcia"], ["TikTok", "taniec"], ["WhatsApp", "wiadomość"], ["Disney", "zamek"], ["Nutella", "krem"], ["Haribo", "żelki"], ["Red Bull", "skrzydła"], ["PlayStation", "konsola"], ["Nintendo", "Mario"], ["Microsoft", "okna"], ["Uber", "przejazd"], ["Pepsi", "niebieska"], ["Milka", "krowa"]], "Muzyka": [["Gitara", "struny"], ["Fortepian", "klawisze"], ["Perkusja", "pałeczki"], ["Skrzypce", "smyczek"], ["Trąbka", "dęcie"], ["Saksofon", "jazz"], ["Flet", "ustnik"], ["Akordeon", "miech"], ["Harmonijka", "kieszeń"], ["Mikrofon", "wokal"], ["Słuchawki", "uszy"], ["Gramofon", "winyl"], ["Koncert", "scena"], ["Festiwal", "namiot"], ["Opera", "aria"], ["Rap", "rymy"], ["Rock", "gitara elektryczna"], ["Jazz", "improwizacja"], ["Disco", "kula"], ["Techno", "bit"], ["Metal", "głośno"], ["Hymn", "wstawanie"], ["Kołysanka", "dziecko"], ["Chór", "głosy"], ["Orkiestra", "dyrygent"], ["Karaoke", "tekst"], ["Playlista", "lista"], ["Teledysk", "wideo"], ["Eurowizja", "głosowanie"], ["Bas", "niskie"], ["Harfa", "anioł"], ["Dzwonki", "święta"], ["Ukulele", "Hawaje"], ["Kontrabas", "duży"], ["Beatbox", "usta"], ["Nuty", "pięciolinia"], ["Metronom", "tempo"], ["Głośnik", "dźwięk"], ["Wzmacniacz", "moc"], ["DJ set", "konsola"]], "Technologia i internet": [["Smartfon", "ekran dotykowy"], ["Laptop", "klawiatura"], ["Tablet", "rysik"], ["Wi-Fi", "hasło"], ["Bluetooth", "parowanie"], ["Selfie", "uśmiech"], ["Emoji", "buźka"], ["Hasztag", "krzyżyk"], ["Mem", "śmieszne"], ["Influencer", "zasięgi"], ["Podcast", "rozmowa"], ["Streaming", "na żywo"], ["Chmura", "pliki"], ["Drukarka", "papier"], ["Router", "sygnał"], ["Pendrive", "USB"], ["Myszka", "kliknięcie"], ["Kamera internetowa", "wideo"], ["Dron", "latanie"], ["Robot", "automat"], ["Sztuczna inteligencja", "czat"], ["Wirtualna rzeczywistość", "gogle"], ["Smartwatch", "nadgarstek"], ["Powerbank", "bateria"], ["Konsola", "pad"], ["Aplikacja", "ikona"], ["Haker", "włamanie"], ["Wirus komputerowy", "antywirus"], ["Spam", "skrzynka"], ["Captcha", "obrazki"], ["Bitcoin", "kryptowaluta"], ["GPS", "nawigacja"], ["Kod QR", "kwadraty"], ["Zoom", "spotkanie"], ["Emaile", "skrzynka"], ["Aktualizacja", "pobieranie"], ["Ekran blokady", "PIN"], ["Ładowanie", "kabel"], ["Dark mode", "ciemny"], ["Hasło", "bezpieczeństwo"]], "Pojazdy": [["Samochód", "koła"], ["Rower", "łańcuch"], ["Motocykl", "kask"], ["Autobus", "przystanek"], ["Tramwaj", "szyny"], ["Pociąg", "peron"], ["Samolot", "skrzydła"], ["Helikopter", "śmigło"], ["Statek", "port"], ["Łódź podwodna", "głębina"], ["Kajak", "wiosło"], ["Hulajnoga", "miasto"], ["Deskorolka", "triki"], ["Taksówka", "licznik"], ["Karetka", "syrena"], ["Wóz strażacki", "drabina"], ["Radiowóz", "koguty"], ["Ciężarówka", "ładunek"], ["Traktor", "pole"], ["Koparka", "łyżka"], ["Dźwig", "budowa"], ["Balon", "kosz"], ["Rakieta", "start"], ["Gondola", "Wenecja"], ["Sanki", "górka"], ["Kolejka górska", "strach"], ["Wózek dziecięcy", "spacer"], ["Limuzyna", "luksus"], ["Kamper", "wakacje"], ["Quad", "błoto"], ["Skuter", "Włochy"], ["Jacht", "żagle"], ["Prom", "samochody"], ["Metro", "tunel"], ["Riksza", "pedały"], ["Monster truck", "wielkie koła"], ["Bolid", "wyścig"], ["Czołg", "wojsko"], ["Wózek widłowy", "magazyn"], ["Hulajnoga elektryczna", "aplikacja"]], "Ubrania": [["Piżama", "noc"], ["Garnitur", "krawat"], ["Sukienka", "wesele"], ["Dżinsy", "niebieskie"], ["Kurtka", "zima"], ["Czapka", "głowa"], ["Szalik", "szyja"], ["Rękawiczki", "dłonie"], ["Skarpetki", "pary"], ["Kapcie", "dom"], ["Szpilki", "obcas"], ["Trampki", "sznurówki"], ["Kalosze", "kałuża"], ["Klapki", "plaża"], ["Kostium kąpielowy", "basen"], ["Bluza z kapturem", "kaptur"], ["Sweter", "wełna"], ["Koszula", "guziki"], ["Krawat", "węzeł"], ["Mucha", "elegancja"], ["Pasek", "spodnie"], ["Kapelusz", "rondo"], ["Czapka z daszkiem", "słońce"], ["Płaszcz", "jesień"], ["Kamizelka", "bez rękawów"], ["Spódnica", "fałdy"], ["Szorty", "lato"], ["Dresy", "sport"], ["Fartuch", "kuchnia"], ["Mundurek", "szkoła"], ["Welon", "ślub"], ["Kimono", "Japonia"], ["Kilt", "Szkocja"], ["Okulary przeciwsłoneczne", "słońce"], ["Biżuteria", "błysk"], ["Zegarek", "nadgarstek"], ["Torebka", "damska"], ["Plecak", "szelki"], ["Strój karnawałowy", "przebranie"], ["Kominiarka", "zima"]], "Natura i pogoda": [["Tęcza", "kolory"], ["Burza", "grzmot"], ["Śnieg", "biały"], ["Deszcz", "parasol"], ["Mgła", "widoczność"], ["Wiatr", "liście"], ["Tornado", "wir"], ["Wulkan", "lawa"], ["Trzęsienie ziemi", "drgania"], ["Tsunami", "fala"], ["Wodospad", "szum"], ["Jaskinia", "stalaktyty"], ["Pustynia", "wielbłąd"], ["Dżungla", "liany"], ["Ocean", "sól"], ["Rzeka", "nurt"], ["Góra lodowa", "Titanic"], ["Zorza polarna", "północ"], ["Zachód słońca", "pomarańczowy"], ["Księżyc", "noc"], ["Gwiazdy", "niebo"], ["Kometa", "ogon"], ["Zaćmienie", "ciemność"], ["Grad", "kulki lodu"], ["Szron", "rano"], ["Upał", "pot"], ["Sopel", "dach"], ["Kałuża", "kalosze"], ["Błyskawica", "światło"], ["Lawina", "góry"], ["Bagno", "błoto"], ["Łąka", "kwiaty"], ["Wydma", "piasek"], ["Wyspa", "woda dookoła"], ["Klif", "przepaść"], ["Gejzer", "gorąca woda"], ["Słońce", "ciepło"], ["Chmura", "niebo"], ["Mróz", "minus"], ["Wiosna", "pąki"]], "Święta i okazje": [["Boże Narodzenie", "choinka"], ["Wielkanoc", "jajka"], ["Sylwester", "fajerwerki"], ["Walentynki", "serce"], ["Halloween", "dynia"], ["Urodziny", "tort"], ["Ślub", "obrączki"], ["Komunia", "biały strój"], ["Chrzciny", "dziecko"], ["Dzień Matki", "kwiaty"], ["Dzień Dziecka", "prezenty"], ["Mikołajki", "but"], ["Wszystkich Świętych", "znicz"], ["Dzień Kobiet", "tulipan"], ["Imieniny", "życzenia"], ["Baby shower", "brzuszek"], ["Wieczór kawalerski", "przyjaciele"], ["Osiemnastka", "dorosłość"], ["Studniówka", "polonez"], ["Matura", "egzamin"], ["Rocznica", "wspomnienia"], ["Parapetówka", "nowe mieszkanie"], ["Pogrzeb", "czarny"], ["Dożynki", "wieniec"], ["Noc Kupały", "wianki"], ["Karnawał", "maski"], ["Ostatki", "zabawa"], ["Wielki Piątek", "post"], ["Dzień Babci", "laurka"], ["Black Friday", "promocje"], ["Oktoberfest", "piwo"], ["Tłusty czwartek", "pączki"], ["Prima Aprilis", "żart"], ["Dzień Ojca", "krawat"], ["Pierwszy dzień szkoły", "tornister"], ["Święto Niepodległości", "flaga"], ["Trzech Króli", "kreda"], ["Gender reveal", "balon"], ["Zaręczyny", "pierścionek"], ["Wigilia firmowa", "szef"]], "Szkoła i praca": [["Tablica", "kreda"], ["Dziennik", "oceny"], ["Sprawdzian", "kartkówka"], ["Ściąga", "rękaw"], ["Przerwa", "dzwonek"], ["Wywiadówka", "rodzice"], ["Świadectwo", "czerwony pasek"], ["Plecak", "książki"], ["Piórnik", "długopisy"], ["Dyrektor", "gabinet"], ["Wycieczka szkolna", "autobus"], ["Wf", "sala gimnastyczna"], ["Stołówka", "obiad"], ["Wakacje", "lato"], ["Ferie", "zima"], ["Praca domowa", "zeszyt"], ["Korepetycje", "pomoc"], ["Studia", "sesja"], ["Egzamin", "stres"], ["Obrona", "dyplom"], ["Akademik", "współlokator"], ["Rozmowa kwalifikacyjna", "CV"], ["Szef", "decyzje"], ["Premia", "bonus"], ["Urlop", "odpoczynek"], ["Nadgodziny", "wieczór"], ["Zebranie", "prezentacja"], ["Open space", "biurka"], ["Home office", "kapcie"], ["Przerwa kawowa", "ekspres"], ["Excel", "tabelki"], ["Mail", "skrzynka"], ["Deadline", "termin"], ["Wypłata", "konto"], ["Zwolnienie", "L4"], ["Integracja", "impreza firmowa"], ["Delegacja", "podróż"], ["Awans", "wyżej"], ["Kalendarz", "spotkania"], ["Drukarka biurowa", "zacięcie"]], "Ciało i zdrowie": [["Serce", "bicie"], ["Mózg", "myślenie"], ["Zęby", "szczoteczka"], ["Oko", "widzenie"], ["Ucho", "słuch"], ["Nos", "zapach"], ["Język", "smak"], ["Włosy", "grzebień"], ["Paznokcie", "lakier"], ["Kolano", "zgięcie"], ["Łokieć", "ręka"], ["Brzuch", "pępek"], ["Plecy", "kręgosłup"], ["Stopa", "but"], ["Dłoń", "palce"], ["Kichanie", "katar"], ["Czkawka", "nagle"], ["Ziewanie", "zmęczenie"], ["Chrapanie", "noc"], ["Gorączka", "termometr"], ["Siniak", "fioletowy"], ["Plaster", "rana"], ["Gips", "złamanie"], ["Szczepionka", "igła"], ["Okulista", "litery"], ["Masaż", "relaks"], ["Tatuaż", "tusz"], ["Pieg", "twarz"], ["Zmarszczki", "wiek"], ["Dołeczki", "uśmiech"], ["Broda", "golenie"], ["Wąsy", "pod nosem"], ["Pępek", "brzuch"], ["Łaskotki", "śmiech"], ["Gęsia skórka", "zimno"], ["Sen", "łóżko"], ["Kac", "ból głowy"], ["Siwe włosy", "wiek"], ["Odciski", "but"], ["Opalenizna", "słońce"]], "Gry": [["Szachy", "mat"], ["Warcaby", "damka"], ["Chińczyk", "pionki"], ["Monopoly", "hotele"], ["Scrabble", "litery"], ["Uno", "kolory"], ["Makao", "karty"], ["Poker", "blef"], ["Jenga", "wieża"], ["Twister", "maty"], ["Kalambury", "pokazywanie"], ["Państwa-miasta", "litera"], ["Statki", "trafiony"], ["Kółko i krzyżyk", "trzy w rzędzie"], ["Wisielec", "litery"], ["Domino", "kostki"], ["Bingo", "numery"], ["Ruletka", "czerwone"], ["Minecraft", "bloki"], ["Fortnite", "battle royale"], ["Among Us", "impostor"], ["The Sims", "ludziki"], ["Tetris", "klocki"], ["Pac-Man", "kropki"], ["Super Mario", "grzybek"], ["FIFA", "piłka"], ["Wiedźmin", "Geralt"], ["Pokemon", "łapanie"], ["Angry Birds", "proca"], ["Candy Crush", "cukierki"], ["Grand Theft Auto", "samochody"], ["Call of Duty", "strzelanka"], ["League of Legends", "drużyna"], ["Saper", "miny"], ["Pasjans", "karty"], ["Mafia", "noc"], ["Pictionary", "rysowanie"], ["Dobble", "symbole"], ["Czarny Piotruś", "karta"], ["Sudoku", "cyfry"]], "Impreza": [["DJ", "muzyka"], ["Konfetti", "papierki"], ["Balony", "hel"], ["Tort", "świeczki"], ["Prezent", "kokarda"], ["Toast", "kieliszki"], ["Parkiet", "taniec"], ["Karaoke", "śpiew"], ["Selfie", "telefon"], ["Przebranie", "kostium"], ["Grill", "kiełbaski"], ["Ognisko", "gitara"], ["Fotobudka", "zdjęcia"], ["Kac", "poranek"], ["After party", "później"], ["Przekąski", "chipsy"], ["Poncz", "miska"], ["Beer pong", "kubki"], ["Piñata", "kij"], ["Sztuczne ognie", "niebo"], ["Kula dyskotekowa", "błysk"], ["Bramkarz", "wejście"], ["Lista gości", "zaproszenie"], ["Wodzirej", "zabawy"], ["Oczepiny", "welon"], ["Pierwszy taniec", "para młoda"], ["Sąsiad", "hałas"], ["Taksówka do domu", "noc"], ["Domówka", "mieszkanie"], ["Gra w butelkę", "kręcenie"], ["Prawda czy wyzwanie", "pytanie"], ["Limbo", "kij"], ["Pociąg taneczny", "wąż"], ["Okrzyk sto lat", "śpiew"], ["Dress code", "strój"], ["Open bar", "drinki"], ["Szampan", "korek"], ["Świeczki", "dmuchanie"], ["Neon", "światło"], ["Playlista", "piosenki"]]};
+/* ---------- texts ---------- */
+const T={
+pl:{title:'Kto jest imposterem? · Osjaków 2026',h1:'Kto jest <em>imposterem?</em>',intro:'Świąteczna edycja. Wszyscy znają tajne słowo, oprócz jednej osoby. Mówcie skojarzenia, blefujcie i głosujcie.',heroAlt:'Zimowa wioska nocą: grupa przyjaciół w świątecznych czapkach, a w środku zamaskowany imposter w czerwonym kapturze',
+mSingle:'Jeden telefon',mSingleSub:'Podajecie sobie urządzenie po kolei',mHost:'Hostuj grę',mHostSub:'Ty ustawiasz, inni dołączają kodem',mJoin:'Dołącz do gry',mJoinSub:'Wpisz kod pokoju od hosta',homeNote:'Gra na wielu telefonach działa najlepiej, gdy wszyscy są w tej samej sieci Wi-Fi. Połączenia są szyfrowane, a gra niczego nie zapisuje.',
+setupSingle:'Ustawienia gry',setupHost:'Hostujesz grę',players:'Gracze',namePh:'Imię gracza',add:'Dodaj',remove:'Usuń',
+roomCode:'Kod pokoju',copyLink:'Kopiuj link',copied:'Skopiowano!',roomOpening:'Tworzę pokój…',roomReady:'Zeskanuj kod QR albo otwórz link i wpisz kod.',roomErr:'Nie udało się utworzyć pokoju. Sprawdź internet i spróbuj ponownie.',roomLost:'Utracono połączenie z serwerem, łączę ponownie…',
+lobby:'Lobby',hostPlays:'Ja (host) też gram',hostNickPh:'Twój nick',lobbyEmpty:'Nikt jeszcze nie dołączył',you:'Ty',lobbyHint:'Wyślij link rodzinie (np. na WhatsAppie) albo pokaż kod QR. Gracza możesz usunąć przyciskiem ✕.',
+imposters:'Imposterzy',fixed:'Stała liczba',range:'Losowo z przedziału',impCount:'Liczba imposterów',min:'Minimum',max:'Maksimum',rangeNote:'Nikt nie wie, ilu jest imposterów. Minimum 0 oznacza, że czasem nie ma żadnego.',
+word:'Słowo',wBank:'Losowe z kategorii',wCustom:'Własne słowo',selAll:'Zaznacz wszystkie',selNone:'Odznacz',pool:'{n} haseł w puli',wordPh:'np. Zakopane',wordNote:'Słowo zobaczą wszyscy oprócz imposterów. Nie pokazuj ekranu innym.',catOn:'Pokaż kategorię na kartach (wszystkim, także imposterom)',catPh:'Kategoria, np. Miasta',
+hintT:'Podpowiedź dla impostera',hintOn:'Imposter dostaje podpowiedź',hAuto:'Automatyczna',hOwn:'Własna',hintPh:'np. góry',timerT:'Czas i język',minutes:'Minuty dyskusji (0 = bez limitu)',langT:'Język gry',
+startSingle:'Rozdaj karty',startHost:'Rozdaj karty wszystkim',
+wPlayers:'Potrzeba co najmniej 3 graczy.',wImp:'Ustaw co najmniej 1 impostera albo wybierz losowy przedział.',wMany:'Przy {n} graczach może być najwyżej {m} imposterów. Nadmiar zostanie obcięty.',wCat:'Wybierz co najmniej jedną kategorię.',wWord:'Wpisz własne słowo.',
+passT:'Rozdawanie',passCnt:'Gracz {i} z {n}',passNext:'Ukryj i podaj dalej',passLast:'Ukryj i zaczynamy',
+cardHidden:'Dotknij, aby odpakować kartę',role:'Twoja rola',hint:'Podpowiedź',noHint:'Bez podpowiedzi',impSub:'Nie znasz słowa. Słuchaj i blefuj.',secret:'Tajne słowo',civSub:'Znajdź impostera, ale nie zdradź słowa.',category:'Kategoria',noCard:'Brak karty',
+discT:'Dyskusja',starts:'Pierwsze skojarzenie mówi',startTimer:'Start czasu',pause:'Pauza',resume:'Wznów',timeUp:'Koniec czasu',reset:'Od nowa',revealBtn:'Pokaż imposterów',discInfo:'Karty dostało {n} graczy.',
+r1:'Po kolei każdy mówi jedno słowo kojarzące się z tajnym słowem.',r2:'Imposter nie zna słowa, więc musi zgadywać i blefować.',r3:'Po 1–2 rundach głosujecie, kto jest imposterem.',r4:'Złapany imposter może jeszcze wygrać, jeśli zgadnie słowo.',
+revT:'Odkrycie',revAlt:'Imposter złapany: przyjaciele wskazują na niego palcami i się śmieją',imp1:'Imposter',impN:'Imposterzy',nobody:'Nikt! Nie było impostera',hintOf:'Podpowiedź impostera: {h}',catOf:'Kategoria: {c}',again:'Nowa runda',change:'Zmień ustawienia',waitHost:'Czekaj, aż host zacznie nową rundę.',
+joinT:'Dołącz do gry',nickT:'Twój nick',nickPh:'np. Kasia',joinBtn:'Dołącz',connecting:'Łączenie…',notFound:'Nie znaleziono pokoju {c}. Sprawdź kod i czy host ma otwartą grę.',netErr:'Problem z połączeniem. Spróbuj ponownie.',
+inLobby:'Jesteś w lobby, {n}!',waitDeal:'Czekaj, aż host rozda karty.',roundOn:'Runda już trwa. Dołączysz w następnej.',hostLeft:'Połączenie z hostem zostało przerwane.',kicked:'Host usunął Cię z gry.',retry:'Połącz ponownie',pcardT:'Twoja karta',pcardNote:'Dotknij karty, aby ją odkryć lub schować. Host zdecyduje, kiedy pokazać imposterów.',
+dealtTo:'w grze',shareWa:'WhatsApp',shareMore:'Udostępnij',copyCode:'Kopiuj kod',qrBig:'QR na cały ekran',logT:'Dziennik gry',scoresT:'Wyniki',resetScores:'Wyzeruj wyniki',resetSure:'Na pewno? Dotknij ponownie',show:'Pokaż kartę',hide:'Schowaj kartę',autoHide:'Karta sama się schowa po 10 sekundach albo gdy wyjdziesz z aplikacji.',whoWon:'Kto wygrał tę rundę?',winImp:'🎭 Imposter',winPl:'👥 Gracze',pointsRule:'Wygrywają gracze: +1 dla każdego · Wygrywa imposter: +2',invite:'Zaproś kogoś',scanHint:'Zeskanuj aparatem telefonu albo wyślij link.',close:'Zamknij',round:'runda {n}',
+waMsg:'🎄 Zagraj z nami w „Kto jest imposterem?” 🎭\nKod pokoju: {c}\nDołącz tutaj: {u}',logRoom:'Pokój {c} otwarty',logJoin:'{n} dołącza',logBack:'{n} wraca do gry',logLeft:'{n} wychodzi',logKick:'Usunięto: {n}',logDeal:'Runda {r} rozdana · graczy: {p}',logReveal:'Runda {r}: odkrycie imposterów',logWinImp:'Runda {r}: wygrywa imposter ({n})',logWinPl:'Runda {r}: wygrywają gracze',logReset:'Wyniki wyzerowane',toastJoin:'{n} dołącza!',toastLeft:'{n} wychodzi'},
+en:{title:'Who’s the imposter? · Osjaków 2026',h1:'Who’s the <em>imposter?</em>',intro:'Christmas edition. Everyone knows the secret word, except one person. Give clues, bluff and vote.',heroAlt:'A winter village at night: a group of friends in festive hats, and in the middle a masked imposter in a red hood',
+mSingle:'One phone',mSingleSub:'Pass the device around the table',mHost:'Host a game',mHostSub:'You set it up, others join with a code',mJoin:'Join a game',mJoinSub:'Enter the room code from the host',homeNote:'Playing on several phones works best when everyone is on the same Wi-Fi. Connections are encrypted and the game stores nothing.',
+setupSingle:'Game settings',setupHost:'You are hosting',players:'Players',namePh:'Player name',add:'Add',remove:'Remove',
+roomCode:'Room code',copyLink:'Copy link',copied:'Copied!',roomOpening:'Creating the room…',roomReady:'Scan the QR code, or open the link and enter the code.',roomErr:'Couldn’t create the room. Check your internet and try again.',roomLost:'Lost connection to the server, reconnecting…',
+lobby:'Lobby',hostPlays:'I (the host) am playing too',hostNickPh:'Your nickname',lobbyEmpty:'Nobody has joined yet',you:'You',lobbyHint:'Send the link to your family (e.g. on WhatsApp) or show the QR code. Remove a player with ✕.',
+imposters:'Imposters',fixed:'Fixed number',range:'Random range',impCount:'Number of imposters',min:'Minimum',max:'Maximum',rangeNote:'Nobody knows how many imposters there are. A minimum of 0 means sometimes there are none.',
+word:'Word',wBank:'Random from categories',wCustom:'Custom word',selAll:'Select all',selNone:'Clear',pool:'{n} words in the pool',wordPh:'e.g. Paris',wordNote:'Everyone except the imposters will see this word. Don’t show your screen.',catOn:'Show the category on the cards (to everyone, imposters too)',catPh:'Category, e.g. Cities',
+hintT:'Hint for the imposter',hintOn:'The imposter gets a hint',hAuto:'Automatic',hOwn:'Custom',hintPh:'e.g. mountains',timerT:'Time and language',minutes:'Discussion minutes (0 = no limit)',langT:'Game language',
+startSingle:'Deal the cards',startHost:'Deal cards to everyone',
+wPlayers:'You need at least 3 players.',wImp:'Set at least 1 imposter, or choose a random range.',wMany:'With {n} players there can be at most {m} imposters. Extra ones will be dropped.',wCat:'Choose at least one category.',wWord:'Type your custom word.',
+passT:'Dealing',passCnt:'Player {i} of {n}',passNext:'Hide and pass it on',passLast:'Hide and let’s start',
+cardHidden:'Tap to unwrap your card',role:'Your role',hint:'Hint',noHint:'No hint',impSub:'You don’t know the word. Listen and bluff.',secret:'Secret word',civSub:'Find the imposter, but don’t give the word away.',category:'Category',noCard:'No card',
+discT:'Discussion',starts:'The first clue comes from',startTimer:'Start timer',pause:'Pause',resume:'Resume',timeUp:'Time’s up',reset:'Restart',revealBtn:'Reveal the imposters',discInfo:'{n} players got cards.',
+r1:'Take turns saying one word linked to the secret word.',r2:'The imposter doesn’t know the word, so they have to guess and bluff.',r3:'After 1–2 rounds, vote on who the imposter is.',r4:'A caught imposter can still win by guessing the word.',
+revT:'The reveal',revAlt:'The imposter is caught: friends point and laugh while the mask slips off',imp1:'Imposter',impN:'Imposters',nobody:'Nobody! There was no imposter',hintOf:'Imposter’s hint: {h}',catOf:'Category: {c}',again:'New round',change:'Change settings',waitHost:'Wait for the host to start a new round.',
+joinT:'Join a game',nickT:'Your nickname',nickPh:'e.g. Kate',joinBtn:'Join',connecting:'Connecting…',notFound:'Room {c} not found. Check the code and that the host has the game open.',netErr:'Connection problem. Please try again.',
+inLobby:'You’re in the lobby, {n}!',waitDeal:'Wait for the host to deal the cards.',roundOn:'A round is already going. You’ll join the next one.',hostLeft:'The connection to the host was lost.',kicked:'The host removed you from the game.',retry:'Reconnect',pcardT:'Your card',pcardNote:'Tap the card to show or hide it. The host decides when to reveal the imposters.',
+dealtTo:'playing',shareWa:'WhatsApp',shareMore:'Share',copyCode:'Copy code',qrBig:'Full-screen QR',logT:'Game log',scoresT:'Scoreboard',resetScores:'Reset scores',resetSure:'Sure? Tap again',show:'Show card',hide:'Hide card',autoHide:'The card hides itself after 10 seconds or when you leave the app.',whoWon:'Who won this round?',winImp:'🎭 Imposter',winPl:'👥 Players',pointsRule:'Players win: +1 each · Imposter wins: +2',invite:'Invite someone',scanHint:'Scan with a phone camera, or send the link.',close:'Close',round:'round {n}',
+waMsg:'🎄 Play “Who’s the imposter?” with us 🎭\nRoom code: {c}\nJoin here: {u}',logRoom:'Room {c} opened',logJoin:'{n} joined',logBack:'{n} is back',logLeft:'{n} left',logKick:'Removed: {n}',logDeal:'Round {r} dealt · players: {p}',logReveal:'Round {r}: imposters revealed',logWinImp:'Round {r}: the imposter wins ({n})',logWinPl:'Round {r}: the players win',logReset:'Scores reset',toastJoin:'{n} joined!',toastLeft:'{n} left'}
+};
 
+/* ---------- storage & config ---------- */
 const store={get(k,d){try{const v=localStorage.getItem('imp_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('imp_'+k,JSON.stringify(v))}catch(e){}}};
-const DEF={names:['Ania','Bartek','Celina','Darek'],impMode:'fixed',imp:1,min:1,max:2,cats:null,wordMode:'bank',word:'',hintOn:true,catOn:false,customCat:'',hintMode:'bank',hint:'',minutes:3,hostPlays:true,hostNick:''};
-let cfg=Object.assign({},DEF,store.get('cfg',{}));
-if(!Array.isArray(cfg.cats)||!store.get('v2',false)){cfg.cats=Object.keys(BANK);store.set('v2',true)}
-const save=()=>store.set('cfg',cfg);
-let recent=store.get('recent',[]);
+const navLang=(navigator.language||'').toLowerCase().startsWith('pl')?'pl':'en';
+const DEF={lang:navLang,names:null,impMode:'fixed',imp:1,min:1,max:2,cats:{},wordMode:'bank',word:'',hintOn:true,catOn:false,customCat:'',hintMode:'bank',hint:'',minutes:3,hostPlays:true,hostNick:''};
+let cfg=Object.assign({},DEF,store.get('cfg3',{}));
+if(!cfg.names)cfg.names=cfg.lang==='pl'?['Ania','Bartek','Celina','Darek']:['Anna','Ben','Chloe','David'];
+if(!cfg.cats||Array.isArray(cfg.cats))cfg.cats={};
+['pl','en'].forEach(l=>{if(!Array.isArray(cfg.cats[l]))cfg.cats[l]=Object.keys(BANKS[l]);cfg.cats[l]=cfg.cats[l].filter(c=>BANKS[l][c])});
+const save=()=>store.set('cfg3',cfg);
+const L=()=>cfg.lang;
+const t=(k,v)=>{let s=(T[L()]&&T[L()][k])??T.pl[k]??k;if(v)for(const x in v)s=s.split('{'+x+'}').join(v[x]);return s};
+const BANK=()=>BANKS[L()];
+let recent=store.get('recent_'+L(),[]);
 
-let mode='single'; // single | host | player
-let views=$$('[data-view]');
-let current='home';
+function applyLang(){
+  document.documentElement.lang=L();document.title=t('title');
+  $$('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
+  $$('[data-th]').forEach(e=>e.innerHTML=t(e.dataset.th));
+  $$('[data-tp]').forEach(e=>e.placeholder=t(e.dataset.tp));
+  $$('[data-ta]').forEach(e=>e.alt=t(e.dataset.ta));
+  $$('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===L()));
+  recent=store.get('recent_'+L(),[]);
+  if(typeof paintCats==='function'){paintCats();paintSetupTitle();validate();paintMode();renderLobby();if(current==='pass')showPass();if(current==='disc')paintClock()}
+  if(typeof setShare==='function'){if(shareCode)setShare(shareCode);paintScores();paintWin();openCards.forEach(el=>el.repaint());$$('[data-eye]').forEach(b=>{const el=document.getElementById(b.dataset.eye);if(el&&el.repaint)el.repaint()})}
+  $('#clockBtn').textContent=t(clk?'pause':(left<total&&left>0?'resume':(left<=0&&total>0?'timeUp':'startTimer')));
+}
+$$('[data-lang]').forEach(b=>b.onclick=()=>{cfg.lang=b.dataset.lang;save();applyLang()});
+
+let mode='single';let current='home';
+const views=$$('[data-view]');
 function show(v){current=v;views.forEach(s=>s.hidden=s.dataset.view!==v);window.scrollTo(0,0)}
 $$('[data-back]').forEach(b=>b.onclick=()=>{
-  const t=b.dataset.back||'home';
-  if(t==='home'&&mode==='player')leaveRoom();
-  if(t==='join'&&mode==='player'){show('join');return}
-  if(t==='home'&&mode==='host')stopHosting();
-  stopClock();show(t)});
+  const to=b.dataset.back;
+  if(mode==='player'&&(to==='home'))leaveAsPlayer();
+  if(mode==='host'&&to==='home')stopHosting();
+  if(to==='setup'&&mode==='host'){stopClock();openHostSetup();return}
+  stopClock();show(to)});
 
 /* ---------- setup ---------- */
-function seg(id,key,after){
-  const el=$(id);
-  const paint=()=>el.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===cfg[key]));
-  el.querySelectorAll('button').forEach(b=>b.onclick=()=>{cfg[key]=b.dataset.v;save();paint();after&&after()});
-  paint();
-}
-const LIM={imp:[0,10],min:[0,10],max:[0,10],minutes:[0,10]};
+function seg(id,key){const el=$(id);el.querySelectorAll('button').forEach(b=>b.onclick=()=>{cfg[key]=b.dataset.v;save();paintMode()})}
+seg('#impSeg','impMode');seg('#wordSeg','wordMode');seg('#hintSeg','hintMode');
+const LIM={imp:[0,10],min:[0,10],max:[0,10],minutes:[0,15]};
 function paintSteps(){$$('.step').forEach(s=>s.querySelector('output').textContent=cfg[s.dataset.key])}
 $$('.step').forEach(s=>s.querySelectorAll('button').forEach(b=>b.onclick=()=>{
-  const k=s.dataset.key,[lo,hi]=LIM[k];
-  cfg[k]=Math.max(lo,Math.min(hi,cfg[k]+(+b.dataset.d)));
-  if(k==='min'&&cfg.max<cfg.min)cfg.max=cfg.min;
-  if(k==='max'&&cfg.min>cfg.max)cfg.min=cfg.max;
+  const k=s.dataset.key,[lo,hi]=LIM[k];cfg[k]=Math.max(lo,Math.min(hi,cfg[k]+(+b.dataset.d)));
+  if(k==='min'&&cfg.max<cfg.min)cfg.max=cfg.min;if(k==='max'&&cfg.min>cfg.max)cfg.min=cfg.max;
   save();paintSteps();validate()}));
-
 function paintMode(){
+  [['#impSeg','impMode'],['#wordSeg','wordMode'],['#hintSeg','hintMode']].forEach(([id,k])=>$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===cfg[k])));
   $('#impFixed').hidden=cfg.impMode!=='fixed';$('#impRange').hidden=cfg.impMode!=='range';
   $('#cats').hidden=$('#catTools').hidden=cfg.wordMode!=='bank';$('#wordCustom').hidden=cfg.wordMode!=='custom';
   $('#hintWrap').hidden=!cfg.hintOn;
+  const forceCustom=cfg.wordMode==='custom';$('#hintSeg').hidden=forceCustom;$('#hint').hidden=!forceCustom&&cfg.hintMode!=='custom';
   $('#customCat').hidden=!(cfg.catOn&&cfg.wordMode==='custom');
-  const forceCustom=cfg.wordMode==='custom';
-  $('#hintSeg').hidden=forceCustom;
-  $('#hint').hidden=!forceCustom&&cfg.hintMode!=='custom';
   validate();
 }
-seg('#impSeg','impMode',paintMode);seg('#wordSeg','wordMode',paintMode);seg('#hintSeg','hintMode',paintMode);
-
 function paintCats(){
-  const n=cfg.cats.reduce((a,c)=>a+(BANK[c]?BANK[c].length:0),0);
-  $('#catCount').textContent=n+' haseł w puli';
-  $('#cats').innerHTML=Object.keys(BANK).map(c=>`<button type="button" data-c="${esc(c)}" aria-pressed="${cfg.cats.includes(c)}">${esc(c)}</button>`).join('');
-  $('#cats').querySelectorAll('button').forEach(b=>b.onclick=()=>{
-    const c=b.dataset.c;cfg.cats=cfg.cats.includes(c)?cfg.cats.filter(x=>x!==c):[...cfg.cats,c];save();paintCats();validate()});
+  const sel=cfg.cats[L()];const B=BANK();
+  $('#catCount').textContent=t('pool',{n:sel.reduce((a,c)=>a+(B[c]?B[c].length:0),0)});
+  $('#cats').innerHTML=Object.keys(B).map(c=>`<button type="button" data-c="${esc(c)}" aria-pressed="${sel.includes(c)}">${esc(c)}</button>`).join('');
+  $('#cats').querySelectorAll('button').forEach(b=>b.onclick=()=>{const c=b.dataset.c,a=cfg.cats[L()];cfg.cats[L()]=a.includes(c)?a.filter(x=>x!==c):[...a,c];save();paintCats();validate()});
 }
+$('#catAll').onclick=()=>{cfg.cats[L()]=Object.keys(BANK());save();paintCats();validate()};
+$('#catNone').onclick=()=>{cfg.cats[L()]=[];save();paintCats();validate()};
 function paintNames(){
-  $('#names').innerHTML=cfg.names.map((n,i)=>`<div class="row"><input type="text" value="${esc(n)}" data-i="${i}" maxlength="20" aria-label="Gracz ${i+1}"><button type="button" class="ghost" data-del="${i}" aria-label="Usuń">✕</button></div>`).join('');
+  $('#names').innerHTML=cfg.names.map((n,i)=>`<div class="row"><input type="text" value="${esc(n)}" data-i="${i}" maxlength="20" aria-label="${esc(t('players'))} ${i+1}"><button type="button" class="ghost" data-del="${i}" aria-label="${esc(t('remove'))}">✕</button></div>`).join('');
   $('#names').querySelectorAll('input').forEach(inp=>inp.oninput=()=>{cfg.names[+inp.dataset.i]=inp.value;save();validate()});
   $('#names').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{cfg.names.splice(+b.dataset.del,1);save();paintNames();validate()});
 }
 $('#addForm').onsubmit=e=>{e.preventDefault();const v=$('#newName').value.trim();if(!v)return;cfg.names.push(v);$('#newName').value='';save();paintNames();validate();$('#newName').focus()};
-[['#word','word'],['#hint','hint'],['#customCat','customCat'],['#hostNick','hostNick']].forEach(([s,k])=>{$(s).value=cfg[k];$(s).oninput=()=>{cfg[k]=$(s).value;save();validate();if(k==='hostNick'&&room)room.presence({as:'host',nick:hostNickVal()}).catch(()=>{})}});
-$('#catOn').checked=cfg.catOn;$('#catOn').onchange=()=>{cfg.catOn=$('#catOn').checked;save();paintMode()};
-$('#hintOn').checked=cfg.hintOn;$('#hintOn').onchange=()=>{cfg.hintOn=$('#hintOn').checked;save();paintMode()};
-$('#hostPlays').checked=cfg.hostPlays;$('#hostPlays').onchange=()=>{cfg.hostPlays=$('#hostPlays').checked;save();renderLobby()};
+[['#word','word'],['#hint','hint'],['#customCat','customCat'],['#hostNick','hostNick']].forEach(([s,k])=>{$(s).value=cfg[k];$(s).oninput=()=>{cfg[k]=$(s).value;save();validate();if(k==='hostNick'){renderLobby();clearTimeout(window._nt);window._nt=setTimeout(broadcastLobby,400)}}});
+[['#hintOn','hintOn'],['#catOn','catOn'],['#hostPlays','hostPlays']].forEach(([s,k])=>{$(s).checked=cfg[k];$(s).onchange=()=>{cfg[k]=$(s).checked;save();paintMode();renderLobby();if(k==='hostPlays')broadcastLobby()}});
+function paintSetupTitle(){$('#setupTitle').textContent=t(mode==='host'?'setupHost':'setupSingle');$('#startBtn').textContent=t(mode==='host'?'startHost':'startSingle')}
 
-function playerList(){
-  if(mode==='single')return cfg.names.map(n=>n.trim()).filter(Boolean).map(n=>({nick:n}));
-  return lobbyPlayers();
-}
+function playerList(){return mode==='host'?lobbyPlayers():cfg.names.map(n=>n.trim()).filter(Boolean).map(n=>({nick:n}))}
 function validate(){
   const n=playerList().length;let w='';
-  if(n<3)w='Potrzeba co najmniej 3 graczy.';
-  else{
-    const maxImp=cfg.impMode==='fixed'?cfg.imp:cfg.max;
-    if(cfg.impMode==='fixed'&&cfg.imp<1)w='Ustaw co najmniej 1 impostera albo wybierz losowy przedział.';
-    else if(maxImp>n-1)w=`Przy ${n} graczach może być najwyżej ${n-1} imposterów. Nadmiar zostanie obcięty.`;
-  }
-  if(cfg.wordMode==='bank'&&!cfg.cats.length)w='Wybierz co najmniej jedną kategorię.';
-  if(cfg.wordMode==='custom'&&!cfg.word.trim())w='Wpisz własne słowo.';
-  $('#setupWarn').textContent=w;
-  $('#startBtn').disabled=n<3||(cfg.wordMode==='bank'&&!cfg.cats.length)||(cfg.wordMode==='custom'&&!cfg.word.trim())||(cfg.impMode==='fixed'&&cfg.imp<1);
+  const bad=(cfg.wordMode==='bank'&&!cfg.cats[L()].length)||(cfg.wordMode==='custom'&&!cfg.word.trim())||(cfg.impMode==='fixed'&&cfg.imp<1);
+  if(n<3)w=t('wPlayers');
+  else if(cfg.impMode==='fixed'&&cfg.imp<1)w=t('wImp');
+  else{const mx=cfg.impMode==='fixed'?cfg.imp:cfg.max;if(mx>n-1)w=t('wMany',{n,m:n-1})}
+  if(cfg.wordMode==='bank'&&!cfg.cats[L()].length)w=t('wCat');
+  if(cfg.wordMode==='custom'&&!cfg.word.trim())w=t('wWord');
+  $('#setupWarn').textContent=w;$('#startBtn').disabled=n<3||bad;
 }
 
 function makeRound(players){
   const n=players.length;let word,hint='',cat='';
   if(cfg.wordMode==='custom'){word=cfg.word.trim();hint=cfg.hint.trim();cat=cfg.customCat.trim()}
   else{
-    let pool=cfg.cats.flatMap(c=>(BANK[c]||[]).map(p=>[p[0],p[1],c]));
+    const B=BANK();let pool=cfg.cats[L()].flatMap(c=>(B[c]||[]).map(p=>[p[0],p[1],c]));
     const fresh=pool.filter(p=>!recent.includes(p[0]));if(fresh.length)pool=fresh;
     const p=pool[rand(pool.length)];word=p[0];cat=p[2];hint=cfg.hintMode==='custom'&&cfg.hint.trim()?cfg.hint.trim():p[1];
-    recent=[word,...recent].slice(0,400);store.set('recent',recent);
+    recent=[word,...recent].slice(0,500);store.set('recent_'+L(),recent);
   }
-  if(!cfg.hintOn)hint='';
-  if(!cfg.catOn)cat='';
-  let k=cfg.impMode==='fixed'?cfg.imp:cfg.min+rand(cfg.max-cfg.min+1);
-  k=Math.max(0,Math.min(k,n-1));
+  if(!cfg.hintOn)hint='';if(!cfg.catOn)cat='';
+  let k=cfg.impMode==='fixed'?cfg.imp:cfg.min+rand(cfg.max-cfg.min+1);k=Math.max(0,Math.min(k,n-1));
   const imps=new Set(shuffle([...Array(n).keys()]).slice(0,k));
-  const cards=players.map((p,i)=>imps.has(i)?{imp:true,hint,cat}:{imp:false,word,cat});
-  let starter=rand(n);
-  return {word,hint,cat,k,imps:[...imps].map(i=>players[i].nick),cards,starter:players[starter].nick};
+  return {word,hint,cat,imps:[...imps].map(i=>players[i].nick),cards:players.map((p,i)=>imps.has(i)?{imp:true,hint,cat}:{imp:false,word,cat}),starter:players[rand(n)].nick,players};
 }
 
+/* ---------- card ---------- */
 function cardHTML(c){
-  if(!c)return '<div class="hid"><b>?</b>Brak karty</div>';
-  const ct=c.cat?`<div class="ct">Kategoria: <b>${esc(c.cat)}</b></div>`:'';
-  if(c.imp)return `<div>${ct}<div class="k">Twoja rola</div><div class="w wi">IMPOSTER</div>${c.hint?`<div class="h">Podpowiedź: <b>${esc(c.hint)}</b></div>`:'<div class="h">Bez podpowiedzi</div>'}<div class="s">Nie znasz słowa. Słuchaj i blefuj.</div></div>`;
-  const L=Math.max(...String(c.word).split(/\s+/).map(x=>x.length),1);const fs=Math.min(11,72/(L*.82)).toFixed(2);
-  return `<div>${ct}<div class="k">Tajne słowo</div><div class="w" style="font-size:clamp(16px,${fs}cqi,54px)">${esc(c.word)}</div><div class="s">Znajdź impostera, ale nie zdradź słowa.</div></div>`;
+  if(!c)return `<div class="hid">${esc(t('noCard'))}</div>`;
+  const ct=c.cat?`<div class="ct">${esc(t('category'))}: <b>${esc(c.cat)}</b></div>`:'';
+  if(c.imp)return `<div>${ct}<div class="k">${esc(t('role'))}</div><div class="w wi">IMPOSTER</div>${c.hint?`<div class="h">${esc(t('hint'))}: <b>${esc(c.hint)}</b></div>`:`<div class="h">${esc(t('noHint'))}</div>`}<div class="s">${esc(t('impSub'))}</div></div>`;
+  const Lw=Math.max(...String(c.word).split(/\s+/).map(x=>x.length),1);const fs=Math.min(11,72/(Lw*.82)).toFixed(2);
+  return `<div>${ct}<div class="k">${esc(t('secret'))}</div><div class="w" style="font-size:clamp(16px,${fs}cqi,54px)">${esc(c.word)}</div><div class="s">${esc(t('civSub'))}</div></div>`;
 }
-const HIDDEN='<div class="hid">Dotknij, aby odpakować kartę</div>';
-function bindCard(el,c){let open=false;const paint=()=>{el.className='card'+(open?(c&&c.imp?' imp':' civ'):'');el.innerHTML=open?cardHTML(c):HIDDEN};el.onclick=()=>{open=!open;paint();el.onreveal&&el.onreveal(open)};paint()}
+const openCards=new Set();
+function bindCard(el,c){let open=false,tm=null;
+  const paint=()=>{el.className='card'+(open?(c&&c.imp?' imp':' civ'):'');el.innerHTML=open?cardHTML(c):`<div class="hid">${esc(t('cardHidden'))}</div>`;$$(`[data-eye="${el.id}"]`).forEach(b=>b.textContent=(open?'🙈 ':'👁 ')+t(open?'hide':'show'))};
+  const set=v=>{open=v;clearTimeout(tm);if(open){openCards.add(el);tm=setTimeout(()=>set(false),10000)}else openCards.delete(el);paint();el.onreveal&&el.onreveal(open)};
+  el.onclick=()=>set(!open);el.setOpen=set;el.repaint=paint;openCards.delete(el);paint()}
+$$('[data-eye]').forEach(b=>b.onclick=()=>{const el=document.getElementById(b.dataset.eye);if(el&&el.onclick)el.onclick()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)[...openCards].forEach(el=>el.setOpen(false))});
 
-/* ---------- single phone ---------- */
+/* ---------- one phone ---------- */
 let round=null,passI=0;
-$('#goSingle').onclick=()=>{mode='single';$('#namesBox').hidden=false;$('#lobbyBox').hidden=true;$('#setupTitle').textContent='Ustawienia gry';$('#startBtn').textContent='Rozdaj karty';paintNames();validate();show('setup')};
-$('#startBtn').onclick=()=>{if(mode==='host')return hostStart();startSingle()};
-function startSingle(){round=makeRound(playerList());round.players=playerList();passI=0;showPass();show('pass')}
+$('#goSingle').onclick=()=>{mode='single';$('#namesBox').hidden=false;$('#lobbyBox').hidden=true;paintSetupTitle();paintNames();validate();show('setup')};
+$('#startBtn').onclick=()=>{if(mode==='host')hostDeal();else{round=makeRound(playerList());recordRound();passI=0;showPass();show('pass')}};
 function showPass(){
-  const p=round.players[passI];
-  $('#passCnt').textContent=`Gracz ${passI+1} z ${round.players.length}`;
-  $('#passWho').textContent=p.nick;
-  $('#passNext').disabled=true;
-  $('#passNext').textContent=passI===round.players.length-1?'Ukryj i zaczynamy':'Ukryj i podaj dalej';
-  const el=$('#passCard');el.onreveal=o=>{if(o)$('#passNext').disabled=false};bindCard(el,round.cards[passI]);
+  const n=round.players.length;$('#passCnt').textContent=t('passCnt',{i:passI+1,n});$('#passWho').textContent=round.players[passI].nick;
+  const btn=$('#passNext');btn.textContent=t(passI===n-1?'passLast':'passNext');
+  const el=$('#passCard');if(el._for!==passI){btn.disabled=true;el._for=passI;el.onreveal=o=>{if(o)btn.disabled=false};bindCard(el,round.cards[passI])}else el.repaint();
 }
 $('#passNext').onclick=()=>{passI++;if(passI<round.players.length)showPass();else toDisc()};
 function toDisc(){
   $('#starter').textContent=round.starter;
-  $('#hostCardWrap').hidden=!(mode==='host'&&round.myCard);
-  if(mode==='host'&&round.myCard)bindCard($('#hostCard'),round.myCard);
+  const mine=mode==='host'?round.myCard:null;$('#hostCardWrap').hidden=!mine;if(mine)bindCard($('#hostCard'),mine);
+  $('#discInfo').textContent=mode==='host'?t('discInfo',{n:round.players.length}):'';
   resetClock();show('disc');
 }
 
 /* ---------- clock ---------- */
 let clk=null,left=0,total=0;
-function fmt(s){return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 function paintClock(){$('#clock').textContent=fmt(left);$('#clock').classList.toggle('low',left<=10&&total>0);$('#barFill').style.width=total?(left/total*100)+'%':'0'}
-function resetClock(){stopClock();total=cfg.minutes*60;left=total;$('#clockWrap').hidden=!total;$('#clockBtn').hidden=$('#clockReset').hidden=!total;$('#clockBtn').textContent='Start czasu';paintClock()}
+function resetClock(){stopClock();total=cfg.minutes*60;left=total;$('#clockWrap').hidden=$('#clockBtn').hidden=$('#clockReset').hidden=!total;$('#clockBtn').textContent=t('startTimer');paintClock()}
 function stopClock(){if(clk){clearInterval(clk);clk=null}}
-$('#clockBtn').onclick=()=>{if(clk){stopClock();$('#clockBtn').textContent='Wznów'}else{if(left<=0)return;clk=setInterval(()=>{left--;paintClock();if(left<=0){stopClock();$('#clockBtn').textContent='Koniec czasu'}},1000);$('#clockBtn').textContent='Pauza'}};
+$('#clockBtn').onclick=()=>{if(clk){stopClock();$('#clockBtn').textContent=t('resume')}else{if(left<=0)return;clk=setInterval(()=>{left--;paintClock();if(left<=0){stopClock();$('#clockBtn').textContent=t('timeUp');try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}}},1000);$('#clockBtn').textContent=t('pause')}};
 $('#clockReset').onclick=resetClock;
 
 /* ---------- reveal ---------- */
-function paintReveal(r,isHostOrSingle){
-  $('#revImpK').textContent=r.imps.length===1?'Imposter':'Imposterzy';
-  $('#revImps').innerHTML=r.imps.length?r.imps.map(n=>`<span>${esc(n)}</span>`).join(''):'<span style="background:var(--sf2);color:var(--ink)">Nikt! Nie było impostera</span>';
+function paintReveal(r,ctrl){
+  $('#winBox').hidden=!ctrl;if(ctrl)paintWin();else{$('#revScoresWrap').hidden=!pTable.length;$('#revScores').innerHTML=scoresHTML(pTable)}
+  burst();
+  $('#revImpK').textContent=t(r.imps.length===1?'imp1':'impN');
+  $('#revImps').innerHTML=r.imps.length?r.imps.map(n=>`<span>${esc(n)}</span>`).join(''):`<span style="background:var(--sf2);color:var(--ink)">${esc(t('nobody'))}</span>`;
   $('#revWord').textContent=r.word;
-  $('#revHint').textContent=[r.cat?'Kategoria: '+r.cat:'',r.hint?'Podpowiedź impostera: '+r.hint:''].filter(Boolean).join(' · ');
-  $('#revActs').hidden=!isHostOrSingle;$('#revWait').hidden=isHostOrSingle;
-  show('reveal');
+  $('#revHint').textContent=[r.cat?t('catOf',{c:r.cat}):'',r.hint?t('hintOf',{h:r.hint}):''].filter(Boolean).join(' · ');
+  $('#revActs').hidden=!ctrl;$('#revWait').hidden=ctrl;show('reveal');
 }
-$('#revealBtn').onclick=()=>{stopClock();if(mode==='host'){hostState.phase='reveal';hostState.reveal={imps:round.imps,word:round.word,hint:round.hint,cat:round.cat};broadcast()}paintReveal(round,true)};
-$('#againBtn').onclick=()=>{if(mode==='host')hostStart();else startSingle()};
-$('#toSetup').onclick=()=>{if(mode==='host'){hostState={v:1,id:Date.now(),phase:'lobby'};broadcast();openHostSetup()}else show('setup')};
+$('#revealBtn').onclick=()=>{stopClock();const r={imps:round.imps,word:round.word,hint:round.hint,cat:round.cat};const cur=match.rounds[match.rounds.length-1];log(t('logReveal',{r:cur?cur.n:'?'}));if(mode==='host'){hostRound.phase='reveal';hostRound.reveal=r;sendAll({t:'reveal',...r})}paintReveal(r,true)};
+$('#againBtn').onclick=()=>{if(mode==='host')hostDeal();else $('#startBtn').onclick()};
+$('#toSetup').onclick=()=>{if(mode==='host'){hostRound=null;sendAll({t:'lobby'});broadcastLobby();openHostSetup()}else show('setup')};
 
-/* ---------- multi-device (room) ---------- */
-let room=null,hostState=null,timer=null,myPeerCache=null;
-const enc=(o,k)=>{const s=unescape(encodeURIComponent(JSON.stringify(o)));let r='';for(let i=0;i<s.length;i++)r+=String.fromCharCode(s.charCodeAt(i)^k.charCodeAt(i%k.length));return btoa(r)};
-const dec=(b,k)=>{const s=atob(b);let r='';for(let i=0;i<s.length;i++)r+=String.fromCharCode(s.charCodeAt(i)^k.charCodeAt(i%k.length));return JSON.parse(decodeURIComponent(escape(r)))};
-const myPeer=()=>{if(myPeerCache)return myPeerCache;const p=room&&room.peers().find(x=>x.sameTab);return p?(myPeerCache=p.peer):null};
-const hostNickVal=()=>(cfg.hostNick||'').trim().slice(0,20)||'Host';
+/* ---------- multi-phone over PeerJS ---------- */
+const PFX='osjimp26-';const ABC='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const newCode=()=>Array.from({length:5},()=>ABC[rand(ABC.length)]).join('');
+const joinUrl=c=>location.origin+location.pathname+'?room='+c;
+const peerOpts=Object.assign({debug:0},window.PEER_OPTS||{});
+let peer=null,roomCode='',conns=new Map(),hostRound=null;
+let myId=store.get('pid',null);if(!myId){myId=Math.random().toString(36).slice(2)+Date.now().toString(36);store.set('pid',myId)}
 
 function lobbyPlayers(){
-  if(!room)return[];
-  const seen={};const out=[];
-  if(cfg.hostPlays&&myPeer())out.push({peer:myPeer(),nick:hostNickVal()});
-  room.peers().forEach(p=>{
-    if(p.kind!=='viewer'||p.sameTab)return;
-    const pr=p.presence||{};if(pr.as!=='player')return;
-    out.push({peer:p.peer,nick:String(pr.nick||'Gracz').slice(0,20)||'Gracz'});
-  });
-  out.forEach(p=>{const n=p.nick;seen[n]=(seen[n]||0)+1;if(seen[n]>1)p.nick=n+' '+seen[n]});
+  const out=[];if(cfg.hostPlays)out.push({pid:'host',nick:(cfg.hostNick||'').trim().slice(0,20)||'Host'});
+  conns.forEach(p=>{if(p.nick)out.push({pid:p.pid,nick:p.nick})});
+  const seen={};out.forEach(p=>{const n=p.nick;seen[n]=(seen[n]||0)+1;if(seen[n]>1)p.nick=n+' '+seen[n]});
   return out;
 }
 function renderLobby(){
   if(mode!=='host')return;
-  const ps=lobbyPlayers();
-  $('#lobbyCount').textContent='· '+ps.length;
-  $('#lobby').innerHTML=ps.length?ps.map(p=>`<li>${esc(p.nick)}${p.peer===myPeer()?'<span>Ty</span>':''}</li>`).join(''):'<li><span>Nikt jeszcze nie dołączył</span></li>';
-  $('#hostNick').parentElement.hidden=!cfg.hostPlays;
+  const ps=lobbyPlayers();$('#lobbyCount').textContent='· '+ps.length;$('#hostNickRow').hidden=!cfg.hostPlays;
+  $('#lobby').innerHTML=ps.length?ps.map(p=>`<li><span class="nm"><span class="av">${av(p.nick)}</span>${esc(p.nick)}</span>${p.pid==='host'?`<span>${esc(t('you'))}</span>`:`<button type="button" class="kick" data-pid="${esc(p.pid)}" aria-label="${esc(t('remove'))}">✕</button>`}</li>`).join(''):`<li><span>${esc(t('lobbyEmpty'))}</span></li>`;
+  $('#lobby').querySelectorAll('.kick').forEach(b=>b.onclick=()=>{const p=conns.get(b.dataset.pid);if(p){log(t('logKick',{n:p.nick}));try{p.conn.send({t:'kick'})}catch(e){}setTimeout(()=>{try{p.conn.close()}catch(e){}},300);conns.delete(b.dataset.pid);renderLobby();broadcastLobby()}});
   validate();
 }
-function broadcast(){if(room&&hostState)room.emit('state',hostState).catch(e=>{if(e&&e.code==='not_permitted'){$('#setupWarn').textContent='Tylko właściciel lub edytor tej strony może hostować grę.';stopHosting()}})}
-function openHostSetup(){$('#namesBox').hidden=true;$('#lobbyBox').hidden=false;$('#setupTitle').textContent='Hostujesz grę';$('#startBtn').textContent='Rozdaj karty wszystkim';renderLobby();show('setup')}
-$('#goHost').onclick=async()=>{
-  if(!room)return;mode='host';
-  room.presence({as:'host',nick:hostNickVal()}).catch(()=>{});
-  hostState={v:1,id:Date.now(),phase:'lobby'};
-  try{await room.emit('state',hostState)}catch(e){if(e&&e.code==='not_permitted'){mode='single';alertBox('Hostować może tylko właściciel lub edytor tej strony. Ty możesz dołączyć jako gracz.');return}}
-  clearInterval(timer);timer=setInterval(broadcast,4000);
-  openHostSetup();
-};
-function stopHosting(){clearInterval(timer);timer=null;if(room&&hostState){hostState={v:1,id:Date.now(),phase:'lobby'};broadcast()}hostState=null;if(room)room.presence({as:null,nick:null}).catch(()=>{});mode='single'}
-function hostStart(){
-  const players=lobbyPlayers();if(players.length<3){validate();return}
-  round=makeRound(players);round.players=players;
-  const cards={};players.forEach((p,i)=>{cards[p.peer]=enc(round.cards[i],p.peer)});
-  const mi=players.findIndex(p=>p.peer===myPeer());round.myCard=mi>=0?round.cards[mi]:null;
-  hostState={v:1,id:Date.now(),phase:'cards',starter:round.starter,cards};
-  broadcast();toDisc();
+function broadcastLobby(){const names=lobbyPlayers().map(p=>p.nick);conns.forEach(p=>{if(p.nick)safeSend(p.conn,{t:'roster',names})})}
+function safeSend(c,m){try{if(c&&c.open)c.send(m)}catch(e){}}
+function sendAll(m){conns.forEach(p=>safeSend(p.conn,m))}
+function stateFor(pid){
+  if(!hostRound)return {t:'lobby'};
+  const i=hostRound.pids.indexOf(pid);
+  if(hostRound.phase==='reveal')return {t:'reveal',...hostRound.reveal};
+  if(i<0)return {t:'wait'};
+  return {t:'card',id:hostRound.id,card:hostRound.cards[i],starter:hostRound.starter};
 }
-function alertBox(msg){const n=$('#roomNote');n.textContent=msg;n.style.color='var(--red)'}
+function openHostSetup(){$('#namesBox').hidden=true;$('#lobbyBox').hidden=false;paintSetupTitle();renderLobby();show('setup')}
+function paintRoom(status){
+  $('#roomStatus').textContent=status||'';$('#roomCode').textContent=roomCode||'·····';
+  const url=roomCode?joinUrl(roomCode):'';$('#roomLink').textContent=url;$('#hostShare').classList.toggle('off',!roomCode);
+  if(roomCode){setShare(roomCode);$('#qr').innerHTML=qrSvg(url)}else $('#qr').innerHTML='';
+}
+$('#goHost').onclick=()=>{mode='host';openHostSetup();if(!peer||peer.destroyed)startRoom(0)};
+function startRoom(tries){
+  if(!window.Peer){paintRoom(t('roomErr'));return}
+  roomCode=store.get('lastRoom',null)&&tries===0?store.get('lastRoom'):newCode();
+  paintRoom(t('roomOpening'));$('#roomCode').textContent=roomCode;
+  peer=new Peer(PFX+roomCode,peerOpts);
+  peer.on('open',()=>{store.set('lastRoom',roomCode);paintRoom(t('roomReady'));log(t('logRoom',{c:roomCode}))});
+  peer.on('error',e=>{
+    if(e.type==='unavailable-id'&&tries<4){peer.destroy();store.set('lastRoom',null);startRoom(tries+1);return}
+    if(['network','server-error','socket-error','socket-closed'].includes(e.type))paintRoom(t('roomLost'));
+  });
+  peer.on('disconnected',()=>{paintRoom(t('roomLost'));setTimeout(()=>{if(peer&&!peer.destroyed&&peer.disconnected)peer.reconnect()},1500)});
+  peer.on('connection',conn=>{
+    conn.on('data',m=>{
+      if(!m||typeof m!=='object')return;
+      if(m.t==='hello'){
+        const pid=String(m.pid||conn.peer).slice(0,40);const nick=String(m.nick||'').trim().slice(0,20)||'?';
+        const old=conns.get(pid);if(old&&old.conn!==conn){old.replaced=true;try{old.conn.close()}catch(e){}}
+        const back=!!old||(hostRound&&hostRound.pids.includes(pid));
+        conns.set(pid,{conn,pid,nick});conn._pid=pid;
+        log(t(back?'logBack':'logJoin',{n:nick}));if(!old)toast(av(nick)+' '+t('toastJoin',{n:nick}));try{navigator.vibrate&&navigator.vibrate(40)}catch(e){}
+        renderLobby();broadcastLobby();safeSend(conn,stateFor(pid));safeSend(conn,{t:'score',table:scoreTable()});
+      }
+    });
+    conn.on('close',()=>{const p=conns.get(conn._pid);if(p&&p.conn===conn){conns.delete(conn._pid);log(t('logLeft',{n:p.nick}));toast(t('toastLeft',{n:p.nick}));renderLobby();broadcastLobby()}});
+  });
+}
+function stopHosting(){if(peer){sendAll({t:'bye'});setTimeout(()=>{try{peer.destroy()}catch(e){}peer=null},200)}conns=new Map();hostRound=null;mode='single'}
+function hostDeal(){
+  const players=lobbyPlayers();if(players.length<3){validate();return}
+  round=makeRound(players);recordRound();log(t('logDeal',{r:match.rounds.length,p:players.length}));
+  const mi=players.findIndex(p=>p.pid==='host');round.myCard=mi>=0?round.cards[mi]:null;
+  hostRound={id:Date.now(),phase:'cards',pids:players.map(p=>p.pid),cards:round.cards,starter:round.starter};
+  conns.forEach((p,pid)=>safeSend(p.conn,stateFor(pid)));
+  toDisc();
+}
 
 /* player side */
-let lastId=null;
-$('#goJoin').onclick=()=>{if(!room)return;mode='player';$('#nick').value=store.get('nick','');$('#joinForm').hidden=false;$('#joinWait').hidden=true;show('join');$('#nick').focus()};
-$('#joinForm').onsubmit=e=>{e.preventDefault();const n=$('#nick').value.trim().slice(0,20);if(!n)return;store.set('nick',n);
-  room.presence({as:'player',nick:n}).catch(()=>{});
-  $('#joinForm').hidden=true;$('#joinWait').hidden=false;$('#joinMsg').textContent='Jesteś w lobby, '+n;$('#joinSub2').textContent='Czekaj, aż host rozda karty.'};
-function leaveRoom(){if(room)room.presence({as:null,nick:null}).catch(()=>{});mode='single';lastId=null}
-function onState(m){
-  if(mode!=='player'||m.kind!=='viewer'||m.sameTab)return;
-  const d=m.data;if(!d||typeof d!=='object')return;
-  if($('#joinForm').hidden===false)return; // not joined yet
-  if(d.phase==='lobby'){if(current!=='join'){show('join')}$('#joinWait').hidden=false;$('#joinForm').hidden=true;$('#joinSub2').textContent='Czekaj, aż host rozda karty.';lastId=d.id;return}
-  if(d.phase==='cards'){
-    if(d.id===lastId&&current==='pcard')return;
-    const me=myPeer();const raw=d.cards&&me?d.cards[me]:null;
-    if(!raw){lastId=d.id;show('join');$('#joinSub2').textContent='Runda już trwa. Dołączysz w następnej.';return}
-    let c=null;try{c=dec(String(raw),me)}catch(e){}
-    if(!c||typeof c!=='object')return;
-    lastId=d.id;
-    bindCard($('#pCard'),{imp:!!c.imp,word:String(c.word||''),hint:String(c.hint||''),cat:String(c.cat||'')});
-    $('#pStarter').textContent=String(d.starter||'');
-    show('pcard');return;
-  }
-  if(d.phase==='reveal'&&d.reveal){
-    if(current==='reveal'&&lastId===d.id+'r')return;lastId=d.id+'r';
-    const r=d.reveal;paintReveal({imps:Array.isArray(r.imps)?r.imps.map(String):[],word:String(r.word||''),hint:String(r.hint||''),cat:String(r.cat||'')},false);
-  }
+let pconn=null,ppeer=null,pCode='',lastCardId=null,leaving=false,prevRoster=null,pTable=[];
+$('#goJoin').onclick=()=>openJoin('');
+function openJoin(code){mode='player';$('#joinCode').value=code||store.get('lastJoin','')||'';$('#nick').value=store.get('nick','');$('#joinErr').textContent='';$('#joinForm').hidden=false;$('#joinWait').hidden=true;$('#joinBtn').disabled=false;show('join');($('#joinCode').value?$('#nick'):$('#joinCode')).focus()}
+$('#joinCode').oninput=()=>{const v=$('#joinCode').value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(v!==$('#joinCode').value)$('#joinCode').value=v};
+$('#joinForm').onsubmit=e=>{e.preventDefault();
+  const code=$('#joinCode').value.trim().toUpperCase(),nick=$('#nick').value.trim().slice(0,20);
+  if(code.length<5||!nick)return;store.set('nick',nick);store.set('lastJoin',code);pCode=code;connectPlayer()};
+function waitScreen(msg,sub,retry){$('#joinForm').hidden=true;$('#joinWait').hidden=false;$('#joinMsg').textContent=msg;$('#joinSub').textContent=sub||'';$('#retryBtn').hidden=!retry;if(current!=='join')show('join')}
+function connectPlayer(){
+  leaving=false;$('#joinBtn').disabled=true;$('#joinErr').textContent=t('connecting');
+  if(!window.Peer){$('#joinErr').textContent=t('netErr');$('#joinBtn').disabled=false;return}
+  try{if(ppeer)ppeer.destroy()}catch(e){}
+  ppeer=new Peer(peerOpts);
+  const fail=msg=>{$('#joinBtn').disabled=false;if($('#joinForm').hidden)waitScreen(t('hostLeft'),msg,true);else $('#joinErr').textContent=msg};
+  const timer=setTimeout(()=>{if(!pconn||!pconn.open)fail(t('notFound',{c:pCode}))},15000);
+  ppeer.on('error',e=>{clearTimeout(timer);fail(e.type==='peer-unavailable'?t('notFound',{c:pCode}):t('netErr'))});
+  ppeer.on('open',()=>{
+    prevRoster=null;pconn=ppeer.connect(PFX+pCode,{reliable:true});
+    pconn.on('open',()=>{clearTimeout(timer);$('#joinErr').textContent='';pconn.send({t:'hello',pid:myId,nick:store.get('nick','')});waitScreen(t('inLobby',{n:store.get('nick','')}),t('waitDeal'))});
+    pconn.on('data',onHostMsg);
+    pconn.on('close',()=>{if(!leaving&&mode==='player')waitScreen(t('hostLeft'),'',true)});
+  });
 }
+$('#retryBtn').onclick=()=>{$('#retryBtn').hidden=true;$('#joinSub').textContent=t('connecting');connectPlayer()};
+function leaveAsPlayer(){leaving=true;try{pconn&&pconn.close()}catch(e){}try{ppeer&&ppeer.destroy()}catch(e){}pconn=ppeer=null;mode='single'}
+function onHostMsg(m){
+  if(!m||typeof m!=='object'||mode!=='player')return;
+  if(m.t==='roster'&&Array.isArray(m.names)){const names=m.names.slice(0,40).map(n=>String(n).slice(0,24));const me=store.get('nick','');
+    if(prevRoster){names.filter(n=>!prevRoster.includes(n)&&n!==me).forEach(n=>toast(av(n)+' '+t('toastJoin',{n})));prevRoster.filter(n=>!names.includes(n)).forEach(n=>toast(t('toastLeft',{n})))}prevRoster=names;
+    $('#pLobby').innerHTML=names.map(n=>`<li><span class="nm"><span class="av">${av(n)}</span>${esc(n)}</span></li>`).join('');return}
+  if(m.t==='score'&&Array.isArray(m.table)){pTable=m.table.slice(0,40).map(x=>[String(x[0]).slice(0,24),+x[1]||0]);$('#pScoresWrap').hidden=!pTable.length||!pTable.some(x=>x[1]);$('#pScores').innerHTML=scoresHTML(pTable);if(current==='reveal'){$('#revScoresWrap').hidden=!pTable.some(x=>x[1]);$('#revScores').innerHTML=scoresHTML(pTable)}return}
+  if(m.t==='lobby'){lastCardId=null;waitScreen(t('inLobby',{n:store.get('nick','')}),t('waitDeal'));return}
+  if(m.t==='wait'){waitScreen(t('inLobby',{n:store.get('nick','')}),t('roundOn'));return}
+  if(m.t==='kick'){leaving=true;waitScreen(t('kicked'),'',false);return}
+  if(m.t==='bye'){leaving=true;waitScreen(t('hostLeft'),'',true);return}
+  if(m.t==='card'&&m.card&&typeof m.card==='object'){
+    if(m.id===lastCardId&&current==='pcard')return;lastCardId=m.id;
+    const c=m.card;bindCard($('#pCard'),{imp:!!c.imp,word:String(c.word||'').slice(0,60),hint:String(c.hint||'').slice(0,60),cat:String(c.cat||'').slice(0,40)});
+    $('#pStarter').textContent=String(m.starter||'').slice(0,24);show('pcard');return}
+  if(m.t==='reveal'){paintReveal({imps:Array.isArray(m.imps)?m.imps.map(x=>String(x).slice(0,24)):[],word:String(m.word||'').slice(0,60),hint:String(m.hint||'').slice(0,60),cat:String(m.cat||'').slice(0,40)},false)}
+}
+window.addEventListener('pagehide',()=>{if(mode==='host'&&peer)sendAll({t:'bye'})});
 
-/* connect */
-const roomP=(window.claude&&typeof claude.use==='function')?claude.use('room'):Promise.resolve(null);
-roomP.then(r=>{
-  if(!r){$('#hostSub').textContent=$('#joinSub').textContent='Niedostępne w tym widoku';return}
-  room=r;
-  $('#goHost').disabled=$('#goJoin').disabled=false;
-  $('#hostSub').textContent='Ty ustawiasz grę, inni dołączają';
-  $('#joinSub').textContent='Host rozda Ci kartę';
-  room.on('state',onState,()=>{});
-  room.onPeers(ch=>{if(mode==='host'){renderLobby();if(ch.joined.length)broadcast()}},()=>{});
-}).catch(()=>{$('#hostSub').textContent=$('#joinSub').textContent='Niedostępne w tym widoku'});
+/* ---------- fun & sharing ---------- */
+const AV=['🎅','🤶','🦌','⛄','🎄','🧝','🐧','🍪','🎁','🔔','🧦','🍬','🦊','🐻','🦉','🐰','🌟','🐱'];
+function av(n){let h=7;for(const ch of String(n))h=(h*31+ch.codePointAt(0))>>>0;return AV[h%AV.length]}
+function toast(msg){const box=$('#toasts');const d=document.createElement('div');d.className='toast';d.textContent=msg;box.append(d);setTimeout(()=>d.remove(),2600);while(box.children.length>2)box.firstChild.remove()}
+let logArr=[];
+function log(msg){logArr.unshift({tm:new Date().toTimeString().slice(0,5),msg});logArr=logArr.slice(0,100);$('#log').innerHTML=logArr.map(e=>`<li><time>${e.tm}</time><span>${esc(e.msg)}</span></li>`).join('');$('#logCount').textContent='· '+logArr.length}
+function burst(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const cols=['#e8384f','#f2c14e','#2a8a5a','#5aa9ff','#ffffff'];let h='';for(let i=0;i<44;i++)h+=`<i style="left:${rand(100)}%;background:${cols[i%5]};animation-delay:${(Math.random()*.7).toFixed(2)}s;animation-duration:${(2+Math.random()*1.6).toFixed(2)}s"></i>`;$('#confetti').innerHTML=h;setTimeout(()=>$('#confetti').innerHTML='',4400)}
+let match=store.get('match',{rounds:[]});if(!Array.isArray(match.rounds))match={rounds:[]};
+const saveMatch=()=>store.set('match',match);
+function recordRound(){match.rounds.push({n:match.rounds.length+1,imps:round.imps.slice(),players:round.players.map(p=>p.nick),winner:null});match.rounds=match.rounds.slice(-200);saveMatch();paintScores()}
+function scoreTable(){const s={};match.rounds.forEach(r=>{r.players.forEach(p=>{if(!(p in s))s[p]=0});if(r.winner==='imp')r.imps.forEach(p=>s[p]+=2);if(r.winner==='pl')r.players.filter(p=>!r.imps.includes(p)).forEach(p=>s[p]+=1)});return Object.entries(s).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]))}
+function scoresHTML(tbl){if(!tbl.length)return '';const mx=Math.max(1,...tbl.map(x=>x[1]));let rank=0,prev=null;return tbl.map(([n,p],i)=>{if(p!==prev){rank=i+1;prev=p}return `<li class="${rank===1&&p>0?'top':''}"><span class="rk">${rank===1&&p>0?'🏆':rank+'.'}</span><span><span class="pl"><span class="av">${av(n)}</span>${esc(n)}</span><div class="bar2" style="width:${Math.max(3,Math.round(p/mx*100))}%"></div></span><b>${p}</b></li>`}).join('')}
+function paintScores(){const any=match.rounds.some(r=>r.winner);$('#scoreBox').hidden=!any;$('#scores').innerHTML=scoresHTML(scoreTable());$('#roundNo').textContent=match.rounds.length?'· '+t('round',{n:match.rounds.length}):''}
+function paintWin(){const r=match.rounds[match.rounds.length-1];$('#winImp').setAttribute('aria-pressed',!!r&&r.winner==='imp');$('#winPl').setAttribute('aria-pressed',!!r&&r.winner==='pl');$('#revScoresWrap').hidden=!match.rounds.some(x=>x.winner);$('#revScores').innerHTML=scoresHTML(scoreTable())}
+function setWinner(w){const r=match.rounds[match.rounds.length-1];if(!r)return;r.winner=r.winner===w?null:w;saveMatch();paintWin();paintScores();if(r.winner){log(t(r.winner==='imp'?'logWinImp':'logWinPl',{r:r.n,n:r.imps.join(', ')}));burst()}if(mode==='host')sendAll({t:'score',table:scoreTable()})}
+$('#winImp').onclick=()=>setWinner('imp');$('#winPl').onclick=()=>setWinner('pl');
+let resetArm=null;$('#resetScores').onclick=()=>{const b=$('#resetScores');if(!resetArm){b.textContent=t('resetSure');resetArm=setTimeout(()=>{resetArm=null;b.textContent=t('resetScores')},3000);return}clearTimeout(resetArm);resetArm=null;b.textContent=t('resetScores');match={rounds:[]};saveMatch();paintScores();log(t('logReset'));if(mode==='host')sendAll({t:'score',table:[]})};
+let shareCode='';
+const waText=c=>t('waMsg',{c,u:joinUrl(c)});
+function setShare(c){shareCode=c;$$('[data-share=wa]').forEach(a=>a.href='https://wa.me/?text='+encodeURIComponent(waText(c)))}
+function qrSvg(u){if(!window.qrcode)return '';const q=qrcode(0,'M');q.addData(u);q.make();return q.createSvgTag({cellSize:6,margin:2,scalable:true})}
+function copyTxt(txt,b){const ok=()=>{if(b){const o=b.textContent;b.textContent='✓ '+t('copied');setTimeout(()=>b.textContent=o,1400)}else toast(t('copied'))};if(navigator.clipboard)navigator.clipboard.writeText(txt).then(ok,()=>toast(txt));else toast(txt)}
+function openShare(c){setShare(c);$('#ovCode').textContent=c;$('#ovQr').innerHTML=qrSvg(joinUrl(c));$('#shareOv').hidden=false;$('#ovClose').focus()}
+$$('[data-share]').forEach(b=>{if(b.dataset.share==='wa')return;b.onclick=()=>{if(!shareCode)return;const k=b.dataset.share,u=joinUrl(shareCode);
+  if(k==='code')copyTxt(shareCode,b);else if(k==='link')copyTxt(u,b);else if(k==='qr')openShare(shareCode);
+  else if(k==='native'){if(navigator.share)navigator.share({title:t('title'),text:waText(shareCode).replace(u,'').trim(),url:u}).catch(()=>{});else copyTxt(waText(shareCode),b)}}});
+$('#ovClose').onclick=()=>$('#shareOv').hidden=true;$('#shareOv').onclick=e=>{if(e.target.id==='shareOv')$('#shareOv').hidden=true};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#shareOv').hidden=true});
+$('#qr').onclick=()=>{if(roomCode)openShare(roomCode)};
+$('#inviteBtn').onclick=()=>{if(pCode)openShare(pCode)};
 
-$('#catAll').onclick=()=>{cfg.cats=Object.keys(BANK);save();paintCats();validate()};
-$('#catNone').onclick=()=>{cfg.cats=[];save();paintCats();validate()};
-cfg.cats=cfg.cats.filter(c=>BANK[c]);
+/* ---------- start ---------- */
 ['card-back','card-civ','card-imp','reveal'].forEach(n=>{const i=new Image();i.src='img/'+n+'.jpg'});
-paintSteps();paintCats();paintNames();paintMode();
+paintSteps();paintNames();applyLang();paintMode();paintScores();
+const qs=new URLSearchParams(location.search).get('room');
+if(qs&&/^[A-Z0-9]{5}$/i.test(qs))openJoin(qs.toUpperCase());
 }
+
 </script>
 </body>
 </html>
