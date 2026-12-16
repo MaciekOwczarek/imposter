@@ -406,6 +406,7 @@ main{padding-top:max(16px,env(safe-area-inset-top))}
   <div class="top"><button class="back" data-back="join" aria-label="←">←</button><h2 data-t="pcardT"></h2></div>
   <button class="card" id="pCard"></button>
   <div class="cardctl"><button type="button" class="ghost eye" data-eye="pCard"></button><p class="note" data-t="autoHide"></p></div>
+  <p class="note" id="pLangNote" hidden style="text-align:center"></p>
   <div class="disc" style="margin-top:10px">
     <div class="k" data-t="starts"></div>
     <div class="big starter" id="pStarter"></div>
@@ -463,7 +464,7 @@ revT:'Odkrycie',revAlt:'Imposter złapany: przyjaciele wskazują na niego palcam
 joinT:'Dołącz do gry',nickT:'Twój nick',nickPh:'np. Kasia',joinBtn:'Dołącz',connecting:'Łączenie…',notFound:'Nie znaleziono pokoju {c}. Sprawdź kod i czy host ma otwartą grę.',netErr:'Problem z połączeniem. Spróbuj ponownie.',
 inLobby:'Jesteś w lobby, {n}!',waitDeal:'Czekaj, aż host rozda karty.',roundOn:'Runda już trwa. Dołączysz w następnej.',hostLeft:'Połączenie z hostem zostało przerwane.',kicked:'Host usunął Cię z gry.',retry:'Połącz ponownie',pcardT:'Twoja karta',pcardNote:'Dotknij karty, aby ją odkryć lub schować. Host zdecyduje, kiedy pokazać imposterów.',
 dealtTo:'w grze',shareWa:'WhatsApp',shareMore:'Udostępnij',copyCode:'Kopiuj kod',qrBig:'QR na cały ekran',logT:'Dziennik gry',scoresT:'Wyniki',resetScores:'Wyzeruj wyniki',resetSure:'Na pewno? Dotknij ponownie',show:'Pokaż kartę',hide:'Schowaj kartę',autoHide:'Karta sama się schowa po 10 sekundach albo gdy wyjdziesz z aplikacji.',whoWon:'Kto wygrał tę rundę?',winImp:'🎭 Imposter',winPl:'👥 Gracze',pointsRule:'Wygrywają gracze: +1 dla każdego · Wygrywa imposter: +2',invite:'Zaproś kogoś',scanHint:'Zeskanuj aparatem telefonu albo wyślij link.',close:'Zamknij',round:'runda {n}',
-waMsg:'🎄 Zagraj z nami w „Kto jest imposterem?” 🎭\nKod pokoju: {c}\nDołącz tutaj: {u}',logRoom:'Pokój {c} otwarty',logJoin:'{n} dołącza',logBack:'{n} wraca do gry',logLeft:'{n} wychodzi',logKick:'Usunięto: {n}',logDeal:'Runda {r} rozdana · graczy: {p}',logReveal:'Runda {r}: odkrycie imposterów',logWinImp:'Runda {r}: wygrywa imposter ({n})',logWinPl:'Runda {r}: wygrywają gracze',logReset:'Wyniki wyzerowane',toastJoin:'{n} dołącza!',toastLeft:'{n} wychodzi'},
+waMsg:'🎄 Zagraj z nami w „Kto jest imposterem?” 🎭\nKod pokoju: {c}\nDołącz tutaj: {u}',logRoom:'Pokój {c} otwarty',logJoin:'{n} dołącza',logBack:'{n} wraca do gry',logLeft:'{n} wychodzi',logKick:'Usunięto: {n}',logDeal:'Runda {r} rozdana · graczy: {p}',logReveal:'Runda {r}: odkrycie imposterów',logWinImp:'Runda {r}: wygrywa imposter ({n})',logWinPl:'Runda {r}: wygrywają gracze',logReset:'Wyniki wyzerowane',toastJoin:'{n} dołącza!',langNext:'Nowy język słów działa od następnej rundy.',langHost:'Słowa przychodzą w języku hosta.',hostLang:'Słowa w tej grze są w języku hosta: {l}.',toastLeft:'{n} wychodzi'},
 en:{title:'Who’s the imposter? · Osjaków 2026',h1:'Who’s the <em>imposter?</em>',intro:'Christmas edition. Everyone knows the secret word, except one person. Give clues, bluff and vote.',heroAlt:'A winter village at night: a group of friends in festive hats, and in the middle a masked imposter in a red hood',
 mSingle:'One phone',mSingleSub:'Pass the device around the table',mHost:'Host a game',mHostSub:'You set it up, others join with a code',mJoin:'Join a game',mJoinSub:'Enter the room code from the host',homeNote:'Playing on several phones works best when everyone is on the same Wi-Fi. Connections are encrypted and the game stores nothing.',
 setupSingle:'Game settings',setupHost:'You are hosting',players:'Players',namePh:'Player name',add:'Add',remove:'Remove',
@@ -482,7 +483,7 @@ revT:'The reveal',revAlt:'The imposter is caught: friends point and laugh while 
 joinT:'Join a game',nickT:'Your nickname',nickPh:'e.g. Kate',joinBtn:'Join',connecting:'Connecting…',notFound:'Room {c} not found. Check the code and that the host has the game open.',netErr:'Connection problem. Please try again.',
 inLobby:'You’re in the lobby, {n}!',waitDeal:'Wait for the host to deal the cards.',roundOn:'A round is already going. You’ll join the next one.',hostLeft:'The connection to the host was lost.',kicked:'The host removed you from the game.',retry:'Reconnect',pcardT:'Your card',pcardNote:'Tap the card to show or hide it. The host decides when to reveal the imposters.',
 dealtTo:'playing',shareWa:'WhatsApp',shareMore:'Share',copyCode:'Copy code',qrBig:'Full-screen QR',logT:'Game log',scoresT:'Scoreboard',resetScores:'Reset scores',resetSure:'Sure? Tap again',show:'Show card',hide:'Hide card',autoHide:'The card hides itself after 10 seconds or when you leave the app.',whoWon:'Who won this round?',winImp:'🎭 Imposter',winPl:'👥 Players',pointsRule:'Players win: +1 each · Imposter wins: +2',invite:'Invite someone',scanHint:'Scan with a phone camera, or send the link.',close:'Close',round:'round {n}',
-waMsg:'🎄 Play “Who’s the imposter?” with us 🎭\nRoom code: {c}\nJoin here: {u}',logRoom:'Room {c} opened',logJoin:'{n} joined',logBack:'{n} is back',logLeft:'{n} left',logKick:'Removed: {n}',logDeal:'Round {r} dealt · players: {p}',logReveal:'Round {r}: imposters revealed',logWinImp:'Round {r}: the imposter wins ({n})',logWinPl:'Round {r}: the players win',logReset:'Scores reset',toastJoin:'{n} joined!',toastLeft:'{n} left'}
+waMsg:'🎄 Play “Who’s the imposter?” with us 🎭\nRoom code: {c}\nJoin here: {u}',logRoom:'Room {c} opened',logJoin:'{n} joined',logBack:'{n} is back',logLeft:'{n} left',logKick:'Removed: {n}',logDeal:'Round {r} dealt · players: {p}',logReveal:'Round {r}: imposters revealed',logWinImp:'Round {r}: the imposter wins ({n})',logWinPl:'Round {r}: the players win',logReset:'Scores reset',toastJoin:'{n} joined!',langNext:'The new word language applies from the next round.',langHost:'Words come in the host\u2019s language.',hostLang:'Words in this game are in the host\u2019s language: {l}.',toastLeft:'{n} left'}
 };
 
 /* ---------- storage & config ---------- */
@@ -511,7 +512,7 @@ function applyLang(){
   if(typeof setShare==='function'){if(shareCode)setShare(shareCode);paintScores();paintWin();openCards.forEach(el=>el.repaint());$$('[data-eye]').forEach(b=>{const el=document.getElementById(b.dataset.eye);if(el&&el.repaint)el.repaint()})}
   $('#clockBtn').textContent=t(clk?'pause':(left<total&&left>0?'resume':(left<=0&&total>0?'timeUp':'startTimer')));
 }
-$$('[data-lang]').forEach(b=>b.onclick=()=>{cfg.lang=b.dataset.lang;save();applyLang()});
+$$('[data-lang]').forEach(b=>b.onclick=()=>{const was=cfg.lang;cfg.lang=b.dataset.lang;save();applyLang();if(was!==cfg.lang&&['pass','disc','pcard'].includes(current))toast(t(current==='pcard'?'langHost':'langNext'))});
 
 let mode='single';let current='home';
 const views=$$('[data-view]');
@@ -583,7 +584,7 @@ function makeRound(players){
   if(!cfg.hintOn)hint='';if(!cfg.catOn)cat='';
   let k=cfg.impMode==='fixed'?cfg.imp:cfg.min+rand(cfg.max-cfg.min+1);k=Math.max(0,Math.min(k,n-1));
   const imps=new Set(shuffle([...Array(n).keys()]).slice(0,k));
-  return {word,hint,cat,imps:[...imps].map(i=>players[i].nick),cards:players.map((p,i)=>imps.has(i)?{imp:true,hint,cat}:{imp:false,word,cat}),starter:players[rand(n)].nick,players};
+  return {id:Date.now()+'-'+rand(1e9),word,hint,cat,imps:[...imps].map(i=>players[i].nick),cards:players.map((p,i)=>imps.has(i)?{imp:true,hint,cat}:{imp:false,word,cat}),starter:players[rand(n)].nick,players};
 }
 
 /* ---------- card ---------- */
@@ -609,7 +610,7 @@ $('#startBtn').onclick=()=>{if(mode==='host')hostDeal();else{round=makeRound(pla
 function showPass(){
   const n=round.players.length;$('#passCnt').textContent=t('passCnt',{i:passI+1,n});$('#passWho').textContent=round.players[passI].nick;
   const btn=$('#passNext');btn.textContent=t(passI===n-1?'passLast':'passNext');
-  const el=$('#passCard');if(el._for!==passI){btn.disabled=true;el._for=passI;el.onreveal=o=>{if(o)btn.disabled=false};bindCard(el,round.cards[passI])}else el.repaint();
+  const el=$('#passCard');const key=round.id+':'+passI;if(el._for!==key){btn.disabled=true;el._for=key;el.onreveal=o=>{if(o)btn.disabled=false};bindCard(el,round.cards[passI])}else el.repaint();
 }
 $('#passNext').onclick=()=>{passI++;if(passI<round.players.length)showPass();else toDisc()};
 function toDisc(){
@@ -671,7 +672,7 @@ function stateFor(pid){
   const i=hostRound.pids.indexOf(pid);
   if(hostRound.phase==='reveal')return {t:'reveal',...hostRound.reveal};
   if(i<0)return {t:'wait'};
-  return {t:'card',id:hostRound.id,card:hostRound.cards[i],starter:hostRound.starter};
+  return {t:'card',id:hostRound.id,card:hostRound.cards[i],starter:hostRound.starter,lang:hostRound.lang};
 }
 function openHostSetup(){$('#namesBox').hidden=true;$('#lobbyBox').hidden=false;paintSetupTitle();renderLobby();show('setup')}
 function paintRoom(status){
@@ -711,7 +712,7 @@ function hostDeal(){
   const players=lobbyPlayers();if(players.length<3){validate();return}
   round=makeRound(players);recordRound();log(t('logDeal',{r:match.rounds.length,p:players.length}));
   const mi=players.findIndex(p=>p.pid==='host');round.myCard=mi>=0?round.cards[mi]:null;
-  hostRound={id:Date.now(),phase:'cards',pids:players.map(p=>p.pid),cards:round.cards,starter:round.starter};
+  hostRound={id:Date.now(),lang:L(),phase:'cards',pids:players.map(p=>p.pid),cards:round.cards,starter:round.starter};
   conns.forEach((p,pid)=>safeSend(p.conn,stateFor(pid)));
   toDisc();
 }
@@ -755,7 +756,7 @@ function onHostMsg(m){
   if(m.t==='card'&&m.card&&typeof m.card==='object'){
     if(m.id===lastCardId&&current==='pcard')return;lastCardId=m.id;
     const c=m.card;bindCard($('#pCard'),{imp:!!c.imp,word:String(c.word||'').slice(0,60),hint:String(c.hint||'').slice(0,60),cat:String(c.cat||'').slice(0,40)});
-    $('#pStarter').textContent=String(m.starter||'').slice(0,24);show('pcard');return}
+    $('#pStarter').textContent=String(m.starter||'').slice(0,24);const hl=m.lang==='en'||m.lang==='pl'?m.lang:L();$('#pLangNote').hidden=hl===L();$('#pLangNote').textContent=t('hostLang',{l:hl.toUpperCase()});show('pcard');return}
   if(m.t==='reveal'){paintReveal({imps:Array.isArray(m.imps)?m.imps.map(x=>String(x).slice(0,24)):[],word:String(m.word||'').slice(0,60),hint:String(m.hint||'').slice(0,60),cat:String(m.cat||'').slice(0,40)},false)}
 }
 window.addEventListener('pagehide',()=>{if(mode==='host'&&peer)sendAll({t:'bye'})});
