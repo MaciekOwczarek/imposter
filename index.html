@@ -232,6 +232,61 @@ main{padding-top:max(16px,env(safe-area-inset-top))}
 #confetti i{position:absolute;top:-20px;width:9px;height:14px;border-radius:2px;animation:fall 2.6s ease-in forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.9}}
 .share.off{opacity:.4;pointer-events:none}
+.rulesh{margin:22px 0 0;font-size:16px;text-align:start}
+.rules li{margin-bottom:6px}
+.scores li.away{opacity:.55}
+#showAll[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+/* ---- compact UI ---- */
+.top{position:sticky;top:0;z-index:20;margin:-6px -16px 10px;padding:calc(6px + env(safe-area-inset-top)) 16px 6px;gap:8px;background:color-mix(in srgb,var(--bg) 86%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+.top h2{font-size:17px;font-family:Inter,system-ui,sans-serif;font-weight:700;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.back{min-height:40px;width:40px;padding:0;border-radius:12px;font-size:18px}
+.box{padding:13px 14px;margin-bottom:10px;border-radius:16px}
+.box h3{font-size:14px;margin-bottom:8px}
+.seg{margin-bottom:10px}.seg button{min-height:38px;font-size:13.5px}
+.step button{width:40px;min-height:40px;font-size:18px}.step output{font-size:18px}
+.lbl{font-size:13.5px}
+.chips{gap:6px}.chips button{min-height:34px;padding:0 12px;font-size:13px}
+.tog{margin-bottom:8px;font-size:14.5px}
+.names{gap:6px}
+input[type=text]{min-height:44px}
+.note{font-size:13px}
+.lobby li{padding:8px 12px}
+.share{gap:6px;margin-top:12px}.share>*{min-height:40px;padding:0 12px;font-size:13.5px}
+.code{font-size:clamp(28px,8vw,38px)}
+#startBtn{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom));z-index:15;box-shadow:0 8px 24px #e8384f55,0 2px 8px #0003;margin-top:4px}
+#setupWarn{margin:4px 2px 6px;font-size:13.5px}
+.pass .cnt{font-size:13px}
+.pass .who{font-size:clamp(28px,8vw,40px);margin:2px 0 12px}
+.disc .k,.rev .k{font-size:13px}
+.disc .starter{font-size:clamp(24px,7vw,34px);margin:4px 0 14px}
+.clock{font-size:clamp(48px,16vw,72px);margin:4px 0}
+.bar{margin-bottom:12px}
+.acts{gap:8px;margin-top:12px}.acts button{min-height:46px}
+.rulesh{margin-top:18px;font-size:14px}
+.rules{font-size:14px;margin-top:8px}.rules li{margin-bottom:4px}
+.rev .word{font-size:clamp(26px,8vw,38px)}
+.imps span{padding:8px 16px;font-size:16px}
+.win button{min-height:48px;font-size:15px}
+.scores li{padding:6px 10px}.scores li b{font-size:16px}
+.cardctl{margin-top:10px}.eye{min-width:170px;min-height:40px}
+.wait h2{font-size:19px!important}
+.menu{gap:8px;margin-top:14px}.menu button{min-height:56px;font-size:16px}
+@media (min-width:740px){
+  .top{margin-inline:-16px}
+  .top h2{font-size:19px}
+  .clock{font-size:96px}
+  .pass .who{font-size:44px}
+  .disc .starter{font-size:38px}
+  .menu button{min-height:72px}
+  .start{max-width:480px}
+}
+@media (max-height:500px) and (orientation:landscape){.top{position:static}#startBtn{position:static}}
+@media (min-width:740px){section[data-view=setup]:not([hidden]){grid-auto-flow:row dense}#scoreBox{grid-column:1/-1}.leftcol{grid-column:1}#wordBox{grid-column:2}}
+@media (max-width:739px){
+  section[data-view=setup]:not([hidden]){display:flex;flex-direction:column}
+  .leftcol{display:contents}
+  #namesBox,#lobbyBox{order:1}#scoreBox{order:2}#impBox{order:3}#wordBox{order:4}#hintBox{order:5}#timeBox{order:6}#setupWarn{order:7}#startBtn{order:8}
+}
 
 </style>
 </head>
@@ -286,16 +341,19 @@ main{padding-top:max(16px,env(safe-area-inset-top))}
     <div class="row" style="margin-bottom:10px;flex-wrap:nowrap" id="hostNickRow"><input type="text" id="hostNick" data-tp="hostNickPh" maxlength="20" autocomplete="off"></div>
     <ul class="lobby" id="lobby"></ul>
     <p class="note" data-t="lobbyHint"></p>
+    <button type="button" class="ghost sm" id="newRoom" data-t="newRoom" style="margin-top:4px"></button>
     <details class="log" id="logBox"><summary><span data-t="logT"></span> <span id="logCount"></span></summary><ol id="log"></ol></details>
   </div>
 
   <div class="box" id="scoreBox" hidden>
     <h3><span data-t="scoresT"></span> <span id="roundNo" style="color:var(--mut);font-weight:500"></span></h3>
+    <p class="note" id="scoreKey" style="margin:0 0 6px"></p>
     <ol class="scores" id="scores"></ol>
-    <button type="button" class="ghost sm" id="resetScores" data-t="resetScores" style="margin-top:10px"></button>
+    <div class="row" style="margin-top:10px"><button type="button" class="ghost sm" id="showAll" data-t="showAll"></button><button type="button" class="ghost sm" id="resetScores" data-t="resetScores"></button></div>
   </div>
 
-  <div class="box">
+  <div class="leftcol">
+  <div class="box" id="impBox">
     <h3 data-t="imposters"></h3>
     <div class="seg" id="impSeg"><button data-v="fixed" data-t="fixed"></button><button data-v="range" data-t="range"></button></div>
     <div class="row" id="impFixed"><span class="lbl" data-t="impCount"></span><div class="step" data-key="imp"><button type="button" data-d="-1">−</button><output></output><button type="button" data-d="1">+</button></div></div>
@@ -306,17 +364,7 @@ main{padding-top:max(16px,env(safe-area-inset-top))}
     </div>
   </div>
 
-  <div class="box">
-    <h3 data-t="word"></h3>
-    <div class="seg" id="wordSeg"><button data-v="bank" data-t="wBank"></button><button data-v="custom" data-t="wCustom"></button></div>
-    <div class="row" id="catTools" style="margin-bottom:10px"><button type="button" class="ghost sm" id="catAll" data-t="selAll"></button><button type="button" class="ghost sm" id="catNone" data-t="selNone"></button><span class="note" id="catCount" style="margin:0"></span></div>
-    <div class="chips" id="cats"></div>
-    <div id="wordCustom"><input type="text" id="word" data-tp="wordPh" maxlength="40" autocomplete="off"><p class="note" data-t="wordNote"></p></div>
-    <label class="tog" style="margin:14px 0 0"><input type="checkbox" id="catOn"> <span data-t="catOn"></span></label>
-    <input type="text" id="customCat" data-tp="catPh" maxlength="30" autocomplete="off" style="margin-top:10px">
-  </div>
-
-  <div class="box">
+  <div class="box" id="hintBox">
     <h3 data-t="hintT"></h3>
     <label class="tog"><input type="checkbox" id="hintOn"> <span data-t="hintOn"></span></label>
     <div id="hintWrap">
@@ -325,10 +373,21 @@ main{padding-top:max(16px,env(safe-area-inset-top))}
     </div>
   </div>
 
-  <div class="box">
+  <div class="box" id="timeBox">
     <h3 data-t="timerT"></h3>
     <div class="row"><span class="lbl" data-t="minutes"></span><div class="step" data-key="minutes"><button type="button" data-d="-1">−</button><output></output><button type="button" data-d="1">+</button></div></div>
     <div class="row" style="margin-top:12px"><span class="lbl" data-t="langT"></span><div class="langsw dark" role="group" aria-label="Język / Language"><button data-lang="pl">PL</button><button data-lang="en">EN</button></div></div>
+  </div>
+
+  </div>
+  <div class="box" id="wordBox">
+    <h3 data-t="word"></h3>
+    <div class="seg" id="wordSeg"><button data-v="bank" data-t="wBank"></button><button data-v="custom" data-t="wCustom"></button></div>
+    <div class="row" id="catTools" style="margin-bottom:10px"><button type="button" class="ghost sm" id="catAll" data-t="selAll"></button><button type="button" class="ghost sm" id="catNone" data-t="selNone"></button><span class="note" id="catCount" style="margin:0"></span></div>
+    <div class="chips" id="cats"></div>
+    <div id="wordCustom"><input type="text" id="word" data-tp="wordPh" maxlength="40" autocomplete="off"><p class="note" data-t="wordNote"></p></div>
+    <label class="tog" style="margin:14px 0 0"><input type="checkbox" id="catOn"> <span data-t="catOn"></span></label>
+    <input type="text" id="customCat" data-tp="catPh" maxlength="30" autocomplete="off" style="margin-top:10px">
   </div>
 
   <p class="warn" id="setupWarn"></p>
@@ -357,7 +416,7 @@ main{padding-top:max(16px,env(safe-area-inset-top))}
       <div class="row" style="flex-wrap:nowrap"><button style="flex:1" id="clockBtn"></button><button class="ghost" style="flex:1" id="clockReset" data-t="reset"></button></div>
       <button class="pri" id="revealBtn" data-t="revealBtn"></button>
     </div>
-    <ol class="rules"><li data-t="r1"></li><li data-t="r2"></li><li data-t="r3"></li><li data-t="r4"></li></ol>
+    <h3 class="rulesh" data-t="rulesT"></h3><ol class="rules"><li data-t="r1"></li><li data-t="r2"></li><li data-t="r3"></li><li data-t="r4"></li><li data-t="r5"></li></ol>
   </div>
 </section>
 
@@ -410,7 +469,9 @@ main{padding-top:max(16px,env(safe-area-inset-top))}
   <div class="disc" style="margin-top:10px">
     <div class="k" data-t="starts"></div>
     <div class="big starter" id="pStarter"></div>
+    <div id="pTimer" hidden><div class="k" data-t="timerHead"></div><div class="clock" id="pClock">0:00</div><div class="bar"><i id="pBar"></i></div><div class="note" id="pTimerState" style="margin:-8px 0 12px"></div></div>
     <p class="note" data-t="pcardNote"></p>
+    <h3 class="rulesh" data-t="rulesT"></h3><ol class="rules"><li data-t="r1"></li><li data-t="r2"></li><li data-t="r3"></li><li data-t="r4"></li><li data-t="r5"></li></ol>
   </div>
 </section>
 
@@ -459,12 +520,12 @@ wPlayers:'Potrzeba co najmniej 3 graczy.',wImp:'Ustaw co najmniej 1 impostera al
 passT:'Rozdawanie',passCnt:'Gracz {i} z {n}',passNext:'Ukryj i podaj dalej',passLast:'Ukryj i zaczynamy',
 cardHidden:'Dotknij, aby odpakować kartę',role:'Twoja rola',hint:'Podpowiedź',noHint:'Bez podpowiedzi',impSub:'Nie znasz słowa. Słuchaj i blefuj.',secret:'Tajne słowo',civSub:'Znajdź impostera, ale nie zdradź słowa.',category:'Kategoria',noCard:'Brak karty',
 discT:'Dyskusja',starts:'Pierwsze skojarzenie mówi',startTimer:'Start czasu',pause:'Pauza',resume:'Wznów',timeUp:'Koniec czasu',reset:'Od nowa',revealBtn:'Pokaż imposterów',discInfo:'Karty dostało {n} graczy.',
-r1:'Po kolei każdy mówi jedno słowo kojarzące się z tajnym słowem.',r2:'Imposter nie zna słowa, więc musi zgadywać i blefować.',r3:'Po 1–2 rundach głosujecie, kto jest imposterem.',r4:'Złapany imposter może jeszcze wygrać, jeśli zgadnie słowo.',
+rulesT:'Jak grać',r1:'Po kolei każdy mówi jedno słowo kojarzące się z tajnym słowem.',r2:'Imposter nie zna słowa, więc musi zgadywać i blefować.',r3:'Po 1–2 rundach skojarzeń jest runda dyskusji: rozmawiacie, kto jest kim, a każdy może wyjaśnić swoje słowa. Do tego służy licznik czasu. Host może go włączyć, ale nie musi.',r4:'Na koniec głosujecie, kto jest imposterem.',r5:'Złapany imposter może jeszcze wygrać, jeśli zgadnie tajne słowo.',timerHead:'Czas na dyskusję',timerPaused:'Pauza',
 revT:'Odkrycie',revAlt:'Imposter złapany: przyjaciele wskazują na niego palcami i się śmieją',imp1:'Imposter',impN:'Imposterzy',nobody:'Nikt! Nie było impostera',hintOf:'Podpowiedź impostera: {h}',catOf:'Kategoria: {c}',again:'Nowa runda',change:'Zmień ustawienia',waitHost:'Czekaj, aż host zacznie nową rundę.',
 joinT:'Dołącz do gry',nickT:'Twój nick',nickPh:'np. Kasia',joinBtn:'Dołącz',connecting:'Łączenie…',notFound:'Nie znaleziono pokoju {c}. Sprawdź kod i czy host ma otwartą grę.',netErr:'Problem z połączeniem. Spróbuj ponownie.',
 inLobby:'Jesteś w lobby, {n}!',waitDeal:'Czekaj, aż host rozda karty.',roundOn:'Runda już trwa. Dołączysz w następnej.',hostLeft:'Połączenie z hostem zostało przerwane.',kicked:'Host usunął Cię z gry.',retry:'Połącz ponownie',pcardT:'Twoja karta',pcardNote:'Dotknij karty, aby ją odkryć lub schować. Host zdecyduje, kiedy pokazać imposterów.',
 dealtTo:'w grze',shareWa:'WhatsApp',shareMore:'Udostępnij',copyCode:'Kopiuj kod',qrBig:'QR na cały ekran',logT:'Dziennik gry',scoresT:'Wyniki',resetScores:'Wyzeruj wyniki',resetSure:'Na pewno? Dotknij ponownie',show:'Pokaż kartę',hide:'Schowaj kartę',autoHide:'Karta sama się schowa po 10 sekundach albo gdy wyjdziesz z aplikacji.',whoWon:'Kto wygrał tę rundę?',winImp:'🎭 Imposter',winPl:'👥 Gracze',pointsRule:'Wygrywają gracze: +1 dla każdego · Wygrywa imposter: +2',invite:'Zaproś kogoś',scanHint:'Zeskanuj aparatem telefonu albo wyślij link.',close:'Zamknij',round:'runda {n}',
-waMsg:'🎄 Zagraj z nami w „Kto jest imposterem?” 🎭\nKod pokoju: {c}\nDołącz tutaj: {u}',logRoom:'Pokój {c} otwarty',logJoin:'{n} dołącza',logBack:'{n} wraca do gry',logLeft:'{n} wychodzi',logKick:'Usunięto: {n}',logDeal:'Runda {r} rozdana · graczy: {p}',logReveal:'Runda {r}: odkrycie imposterów',logWinImp:'Runda {r}: wygrywa imposter ({n})',logWinPl:'Runda {r}: wygrywają gracze',logReset:'Wyniki wyzerowane',toastJoin:'{n} dołącza!',langNext:'Nowy język słów działa od następnej rundy.',langHost:'Słowa przychodzą w języku hosta.',hostLang:'Słowa w tej grze są w języku hosta: {l}.',toastLeft:'{n} wychodzi'},
+waMsg:'🎄 Zagraj z nami w „Kto jest imposterem?” 🎭\nKod pokoju: {c}\nDołącz tutaj: {u}',logRoom:'Pokój {c} otwarty',logJoin:'{n} dołącza',logBack:'{n} wraca do gry',logLeft:'{n} wychodzi',logKick:'Usunięto: {n}',logDeal:'Runda {r} rozdana · graczy: {p}',logReveal:'Runda {r}: odkrycie imposterów',logWinImp:'Runda {r}: wygrywa imposter ({n})',logWinPl:'Runda {r}: wygrywają gracze',logReset:'Wyniki wyzerowane',toastJoin:'{n} dołącza!',showAll:'Pokaż też nieobecnych',scoreKey:'Wyniki zapisane dla pokoju {c}. Gracze z tym samym imieniem dostają swoje punkty z powrotem.',scoreKeySingle:'Wyniki zapisane na tym telefonie dla tych imion.',newRoom:'Nowy kod pokoju',langNext:'Nowy język słów działa od następnej rundy.',langHost:'Słowa przychodzą w języku hosta.',hostLang:'Słowa w tej grze są w języku hosta: {l}.',toastLeft:'{n} wychodzi'},
 en:{title:'Who’s the imposter? · Osjaków 2026',h1:'Who’s the <em>imposter?</em>',intro:'Christmas edition. Everyone knows the secret word, except one person. Give clues, bluff and vote.',heroAlt:'A winter village at night: a group of friends in festive hats, and in the middle a masked imposter in a red hood',
 mSingle:'One phone',mSingleSub:'Pass the device around the table',mHost:'Host a game',mHostSub:'You set it up, others join with a code',mJoin:'Join a game',mJoinSub:'Enter the room code from the host',homeNote:'Playing on several phones works best when everyone is on the same Wi-Fi. Connections are encrypted and the game stores nothing.',
 setupSingle:'Game settings',setupHost:'You are hosting',players:'Players',namePh:'Player name',add:'Add',remove:'Remove',
@@ -478,12 +539,12 @@ wPlayers:'You need at least 3 players.',wImp:'Set at least 1 imposter, or choose
 passT:'Dealing',passCnt:'Player {i} of {n}',passNext:'Hide and pass it on',passLast:'Hide and let’s start',
 cardHidden:'Tap to unwrap your card',role:'Your role',hint:'Hint',noHint:'No hint',impSub:'You don’t know the word. Listen and bluff.',secret:'Secret word',civSub:'Find the imposter, but don’t give the word away.',category:'Category',noCard:'No card',
 discT:'Discussion',starts:'The first clue comes from',startTimer:'Start timer',pause:'Pause',resume:'Resume',timeUp:'Time’s up',reset:'Restart',revealBtn:'Reveal the imposters',discInfo:'{n} players got cards.',
-r1:'Take turns saying one word linked to the secret word.',r2:'The imposter doesn’t know the word, so they have to guess and bluff.',r3:'After 1–2 rounds, vote on who the imposter is.',r4:'A caught imposter can still win by guessing the word.',
+rulesT:'How to play',r1:'Take turns saying one word linked to the secret word.',r2:'The imposter doesn’t know the word, so they have to guess and bluff.',r3:'After 1–2 rounds of clues comes a discussion round: talk about who is who, and everyone gets to explain their words. That’s what the timer is for. The host can start it, but doesn’t have to.',r4:'Finally, vote on who the imposter is.',r5:'A caught imposter can still win by guessing the secret word.',timerHead:'Discussion time',timerPaused:'Paused',
 revT:'The reveal',revAlt:'The imposter is caught: friends point and laugh while the mask slips off',imp1:'Imposter',impN:'Imposters',nobody:'Nobody! There was no imposter',hintOf:'Imposter’s hint: {h}',catOf:'Category: {c}',again:'New round',change:'Change settings',waitHost:'Wait for the host to start a new round.',
 joinT:'Join a game',nickT:'Your nickname',nickPh:'e.g. Kate',joinBtn:'Join',connecting:'Connecting…',notFound:'Room {c} not found. Check the code and that the host has the game open.',netErr:'Connection problem. Please try again.',
 inLobby:'You’re in the lobby, {n}!',waitDeal:'Wait for the host to deal the cards.',roundOn:'A round is already going. You’ll join the next one.',hostLeft:'The connection to the host was lost.',kicked:'The host removed you from the game.',retry:'Reconnect',pcardT:'Your card',pcardNote:'Tap the card to show or hide it. The host decides when to reveal the imposters.',
 dealtTo:'playing',shareWa:'WhatsApp',shareMore:'Share',copyCode:'Copy code',qrBig:'Full-screen QR',logT:'Game log',scoresT:'Scoreboard',resetScores:'Reset scores',resetSure:'Sure? Tap again',show:'Show card',hide:'Hide card',autoHide:'The card hides itself after 10 seconds or when you leave the app.',whoWon:'Who won this round?',winImp:'🎭 Imposter',winPl:'👥 Players',pointsRule:'Players win: +1 each · Imposter wins: +2',invite:'Invite someone',scanHint:'Scan with a phone camera, or send the link.',close:'Close',round:'round {n}',
-waMsg:'🎄 Play “Who’s the imposter?” with us 🎭\nRoom code: {c}\nJoin here: {u}',logRoom:'Room {c} opened',logJoin:'{n} joined',logBack:'{n} is back',logLeft:'{n} left',logKick:'Removed: {n}',logDeal:'Round {r} dealt · players: {p}',logReveal:'Round {r}: imposters revealed',logWinImp:'Round {r}: the imposter wins ({n})',logWinPl:'Round {r}: the players win',logReset:'Scores reset',toastJoin:'{n} joined!',langNext:'The new word language applies from the next round.',langHost:'Words come in the host\u2019s language.',hostLang:'Words in this game are in the host\u2019s language: {l}.',toastLeft:'{n} left'}
+waMsg:'🎄 Play “Who’s the imposter?” with us 🎭\nRoom code: {c}\nJoin here: {u}',logRoom:'Room {c} opened',logJoin:'{n} joined',logBack:'{n} is back',logLeft:'{n} left',logKick:'Removed: {n}',logDeal:'Round {r} dealt · players: {p}',logReveal:'Round {r}: imposters revealed',logWinImp:'Round {r}: the imposter wins ({n})',logWinPl:'Round {r}: the players win',logReset:'Scores reset',toastJoin:'{n} joined!',showAll:'Show absent players too',scoreKey:'Scores are saved for room {c}. Players who use the same name get their points back.',scoreKeySingle:'Scores are saved on this phone for these names.',newRoom:'New room code',langNext:'The new word language applies from the next round.',langHost:'Words come in the host\u2019s language.',hostLang:'Words in this game are in the host\u2019s language: {l}.',toastLeft:'{n} left'}
 };
 
 /* ---------- storage & config ---------- */
@@ -552,10 +613,10 @@ $('#catAll').onclick=()=>{cfg.cats[L()]=Object.keys(BANK());save();paintCats();v
 $('#catNone').onclick=()=>{cfg.cats[L()]=[];save();paintCats();validate()};
 function paintNames(){
   $('#names').innerHTML=cfg.names.map((n,i)=>`<div class="row"><input type="text" value="${esc(n)}" data-i="${i}" maxlength="20" aria-label="${esc(t('players'))} ${i+1}"><button type="button" class="ghost" data-del="${i}" aria-label="${esc(t('remove'))}">✕</button></div>`).join('');
-  $('#names').querySelectorAll('input').forEach(inp=>inp.oninput=()=>{cfg.names[+inp.dataset.i]=inp.value;save();validate()});
-  $('#names').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{cfg.names.splice(+b.dataset.del,1);save();paintNames();validate()});
+  $('#names').querySelectorAll('input').forEach(inp=>inp.oninput=()=>{cfg.names[+inp.dataset.i]=inp.value;save();validate();paintScores()});
+  $('#names').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{cfg.names.splice(+b.dataset.del,1);save();paintNames();validate();paintScores()});
 }
-$('#addForm').onsubmit=e=>{e.preventDefault();const v=$('#newName').value.trim();if(!v)return;cfg.names.push(v);$('#newName').value='';save();paintNames();validate();$('#newName').focus()};
+$('#addForm').onsubmit=e=>{e.preventDefault();const v=$('#newName').value.trim();if(!v)return;cfg.names.push(v);$('#newName').value='';save();paintNames();validate();paintScores();$('#newName').focus()};
 [['#word','word'],['#hint','hint'],['#customCat','customCat'],['#hostNick','hostNick']].forEach(([s,k])=>{$(s).value=cfg[k];$(s).oninput=()=>{cfg[k]=$(s).value;save();validate();if(k==='hostNick'){renderLobby();clearTimeout(window._nt);window._nt=setTimeout(broadcastLobby,400)}}});
 [['#hintOn','hintOn'],['#catOn','catOn'],['#hostPlays','hostPlays']].forEach(([s,k])=>{$(s).checked=cfg[k];$(s).onchange=()=>{cfg[k]=$(s).checked;save();paintMode();renderLobby();if(k==='hostPlays')broadcastLobby()}});
 function paintSetupTitle(){$('#setupTitle').textContent=t(mode==='host'?'setupHost':'setupSingle');$('#startBtn').textContent=t(mode==='host'?'startHost':'startSingle')}
@@ -605,7 +666,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)[...openCar
 
 /* ---------- one phone ---------- */
 let round=null,passI=0;
-$('#goSingle').onclick=()=>{mode='single';$('#namesBox').hidden=false;$('#lobbyBox').hidden=true;paintSetupTitle();paintNames();validate();show('setup')};
+$('#goSingle').onclick=()=>{mode='single';loadMatch('match_s');$('#namesBox').hidden=false;$('#lobbyBox').hidden=true;paintSetupTitle();paintNames();validate();show('setup')};
 $('#startBtn').onclick=()=>{if(mode==='host')hostDeal();else{round=makeRound(playerList());recordRound();passI=0;showPass();show('pass')}};
 function showPass(){
   const n=round.players.length;$('#passCnt').textContent=t('passCnt',{i:passI+1,n});$('#passWho').textContent=round.players[passI].nick;
@@ -624,9 +685,11 @@ function toDisc(){
 let clk=null,left=0,total=0;
 const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 function paintClock(){$('#clock').textContent=fmt(left);$('#clock').classList.toggle('low',left<=10&&total>0);$('#barFill').style.width=total?(left/total*100)+'%':'0'}
-function resetClock(){stopClock();total=cfg.minutes*60;left=total;$('#clockWrap').hidden=$('#clockBtn').hidden=$('#clockReset').hidden=!total;$('#clockBtn').textContent=t('startTimer');paintClock()}
+function timerMsg(){return {t:'timer',total,left,running:!!clk}}
+function syncTimer(){if(mode==='host'&&hostRound){hostRound.timer=timerMsg();sendAll(hostRound.timer)}}
+function resetClock(){stopClock();total=cfg.minutes*60;left=total;$('#clockWrap').hidden=$('#clockBtn').hidden=$('#clockReset').hidden=!total;$('#clockBtn').textContent=t('startTimer');paintClock();syncTimer()}
 function stopClock(){if(clk){clearInterval(clk);clk=null}}
-$('#clockBtn').onclick=()=>{if(clk){stopClock();$('#clockBtn').textContent=t('resume')}else{if(left<=0)return;clk=setInterval(()=>{left--;paintClock();if(left<=0){stopClock();$('#clockBtn').textContent=t('timeUp');try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}}},1000);$('#clockBtn').textContent=t('pause')}};
+$('#clockBtn').onclick=()=>{if(clk){stopClock();$('#clockBtn').textContent=t('resume')}else{if(left<=0)return;clk=setInterval(()=>{left--;paintClock();if(left%5===0)syncTimer();if(left<=0){stopClock();syncTimer();$('#clockBtn').textContent=t('timeUp');try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}}},1000);$('#clockBtn').textContent=t('pause')}syncTimer()};
 $('#clockReset').onclick=resetClock;
 
 /* ---------- reveal ---------- */
@@ -639,7 +702,7 @@ function paintReveal(r,ctrl){
   $('#revHint').textContent=[r.cat?t('catOf',{c:r.cat}):'',r.hint?t('hintOf',{h:r.hint}):''].filter(Boolean).join(' · ');
   $('#revActs').hidden=!ctrl;$('#revWait').hidden=ctrl;show('reveal');
 }
-$('#revealBtn').onclick=()=>{stopClock();const r={imps:round.imps,word:round.word,hint:round.hint,cat:round.cat};const cur=match.rounds[match.rounds.length-1];log(t('logReveal',{r:cur?cur.n:'?'}));if(mode==='host'){hostRound.phase='reveal';hostRound.reveal=r;sendAll({t:'reveal',...r})}paintReveal(r,true)};
+$('#revealBtn').onclick=()=>{stopClock();syncTimer();const r={imps:round.imps,word:round.word,hint:round.hint,cat:round.cat};const cur=match.rounds[match.rounds.length-1];log(t('logReveal',{r:cur?cur.n:'?'}));if(mode==='host'){hostRound.phase='reveal';hostRound.reveal=r;sendAll({t:'reveal',...r})}paintReveal(r,true)};
 $('#againBtn').onclick=()=>{if(mode==='host')hostDeal();else $('#startBtn').onclick()};
 $('#toSetup').onclick=()=>{if(mode==='host'){hostRound=null;sendAll({t:'lobby'});broadcastLobby();openHostSetup()}else show('setup')};
 
@@ -648,23 +711,23 @@ const PFX='osjimp26-';const ABC='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const newCode=()=>Array.from({length:5},()=>ABC[rand(ABC.length)]).join('');
 const joinUrl=c=>location.origin+location.pathname+'?room='+c;
 const peerOpts=Object.assign({debug:0},window.PEER_OPTS||{});
-let peer=null,roomCode='',conns=new Map(),hostRound=null;
+let peer=null,roomCode='',conns=new Map(),hostRound=null,banned=new Set();const MAXP=30;
 let myId=store.get('pid',null);if(!myId){myId=Math.random().toString(36).slice(2)+Date.now().toString(36);store.set('pid',myId)}
 
 function lobbyPlayers(){
   const out=[];if(cfg.hostPlays)out.push({pid:'host',nick:(cfg.hostNick||'').trim().slice(0,20)||'Host'});
   conns.forEach(p=>{if(p.nick)out.push({pid:p.pid,nick:p.nick})});
-  const seen={};out.forEach(p=>{const n=p.nick;seen[n]=(seen[n]||0)+1;if(seen[n]>1)p.nick=n+' '+seen[n]});
+  const seen={};out.forEach(p=>{p.baseNick=p.nick;const n=p.nick;seen[n]=(seen[n]||0)+1;if(seen[n]>1)p.nick=n+' '+seen[n]});
   return out;
 }
 function renderLobby(){
   if(mode!=='host')return;
   const ps=lobbyPlayers();$('#lobbyCount').textContent='· '+ps.length;$('#hostNickRow').hidden=!cfg.hostPlays;
   $('#lobby').innerHTML=ps.length?ps.map(p=>`<li><span class="nm"><span class="av">${av(p.nick)}</span>${esc(p.nick)}</span>${p.pid==='host'?`<span>${esc(t('you'))}</span>`:`<button type="button" class="kick" data-pid="${esc(p.pid)}" aria-label="${esc(t('remove'))}">✕</button>`}</li>`).join(''):`<li><span>${esc(t('lobbyEmpty'))}</span></li>`;
-  $('#lobby').querySelectorAll('.kick').forEach(b=>b.onclick=()=>{const p=conns.get(b.dataset.pid);if(p){log(t('logKick',{n:p.nick}));try{p.conn.send({t:'kick'})}catch(e){}setTimeout(()=>{try{p.conn.close()}catch(e){}},300);conns.delete(b.dataset.pid);renderLobby();broadcastLobby()}});
+  $('#lobby').querySelectorAll('.kick').forEach(b=>b.onclick=()=>{const p=conns.get(b.dataset.pid);if(p){banned.add(p.pid);banned.add('n:'+normName(p.nick));log(t('logKick',{n:p.nick}));try{p.conn.send({t:'kick'})}catch(e){}setTimeout(()=>{try{p.conn.close()}catch(e){}},300);conns.delete(b.dataset.pid);renderLobby();broadcastLobby()}});
   validate();
 }
-function broadcastLobby(){const names=lobbyPlayers().map(p=>p.nick);conns.forEach(p=>{if(p.nick)safeSend(p.conn,{t:'roster',names})})}
+function broadcastLobby(){const names=lobbyPlayers().map(p=>p.nick);conns.forEach(p=>{if(p.nick)safeSend(p.conn,{t:'roster',names})});paintScores();sendScores()}
 function safeSend(c,m){try{if(c&&c.open)c.send(m)}catch(e){}}
 function sendAll(m){conns.forEach(p=>safeSend(p.conn,m))}
 function stateFor(pid){
@@ -672,7 +735,7 @@ function stateFor(pid){
   const i=hostRound.pids.indexOf(pid);
   if(hostRound.phase==='reveal')return {t:'reveal',...hostRound.reveal};
   if(i<0)return {t:'wait'};
-  return {t:'card',id:hostRound.id,card:hostRound.cards[i],starter:hostRound.starter,lang:hostRound.lang};
+  return {t:'card',id:hostRound.id,card:hostRound.cards[i],starter:hostRound.starter,lang:hostRound.lang,timer:hostRound.timer||null};
 }
 function openHostSetup(){$('#namesBox').hidden=true;$('#lobbyBox').hidden=false;paintSetupTitle();renderLobby();show('setup')}
 function paintRoom(status){
@@ -680,15 +743,15 @@ function paintRoom(status){
   const url=roomCode?joinUrl(roomCode):'';$('#roomLink').textContent=url;$('#hostShare').classList.toggle('off',!roomCode);
   if(roomCode){setShare(roomCode);$('#qr').innerHTML=qrSvg(url)}else $('#qr').innerHTML='';
 }
-$('#goHost').onclick=()=>{mode='host';openHostSetup();if(!peer||peer.destroyed)startRoom(0)};
+$('#goHost').onclick=()=>{mode='host';loadMatch(roomCode&&peer?'match_h_'+roomCode:'match_pending');openHostSetup();if(!peer||peer.destroyed)startRoom(0)};
 function startRoom(tries){
   if(!window.Peer){paintRoom(t('roomErr'));return}
-  roomCode=store.get('lastRoom',null)&&tries===0?store.get('lastRoom'):newCode();
+  roomCode=store.get('lastRoom',null)||newCode();
   paintRoom(t('roomOpening'));$('#roomCode').textContent=roomCode;
   peer=new Peer(PFX+roomCode,peerOpts);
-  peer.on('open',()=>{store.set('lastRoom',roomCode);paintRoom(t('roomReady'));log(t('logRoom',{c:roomCode}))});
+  peer.on('open',()=>{store.set('lastRoom',roomCode);loadMatch('match_h_'+roomCode);paintRoom(t('roomReady'));log(t('logRoom',{c:roomCode}))});
   peer.on('error',e=>{
-    if(e.type==='unavailable-id'&&tries<4){peer.destroy();store.set('lastRoom',null);startRoom(tries+1);return}
+    if(e.type==='unavailable-id'&&tries<6){peer.destroy();if(tries>=2)store.set('lastRoom',null);setTimeout(()=>{if(mode==='host')startRoom(tries+1)},tries<2?3000:0);return}
     if(['network','server-error','socket-error','socket-closed'].includes(e.type))paintRoom(t('roomLost'));
   });
   peer.on('disconnected',()=>{paintRoom(t('roomLost'));setTimeout(()=>{if(peer&&!peer.destroyed&&peer.disconnected)peer.reconnect()},1500)});
@@ -697,17 +760,20 @@ function startRoom(tries){
       if(!m||typeof m!=='object')return;
       if(m.t==='hello'){
         const pid=String(m.pid||conn.peer).slice(0,40);const nick=String(m.nick||'').trim().slice(0,20)||'?';
-        const old=conns.get(pid);if(old&&old.conn!==conn){old.replaced=true;try{old.conn.close()}catch(e){}}
+        if(banned.has(pid)||banned.has('n:'+normName(nick))||(!conns.has(pid)&&conns.size>=MAXP)){safeSend(conn,{t:'kick'});setTimeout(()=>{try{conn.close()}catch(e){}},300);return}
+        let twin=null;conns.forEach(q=>{if(q.pid!==pid&&normName(q.nick)===normName(nick))twin=q});
+        if(twin){conns.delete(twin.pid);try{twin.conn.close()}catch(e){}if(hostRound){const j=hostRound.pids.indexOf(twin.pid);if(j>=0&&!hostRound.pids.includes(pid))hostRound.pids[j]=pid}}
+        const old=conns.get(pid)||twin;if(old&&old.conn!==conn&&old===conns.get(pid)){old.replaced=true;try{old.conn.close()}catch(e){}}
         const back=!!old||(hostRound&&hostRound.pids.includes(pid));
         conns.set(pid,{conn,pid,nick});conn._pid=pid;
         log(t(back?'logBack':'logJoin',{n:nick}));if(!old)toast(av(nick)+' '+t('toastJoin',{n:nick}));try{navigator.vibrate&&navigator.vibrate(40)}catch(e){}
-        renderLobby();broadcastLobby();safeSend(conn,stateFor(pid));safeSend(conn,{t:'score',table:scoreTable()});
+        renderLobby();broadcastLobby();safeSend(conn,stateFor(pid));sendScores();
       }
     });
     conn.on('close',()=>{const p=conns.get(conn._pid);if(p&&p.conn===conn){conns.delete(conn._pid);log(t('logLeft',{n:p.nick}));toast(t('toastLeft',{n:p.nick}));renderLobby();broadcastLobby()}});
   });
 }
-function stopHosting(){if(peer){sendAll({t:'bye'});setTimeout(()=>{try{peer.destroy()}catch(e){}peer=null},200)}conns=new Map();hostRound=null;mode='single'}
+function stopHosting(){const old=peer;peer=null;if(old){sendAll({t:'bye'});setTimeout(()=>{try{old.destroy()}catch(e){}},200)}conns=new Map();hostRound=null;banned=new Set();stopClock();mode='single'}
 function hostDeal(){
   const players=lobbyPlayers();if(players.length<3){validate();return}
   round=makeRound(players);recordRound();log(t('logDeal',{r:match.rounds.length,p:players.length}));
@@ -719,6 +785,12 @@ function hostDeal(){
 
 /* player side */
 let pconn=null,ppeer=null,pCode='',lastCardId=null,leaving=false,prevRoster=null,pTable=[];
+let pclk=null,pLeft=0,pTotal=0,pRun=false;
+function pTimer(m){if(!m||typeof m!=='object')return;pTotal=Math.max(0,Math.min(3600,+m.total||0));pLeft=Math.max(0,Math.min(pTotal,+m.left||0));pRun=!!m.running&&pLeft>0;clearInterval(pclk);pclk=null;
+  if(pRun)pclk=setInterval(()=>{pLeft=Math.max(0,pLeft-1);paintPTimer();if(pLeft<=0){clearInterval(pclk);pclk=null;pRun=false;paintPTimer();try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}}},1000);paintPTimer()}
+function paintPTimer(){const started=pTotal>0&&(pRun||pLeft<pTotal);$('#pTimer').hidden=!started;if(!started)return;
+  $('#pClock').textContent=fmt(pLeft);$('#pClock').classList.toggle('low',pLeft<=10);$('#pBar').style.width=(pLeft/pTotal*100)+'%';
+  $('#pTimerState').textContent=pLeft<=0?t('timeUp'):(pRun?'':t('timerPaused'))}
 $('#goJoin').onclick=()=>openJoin('');
 function openJoin(code){mode='player';$('#joinCode').value=code||store.get('lastJoin','')||'';$('#nick').value=store.get('nick','');$('#joinErr').textContent='';$('#joinForm').hidden=false;$('#joinWait').hidden=true;$('#joinBtn').disabled=false;show('join');($('#joinCode').value?$('#nick'):$('#joinCode')).focus()}
 $('#joinCode').oninput=()=>{const v=$('#joinCode').value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(v!==$('#joinCode').value)$('#joinCode').value=v};
@@ -729,20 +801,20 @@ function waitScreen(msg,sub,retry){$('#joinForm').hidden=true;$('#joinWait').hid
 function connectPlayer(){
   leaving=false;$('#joinBtn').disabled=true;$('#joinErr').textContent=t('connecting');
   if(!window.Peer){$('#joinErr').textContent=t('netErr');$('#joinBtn').disabled=false;return}
-  try{if(ppeer)ppeer.destroy()}catch(e){}
-  ppeer=new Peer(peerOpts);
+  const oldPeer=ppeer;pconn=null;try{if(oldPeer)oldPeer.destroy()}catch(e){}
+  const me=ppeer=new Peer(peerOpts);
   const fail=msg=>{$('#joinBtn').disabled=false;if($('#joinForm').hidden)waitScreen(t('hostLeft'),msg,true);else $('#joinErr').textContent=msg};
-  const timer=setTimeout(()=>{if(!pconn||!pconn.open)fail(t('notFound',{c:pCode}))},15000);
-  ppeer.on('error',e=>{clearTimeout(timer);fail(e.type==='peer-unavailable'?t('notFound',{c:pCode}):t('netErr'))});
-  ppeer.on('open',()=>{
-    prevRoster=null;pconn=ppeer.connect(PFX+pCode,{reliable:true});
-    pconn.on('open',()=>{clearTimeout(timer);$('#joinErr').textContent='';pconn.send({t:'hello',pid:myId,nick:store.get('nick','')});waitScreen(t('inLobby',{n:store.get('nick','')}),t('waitDeal'))});
-    pconn.on('data',onHostMsg);
-    pconn.on('close',()=>{if(!leaving&&mode==='player')waitScreen(t('hostLeft'),'',true)});
+  const timer=setTimeout(()=>{if(me===ppeer&&(!pconn||!pconn.open))fail(t('notFound',{c:pCode}))},15000);
+  me.on('error',e=>{if(me!==ppeer)return;clearTimeout(timer);fail(e.type==='peer-unavailable'?t('notFound',{c:pCode}):t('netErr'))});
+  me.on('open',()=>{if(me!==ppeer)return;
+    prevRoster=null;const c=pconn=me.connect(PFX+pCode,{reliable:true});
+    c.on('open',()=>{if(c!==pconn)return;clearTimeout(timer);$('#joinErr').textContent='';c.send({t:'hello',pid:myId,nick:store.get('nick','')});waitScreen(t('inLobby',{n:store.get('nick','')}),t('waitDeal'))});
+    c.on('data',m=>{if(c===pconn)onHostMsg(m)});
+    c.on('close',()=>{if(c===pconn&&!leaving&&mode==='player'){pTimer({total:0});waitScreen(t('hostLeft'),'',true)}});
   });
 }
 $('#retryBtn').onclick=()=>{$('#retryBtn').hidden=true;$('#joinSub').textContent=t('connecting');connectPlayer()};
-function leaveAsPlayer(){leaving=true;try{pconn&&pconn.close()}catch(e){}try{ppeer&&ppeer.destroy()}catch(e){}pconn=ppeer=null;mode='single'}
+function leaveAsPlayer(){leaving=true;pTimer({total:0});try{pconn&&pconn.close()}catch(e){}try{ppeer&&ppeer.destroy()}catch(e){}pconn=ppeer=null;mode='single'}
 function onHostMsg(m){
   if(!m||typeof m!=='object'||mode!=='player')return;
   if(m.t==='roster'&&Array.isArray(m.names)){const names=m.names.slice(0,40).map(n=>String(n).slice(0,24));const me=store.get('nick','');
@@ -753,31 +825,45 @@ function onHostMsg(m){
   if(m.t==='wait'){waitScreen(t('inLobby',{n:store.get('nick','')}),t('roundOn'));return}
   if(m.t==='kick'){leaving=true;waitScreen(t('kicked'),'',false);return}
   if(m.t==='bye'){leaving=true;waitScreen(t('hostLeft'),'',true);return}
+  if(m.t==='timer'){pTimer(m);return}
   if(m.t==='card'&&m.card&&typeof m.card==='object'){
-    if(m.id===lastCardId&&current==='pcard')return;lastCardId=m.id;
+    if(m.id===lastCardId&&current==='pcard'){if(m.timer)pTimer(m.timer);return}lastCardId=m.id;pTimer(m.timer||{total:0});
     const c=m.card;bindCard($('#pCard'),{imp:!!c.imp,word:String(c.word||'').slice(0,60),hint:String(c.hint||'').slice(0,60),cat:String(c.cat||'').slice(0,40)});
     $('#pStarter').textContent=String(m.starter||'').slice(0,24);const hl=m.lang==='en'||m.lang==='pl'?m.lang:L();$('#pLangNote').hidden=hl===L();$('#pLangNote').textContent=t('hostLang',{l:hl.toUpperCase()});show('pcard');return}
-  if(m.t==='reveal'){paintReveal({imps:Array.isArray(m.imps)?m.imps.map(x=>String(x).slice(0,24)):[],word:String(m.word||'').slice(0,60),hint:String(m.hint||'').slice(0,60),cat:String(m.cat||'').slice(0,40)},false)}
+  if(m.t==='reveal'){pTimer({total:0});paintReveal({imps:Array.isArray(m.imps)?m.imps.map(x=>String(x).slice(0,24)):[],word:String(m.word||'').slice(0,60),hint:String(m.hint||'').slice(0,60),cat:String(m.cat||'').slice(0,40)},false)}
 }
 window.addEventListener('pagehide',()=>{if(mode==='host'&&peer)sendAll({t:'bye'})});
 
 /* ---------- fun & sharing ---------- */
 const AV=['🎅','🤶','🦌','⛄','🎄','🧝','🐧','🍪','🎁','🔔','🧦','🍬','🦊','🐻','🦉','🐰','🌟','🐱'];
-function av(n){let h=7;for(const ch of String(n))h=(h*31+ch.codePointAt(0))>>>0;return AV[h%AV.length]}
+function av(n){let h=7;for(const ch of String(n).trim().toLowerCase())h=(h*31+ch.codePointAt(0))>>>0;return AV[h%AV.length]}
 function toast(msg){const box=$('#toasts');const d=document.createElement('div');d.className='toast';d.textContent=msg;box.append(d);setTimeout(()=>d.remove(),2600);while(box.children.length>2)box.firstChild.remove()}
 let logArr=[];
 function log(msg){logArr.unshift({tm:new Date().toTimeString().slice(0,5),msg});logArr=logArr.slice(0,100);$('#log').innerHTML=logArr.map(e=>`<li><time>${e.tm}</time><span>${esc(e.msg)}</span></li>`).join('');$('#logCount').textContent='· '+logArr.length}
 function burst(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const cols=['#e8384f','#f2c14e','#2a8a5a','#5aa9ff','#ffffff'];let h='';for(let i=0;i<44;i++)h+=`<i style="left:${rand(100)}%;background:${cols[i%5]};animation-delay:${(Math.random()*.7).toFixed(2)}s;animation-duration:${(2+Math.random()*1.6).toFixed(2)}s"></i>`;$('#confetti').innerHTML=h;setTimeout(()=>$('#confetti').innerHTML='',4400)}
-let match=store.get('match',{rounds:[]});if(!Array.isArray(match.rounds))match={rounds:[]};
-const saveMatch=()=>store.set('match',match);
-function recordRound(){match.rounds.push({n:match.rounds.length+1,imps:round.imps.slice(),players:round.players.map(p=>p.nick),winner:null});match.rounds=match.rounds.slice(-200);saveMatch();paintScores()}
-function scoreTable(){const s={};match.rounds.forEach(r=>{r.players.forEach(p=>{if(!(p in s))s[p]=0});if(r.winner==='imp')r.imps.forEach(p=>s[p]+=2);if(r.winner==='pl')r.players.filter(p=>!r.imps.includes(p)).forEach(p=>s[p]+=1)});return Object.entries(s).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]))}
-function scoresHTML(tbl){if(!tbl.length)return '';const mx=Math.max(1,...tbl.map(x=>x[1]));let rank=0,prev=null;return tbl.map(([n,p],i)=>{if(p!==prev){rank=i+1;prev=p}return `<li class="${rank===1&&p>0?'top':''}"><span class="rk">${rank===1&&p>0?'🏆':rank+'.'}</span><span><span class="pl"><span class="av">${av(n)}</span>${esc(n)}</span><div class="bar2" style="width:${Math.max(3,Math.round(p/mx*100))}%"></div></span><b>${p}</b></li>`}).join('')}
-function paintScores(){const any=match.rounds.some(r=>r.winner);$('#scoreBox').hidden=!any;$('#scores').innerHTML=scoresHTML(scoreTable());$('#roundNo').textContent=match.rounds.length?'· '+t('round',{n:match.rounds.length}):''}
+try{localStorage.removeItem('imp_match')}catch(e){}
+let matchKey='match_s';
+function loadMatch(k){matchKey=k;const m=store.get(k,null);match=m&&Array.isArray(m.rounds)&&m.v===3?m:{v:3,rounds:[],names:{}};if(!match.names)match.names={};paintScores()}
+let match={v:3,rounds:[],names:{}};let showAll=false;
+const saveMatch=()=>store.set(matchKey,match);
+const normName=n=>String(n).normalize('NFC').trim().replace(/\s+/g,' ').toLowerCase();
+const pidOf=p=>'n:'+normName(p.baseNick||p.nick);
+function recordRound(){const ids=round.players.map(pidOf);round.players.forEach((p,i)=>match.names[ids[i]]=p.baseNick||p.nick);match.rounds.push({n:match.rounds.length+1,ids,imps:round.players.map((p,i)=>round.imps.includes(p.nick)?ids[i]:null).filter(Boolean),winner:null});match.rounds=match.rounds.slice(-200);saveMatch();paintScores()}
+function present(){return playerList().map(p=>({id:pidOf(p),nick:p.nick}))}
+function scoreTable(){const pts={};match.rounds.forEach(r=>{if(r.winner==='imp')r.imps.forEach(id=>pts[id]=(pts[id]||0)+2);if(r.winner==='pl')r.ids.filter(id=>!r.imps.includes(id)).forEach(id=>pts[id]=(pts[id]||0)+1)});
+  const here=present();let rows=here.map(p=>[p.nick,pts[p.id]||0,1]);
+  if(showAll){const ids=new Set(here.map(p=>p.id));Object.keys(match.names).forEach(id=>{if(!ids.has(id))rows.push([match.names[id],pts[id]||0,0])})}
+  return rows.sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]))}
+function scoresHTML(tbl){if(!tbl.length)return '';const mx=Math.max(1,...tbl.map(x=>x[1]));let rank=0,prev=null;return tbl.map(([n,p,here],i)=>{if(p!==prev){rank=i+1;prev=p}return `<li class="${rank===1&&p>0?'top':''}${here===0?' away':''}"><span class="rk">${rank===1&&p>0?'🏆':rank+'.'}</span><span><span class="pl"><span class="av">${av(n)}</span>${esc(n)}</span><div class="bar2" style="width:${Math.max(3,Math.round(p/mx*100))}%"></div></span><b>${p}</b></li>`}).join('')}
+function paintScores(){const any=match.rounds.some(r=>r.winner);$('#scoreBox').hidden=!any;$('#showAll').setAttribute('aria-pressed',showAll);$('#scoreKey').textContent=mode==='host'&&roomCode?t('scoreKey',{c:roomCode}):t('scoreKeySingle');$('#scores').innerHTML=scoresHTML(scoreTable());$('#roundNo').textContent=match.rounds.length?'· '+t('round',{n:match.rounds.length}):''}
 function paintWin(){const r=match.rounds[match.rounds.length-1];$('#winImp').setAttribute('aria-pressed',!!r&&r.winner==='imp');$('#winPl').setAttribute('aria-pressed',!!r&&r.winner==='pl');$('#revScoresWrap').hidden=!match.rounds.some(x=>x.winner);$('#revScores').innerHTML=scoresHTML(scoreTable())}
-function setWinner(w){const r=match.rounds[match.rounds.length-1];if(!r)return;r.winner=r.winner===w?null:w;saveMatch();paintWin();paintScores();if(r.winner){log(t(r.winner==='imp'?'logWinImp':'logWinPl',{r:r.n,n:r.imps.join(', ')}));burst()}if(mode==='host')sendAll({t:'score',table:scoreTable()})}
+function setWinner(w){const r=match.rounds[match.rounds.length-1];if(!r)return;r.winner=r.winner===w?null:w;saveMatch();paintWin();paintScores();if(r.winner){log(t(r.winner==='imp'?'logWinImp':'logWinPl',{r:r.n,n:(round&&round.imps.join(', '))||''}));burst()}sendScores()}
+function sendScores(){if(mode==='host')sendAll({t:'score',table:scoreTable().filter(r=>r[2]).map(r=>[r[0],r[1]])})}
+$('#showAll').onclick=()=>{showAll=!showAll;paintScores()};
+$('#newRoom').onclick=()=>{const b=$('#newRoom');if(!b._arm){b._arm=setTimeout(()=>{b._arm=null;b.textContent=t('newRoom')},3000);b.textContent=t('resetSure');return}clearTimeout(b._arm);b._arm=null;b.textContent=t('newRoom');
+  const old=peer;peer=null;sendAll({t:'bye'});setTimeout(()=>{try{old&&old.destroy()}catch(e){}},200);conns=new Map();hostRound=null;banned=new Set();store.set('lastRoom',null);roomCode='';loadMatch('match_pending');renderLobby();setTimeout(()=>startRoom(0),400)};
 $('#winImp').onclick=()=>setWinner('imp');$('#winPl').onclick=()=>setWinner('pl');
-let resetArm=null;$('#resetScores').onclick=()=>{const b=$('#resetScores');if(!resetArm){b.textContent=t('resetSure');resetArm=setTimeout(()=>{resetArm=null;b.textContent=t('resetScores')},3000);return}clearTimeout(resetArm);resetArm=null;b.textContent=t('resetScores');match={rounds:[]};saveMatch();paintScores();log(t('logReset'));if(mode==='host')sendAll({t:'score',table:[]})};
+let resetArm=null;$('#resetScores').onclick=()=>{const b=$('#resetScores');if(!resetArm){b.textContent=t('resetSure');resetArm=setTimeout(()=>{resetArm=null;b.textContent=t('resetScores')},3000);return}clearTimeout(resetArm);resetArm=null;b.textContent=t('resetScores');match={v:3,rounds:[],names:{}};saveMatch();paintScores();paintWin();log(t('logReset'));sendScores()};
 let shareCode='';
 const waText=c=>t('waMsg',{c,u:joinUrl(c)});
 function setShare(c){shareCode=c;$$('[data-share=wa]').forEach(a=>a.href='https://wa.me/?text='+encodeURIComponent(waText(c)))}
