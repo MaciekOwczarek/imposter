@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14213a">
+<title>Kto jest imposterem? Osjaków 2026</title>
+<meta name="claude:search" content="Polska gra imprezowa Kto jest imposterem: wszyscy dostają to samo tajne słowo, a imposter tylko podpowiedź i musi blefować. Można grać na jednym telefonie podawanym z rąk do rąk albo hostować grę, do której inni dołączają na swoich telefonach. Host ustawia liczbę imposterów lub losowy przedział, słowo, podpowiedź i opcjonalnie widoczną kategorię. Świąteczna edycja Osjaków 2026 z kolorowymi kreskówkowymi ilustracjami: zimowa wioska, karty z ozdobnymi ramkami i scena odkrycia impostera, w stylu gry towarzyskiej, podobnej do Spyfall lub Undercover.">
+<meta name="description" content="Świąteczna gra imprezowa: wszyscy znają tajne słowo, oprócz impostera. Osjaków 2026.">
+<meta property="og:title" content="Kto jest imposterem? · Osjaków 2026">
+<meta property="og:description" content="Świąteczna gra imprezowa na jednym telefonie. Wszyscy znają tajne słowo, oprócz impostera!">
+<meta property="og:type" content="website">
+<meta property="og:image" content="img/og.jpg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Imposter">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="icon" type="image/png" href="img/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7efe9,#140d1c);--sf:light-dark(#ffffff,#21162d);--sf2:light-dark(#efe3dc,#2c1f3b);--ink:light-dark(#1b1022,#f6ecf2);--mut:light-dark(#6d5a6f,#b9a6bd);--red:#e8384f;--gold:light-dark(#b8860b,#f2c14e);--line:light-dark(#e2d3cc,#3a2a4a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,.big{font-family:Unbounded,Inter,sans-serif;line-height:1.05;margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:14px;min-height:48px;padding:0 18px;font-weight:600;background:var(--sf2)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.pri{background:var(--red);color:#fff}
+.ghost{background:transparent;border:1.5px solid var(--line)}
+input[type=text]{width:100%;min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--sf);padding:0 14px;font-size:16px}
+main{max-width:640px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+html{-webkit-text-size-adjust:100%}body{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+img{max-width:100%}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#goHost,#goJoin,#roomNote{display:none!important}
+main{padding-top:max(16px,env(safe-area-inset-top))}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+.hero{position:relative;border-radius:24px;background:linear-gradient(170deg,#0f2a3d,#14213a 45%,#1a1028);color:#f6ecf2;padding:22px 20px 0;overflow:hidden}
+.hero>*{position:relative}
+.hero h1{font-size:clamp(32px,9vw,48px)}
+.hero h1 em{font-style:normal;color:#ff4d63}
+.hero p{color:#c9d3e6;margin:10px 0 0;max-width:38ch}
+.hero .art{display:block;width:calc(100% + 40px);max-width:none;margin:16px -20px 0;height:auto;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 14%);mask-image:linear-gradient(to bottom,transparent,#000 14%)}
+.badge{display:inline-block;background:#f2c14e;color:#1a1020;font-family:Unbounded,sans-serif;font-weight:800;font-size:clamp(18px,5.5vw,24px);padding:8px 16px;border-radius:12px;margin-bottom:14px;transform:rotate(-2deg);box-shadow:0 4px 0 #b8860b}
+.snow{position:absolute!important;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 20px 30px,#fff,transparent),radial-gradient(2px 2px at 80px 120px,#fffc,transparent),radial-gradient(3px 3px at 150px 60px,#fff,transparent),radial-gradient(2px 2px at 220px 160px,#fffa,transparent),radial-gradient(3px 3px at 290px 90px,#fff,transparent),radial-gradient(2px 2px at 340px 20px,#fffc,transparent);background-size:360px 220px;animation:snow 14s linear infinite;opacity:.8}
+@keyframes snow{to{background-position:40px 220px}}
+.menu{display:grid;gap:10px;margin-top:16px}
+.menu button{min-height:60px;font-size:17px;text-align:start;display:flex;justify-content:space-between;align-items:center}
+.menu small{font-weight:400;color:var(--mut);font-size:13px;display:block}
+.menu .pri small{color:#ffe0e4}
+.note{font-size:13px;color:var(--mut);margin:12px 2px 0}
+</style>
+<section data-view="home">
+  <div class="hero">
+    <div class="snow" aria-hidden="true"></div>
+    <div class="badge">Osjaków 2026</div>
+    <h1>Kto jest <em>imposterem?</em></h1>
+    <p>Świąteczna edycja. Wszyscy znają tajne słowo, oprócz jednej osoby. Mówcie skojarzenia, blefujcie i głosujcie.</p>
+    <img class="art" src="img/hero.jpg" width="1152" height="864" alt="Zimowa wioska nocą: grupa przyjaciół w czapkach Mikołaja i rogach renifera, a w środku zamaskowany imposter w czerwonym kapturze">
+  </div>
+  <div class="menu">
+    <button class="pri" id="goSingle"><span>Zagraj<small>Jeden telefon, podawany z rąk do rąk</small></span><span>→</span></button>
+    <button id="goHost" disabled><span>Hostuj grę<small id="hostSub">Łączenie…</small></span><span>→</span></button>
+    <button id="goJoin" disabled><span>Dołącz na swoim telefonie<small id="joinSub">Łączenie…</small></span><span>→</span></button>
+  </div>
+  <p class="note" id="roomNote">Tryb na wielu telefonach działa dla osób, którym udostępnisz tę stronę i które są zalogowane w Claude. Na imprezę bez kont najlepiej działa tryb jednego telefonu.</p>
+</section>
+
+<style>
+.top{display:flex;align-items:center;gap:10px;margin:4px 0 16px}
+.top h2{font-size:24px;flex:1}
+.back{min-height:44px;padding:0 14px;background:transparent;border:1.5px solid var(--line)}
+.box{background:var(--sf);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px}
+.box h3{margin:0 0 10px;font-size:15px;font-weight:700}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--sf2);border-radius:14px;padding:4px;gap:4px;margin-bottom:12px}
+.seg button{min-height:42px;background:transparent;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--sf);box-shadow:0 1px 3px #0003}
+.step{display:flex;align-items:center;gap:6px}
+.step button{width:44px;min-height:44px;padding:0;font-size:20px}
+.step output{min-width:2.2em;text-align:center;font-family:Unbounded,sans-serif;font-size:20px}
+.lbl{font-size:14px;color:var(--mut);flex:1;min-width:120px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:40px;border-radius:999px;font-size:14px;font-weight:500;background:var(--sf2)}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.names{display:grid;gap:8px}
+.names .row{flex-wrap:nowrap}
+.names button{width:48px;padding:0;flex:none}
+.tog{display:flex;align-items:center;gap:12px;cursor:pointer;margin-bottom:10px}
+.tog input{width:22px;height:22px;accent-color:var(--red)}
+.lobby{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.lobby li{background:var(--sf2);border-radius:12px;padding:10px 14px;display:flex;justify-content:space-between}
+.lobby li span{color:var(--mut);font-size:13px}
+.warn{color:var(--red);font-size:14px;margin:8px 0 0}
+.start{width:100%;min-height:58px;font-size:18px;margin-top:6px}
+</style>
+<section data-view="setup" hidden>
+  <div class="top"><button class="back" data-back>←</button><h2 id="setupTitle">Ustawienia</h2></div>
+
+  <div class="box" id="namesBox">
+    <h3>Gracze</h3>
+    <div class="names" id="names"></div>
+    <form class="row" id="addForm" style="margin-top:8px;flex-wrap:nowrap"><input type="text" id="newName" placeholder="Imię gracza" maxlength="20" autocomplete="off"><button type="submit" style="flex:none">Dodaj</button></form>
+  </div>
+
+  <div class="box" id="lobbyBox" hidden>
+    <img class="pic" src="img/lobby.jpg" width="1024" height="1024" alt="" style="margin-bottom:14px;max-height:220px;object-fit:cover">
+    <h3>Lobby <span id="lobbyCount" style="color:var(--mut);font-weight:500"></span></h3>
+    <label class="tog"><input type="checkbox" id="hostPlays"> Ja (host) też gram</label>
+    <div class="row" style="margin-bottom:10px;flex-wrap:nowrap"><input type="text" id="hostNick" placeholder="Twój nick" maxlength="20"></div>
+    <ul class="lobby" id="lobby"></ul>
+    <p class="note" id="lobbyHint">Udostępnij tę stronę znajomym (przycisk Share u góry). Niech otworzą ją na telefonach i wybiorą „Dołącz”.</p>
+  </div>
+
+  <div class="box">
+    <h3>Imposterzy</h3>
+    <div class="seg" id="impSeg"><button data-v="fixed">Stała liczba</button><button data-v="range">Losowo z przedziału</button></div>
+    <div class="row" id="impFixed"><span class="lbl">Liczba imposterów</span><div class="step" data-key="imp"><button type="button" data-d="-1">−</button><output></output><button type="button" data-d="1">+</button></div></div>
+    <div id="impRange">
+      <div class="row" style="margin-bottom:8px"><span class="lbl">Minimum</span><div class="step" data-key="min"><button type="button" data-d="-1">−</button><output></output><button type="button" data-d="1">+</button></div></div>
+      <div class="row"><span class="lbl">Maksimum</span><div class="step" data-key="max"><button type="button" data-d="-1">−</button><output></output><button type="button" data-d="1">+</button></div></div>
+      <p class="note">Nikt nie wie, ilu jest imposterów. Minimum 0 oznacza, że czasem nie ma żadnego.</p>
+    </div>
+  </div>
+
+  <div class="box">
+    <h3>Słowo</h3>
+    <div class="seg" id="wordSeg"><button data-v="bank">Losowe z kategorii</button><button data-v="custom">Własne słowo</button></div>
+    <div class="row" id="catTools" style="margin-bottom:10px"><button type="button" class="ghost" id="catAll" style="min-height:40px;font-size:14px">Zaznacz wszystkie</button><button type="button" class="ghost" id="catNone" style="min-height:40px;font-size:14px">Odznacz</button><span class="note" id="catCount" style="margin:0"></span></div>
+    <div class="chips" id="cats"></div>
+    <div id="wordCustom"><input type="text" id="word" placeholder="np. Zakopane" maxlength="40" autocomplete="off"><p class="note">Słowo zobaczą wszyscy oprócz imposterów. Nie pokazuj ekranu innym.</p></div>
+    <label class="tog" style="margin:14px 0 0"><input type="checkbox" id="catOn"> Pokaż kategorię na kartach (wszystkim, także imposterom)</label>
+    <input type="text" id="customCat" placeholder="Kategoria, np. Miasta" maxlength="30" autocomplete="off" style="margin-top:10px">
+  </div>
+
+  <div class="box">
+    <h3>Podpowiedź dla impostera</h3>
+    <label class="tog"><input type="checkbox" id="hintOn"> Imposter dostaje podpowiedź</label>
+    <div id="hintWrap">
+      <div class="seg" id="hintSeg"><button data-v="bank">Automatyczna</button><button data-v="custom">Własna</button></div>
+      <input type="text" id="hint" placeholder="np. góry" maxlength="40" autocomplete="off">
+    </div>
+  </div>
+
+  <div class="box">
+    <h3>Czas na dyskusję</h3>
+    <div class="row"><span class="lbl">Minuty (0 = bez limitu)</span><div class="step" data-key="minutes"><button type="button" data-d="-1">−</button><output></output><button type="button" data-d="1">+</button></div></div>
+  </div>
+
+  <p class="warn" id="setupWarn"></p>
+  <button class="pri start" id="startBtn">Rozdaj karty</button>
+</section>
+
+<style>
+.pass{text-align:center;padding-top:8px}
+.pass .who{font-size:clamp(34px,10vw,52px);margin:6px 0 18px;overflow-wrap:anywhere}
+.pass .cnt{color:var(--mut);font-size:14px}
+.card{position:relative;width:100%;max-width:440px;margin:0 auto;aspect-ratio:772/1060;border-radius:22px;display:grid;place-items:center;text-align:center;padding:16% 14%;background:#14213a url(img/card-back.jpg) center/cover;border:0;color:#fff;user-select:none;-webkit-user-select:none;box-shadow:0 10px 30px #0005;transition:transform .2s}
+.card:active{transform:scale(.98)}
+.card .hid{align-self:end;background:#0b1428cc;color:#fff;font-weight:600;border-radius:999px;padding:10px 18px;font-size:15px}
+.card.civ{background-image:url(img/card-civ.jpg)}
+.card.imp{background-image:url(img/card-imp.jpg)}
+.card>div{text-shadow:0 2px 12px #000a}
+.card .w.wi{font-size:clamp(22px,7vw,34px);white-space:nowrap;letter-spacing:.01em}
+.card .k{font-size:15px;opacity:.85;margin-bottom:8px}
+.card .w{font-family:Unbounded,sans-serif;overflow-wrap:break-word;line-height:1.1}
+.card .h{margin-top:16px;font-size:19px}
+.card .h b{color:#ffd76a}
+.card .ct{display:inline-block;background:#ffffff22;border-radius:999px;padding:6px 14px;font-size:15px;margin-bottom:16px}
+.card .s{margin-top:14px;font-size:16px;opacity:.9}
+.acts{display:grid;gap:10px;margin-top:16px}
+</style>
+<section data-view="pass" hidden>
+  <div class="top"><button class="back" data-back="setup">←</button><h2>Rozdawanie</h2></div>
+  <div class="pass">
+    <div class="cnt" id="passCnt"></div>
+    <div class="big who" id="passWho"></div>
+    <button class="card" id="passCard" aria-live="polite"></button>
+    <div class="acts"><button class="pri" id="passNext" disabled>Ukryj i podaj dalej</button></div>
+  </div>
+</section>
+
+<style>
+.disc{text-align:center}
+.disc .k{color:var(--mut);font-size:14px}
+.disc .starter{font-size:clamp(30px,9vw,46px);margin:6px 0 20px;overflow-wrap:anywhere}
+.clock{font-family:Unbounded,sans-serif;font-size:clamp(56px,20vw,96px);letter-spacing:-.02em;margin:8px 0}
+.clock.low{color:var(--red)}
+.bar{height:8px;background:var(--sf2);border-radius:9px;overflow:hidden;margin:0 0 18px}
+.bar i{display:block;height:100%;background:var(--red);width:100%;transition:width 1s linear}
+.rules{text-align:start;font-size:15px;color:var(--mut);margin:16px 0 0;padding-left:20px}
+.mycard{margin-bottom:16px}
+.mycard .card{max-width:300px}
+</style>
+<section data-view="disc" hidden>
+  <div class="top"><button class="back" data-back="setup">←</button><h2>Dyskusja</h2></div>
+  <div class="mycard" id="hostCardWrap" hidden><button class="card" id="hostCard"></button></div>
+  <div class="disc">
+    <div class="k">Pierwsze skojarzenie mówi</div>
+    <div class="big starter" id="starter"></div>
+    <div id="clockWrap"><div class="clock" id="clock">0:00</div><div class="bar"><i id="barFill"></i></div></div>
+    <div class="acts">
+      <div class="row" style="flex-wrap:nowrap"><button style="flex:1" id="clockBtn">Start czasu</button><button class="ghost" style="flex:1" id="clockReset">Od nowa</button></div>
+      <button class="pri" id="revealBtn">Pokaż imposterów</button>
+    </div>
+    <ol class="rules">
+      <li>Po kolei każdy mówi jedno słowo kojarzące się z tajnym słowem.</li>
+      <li>Imposter nie zna słowa, więc musi zgadywać i blefować.</li>
+      <li>Po 1–2 rundach głosujecie, kto jest imposterem.</li>
+      <li>Złapany imposter może jeszcze wygrać, jeśli zgadnie słowo.</li>
+    </ol>
+  </div>
+</section>
+
+<style>
+.rev{text-align:center}
+.rev .k{color:var(--mut);font-size:14px;margin-top:14px}
+.imps{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:12px 0 8px}
+.imps span{background:var(--red);color:#fff;border-radius:999px;padding:10px 18px;font-weight:700;font-size:18px}
+.pic{display:block;width:100%;height:auto;border-radius:22px;box-shadow:0 10px 30px #0004;margin-bottom:6px}
+.rev .word{font-size:clamp(30px,9vw,46px);margin:8px 0;overflow-wrap:anywhere}
+</style>
+<section data-view="reveal" hidden>
+  <div class="top"><button class="back" data-back="home">←</button><h2>Odkrycie</h2></div>
+  <div class="rev">
+    <img class="pic" src="img/reveal.jpg" width="1024" height="1024" alt="Imposter złapany: przyjaciele wskazują na niego palcami i się śmieją, a jemu zsuwa się maska">
+    <div class="k" id="revImpK">Imposterzy</div>
+    <div class="imps" id="revImps"></div>
+    <div class="k">Tajne słowo</div>
+    <div class="big word" id="revWord"></div>
+    <div class="k" id="revHint"></div>
+    <div class="acts" id="revActs"><button class="pri" id="againBtn">Nowa runda</button><button class="ghost" id="toSetup">Zmień ustawienia</button></div>
+    <p class="note" id="revWait" hidden>Czekaj, aż host zacznie nową rundę.</p>
+  </div>
+</section>
+
+<style>
+.wait{text-align:center;padding:0 0 20px}
+.pulse{width:72px;height:72px;border-radius:50%;background:var(--red);margin:0 auto 20px;animation:p 1.6s ease-in-out infinite}
+@keyframes p{50%{transform:scale(.82);opacity:.6}}
+</style>
+<section data-view="join" hidden>
+  <div class="top"><button class="back" data-back="home">←</button><h2>Dołącz do gry</h2></div>
+  <form id="joinForm" class="box">
+    <h3>Twój nick</h3>
+    <input type="text" id="nick" maxlength="20" placeholder="np. Kasia" autocomplete="off" required>
+    <button class="pri start" type="submit" style="margin-top:12px">Dołącz</button>
+  </form>
+  <div id="joinWait" class="wait" hidden>
+    <img class="pic" src="img/lobby.jpg" width="1024" height="1024" alt="Przyjaciele przy kominku z telefonami i kakao czekają na start gry" style="margin-bottom:18px">
+    <h2 style="font-size:22px" id="joinMsg">Jesteś w lobby</h2>
+    <p class="note" id="joinSub2">Czekaj, aż host rozda karty.</p>
+  </div>
+</section>
+
+<section data-view="pcard" hidden>
+  <div class="top"><button class="back" data-back="join">←</button><h2>Twoja karta</h2></div>
+  <button class="card" id="pCard"></button>
+  <div class="disc" style="margin-top:18px">
+    <div class="k">Pierwsze skojarzenie mówi</div>
+    <div class="big starter" id="pStarter"></div>
+    <p class="note">Dotknij karty, aby ją odkryć lub schować. Host zdecyduje, kiedy pokazać imposterów.</p>
+  </div>
+</section>
+
+
+<style>
+/* sizing for phones and tablets */
+.card{container-type:inline-size}
+.card .k,.card .ct{font-size:clamp(12px,4.2cqi,18px)}
+.card .w{font-size:clamp(22px,11cqi,54px)}
+.card .w.wi{font-size:clamp(19px,9.6cqi,46px)}
+.card .h{font-size:clamp(14px,5.4cqi,23px);margin-top:clamp(8px,4cqi,18px)}
+.card .s{font-size:clamp(12px,4.5cqi,19px);margin-top:clamp(6px,3.5cqi,16px)}
+.card .hid{font-size:clamp(12px,4.2cqi,17px)}
+.card{width:min(100%,calc((100vh - 270px) * .728));width:min(100%,calc((100dvh - 270px) * .728));min-width:min(100%,260px);max-width:560px}
+.pass,.disc,.rev,.wait{max-width:620px;margin-inline:auto}
+.pic{max-width:620px;margin-inline:auto}
+#joinWait .pic{max-width:420px}
+@media (min-width:740px){
+  body{font-size:17px}
+  main{max-width:960px;padding-top:24px}
+  .hero{padding:32px 36px 0}
+  .hero h1{font-size:clamp(44px,6vw,64px)}
+  .hero p{font-size:18px}
+  .hero .art{width:calc(100% + 72px);margin:20px -36px 0}
+  .badge{font-size:26px}
+  .menu{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .menu button{min-height:84px}
+  .note{font-size:14px}
+  section[data-view=setup]:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px;align-items:start}
+  section[data-view=setup] .top,#setupWarn,#startBtn,#namesBox,#lobbyBox{grid-column:1/-1}
+  .top h2{font-size:30px}
+  .start{max-width:520px;justify-self:center}
+  .clock{font-size:110px}
+  .acts{max-width:560px;margin-inline:auto}
+}
+@media (min-width:740px){.card{width:min(100%,calc((100vh - 310px) * .728));width:min(100%,calc((100dvh - 310px) * .728))}}
+/* landscape tablets: reveal picture beside results */
+@media (min-width:1000px) and (orientation:landscape){
+  main{max-width:1120px}
+  .hero{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);column-gap:28px;align-items:center;padding:28px 0 28px 36px}
+  .hero>.badge,.hero>h1,.hero>p{grid-column:1;justify-self:start}
+  .hero>h1{align-self:end}.hero>.badge{align-self:end}.hero>p{align-self:start}
+  .hero h1{font-size:clamp(36px,4.2vw,54px)}
+  .hero .art{grid-column:2;grid-row:1/span 3;width:100%;margin:0;border-radius:18px 0 0 18px;max-height:calc(100vh - 290px);object-fit:cover;-webkit-mask-image:none;mask-image:none}
+  .rev{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 28px;align-items:center;text-align:center}
+  .rev .pic{grid-row:1/span 8;max-height:calc(100vh - 140px);width:auto;max-width:100%}
+}
+/* phones held sideways: tighten vertical space */
+@media (max-height:500px) and (orientation:landscape){
+  .hero .art{max-height:60vh;object-fit:cover}
+  .pass{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:20px;align-items:center;max-width:none;padding-top:0}
+  .pass>.cnt,.pass>.who,.pass>.acts{grid-column:1}
+  .pass>.card{grid-column:2;grid-row:1/span 4}
+  .pass .who{font-size:32px;margin:4px 0 12px}
+  .card{width:calc((100vh - 110px) * .728);width:calc((100dvh - 110px) * .728);min-width:200px;padding:13% 11%}
+  .top{margin-bottom:8px}
+}
+</style>
+</main>
+<script>
+{
+const $=s=>document.querySelector(s);
+const $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rand=n=>Math.floor(Math.random()*n);
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=rand(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+
+const BANK={"Jedzenie": [["Pizza", "Włochy"], ["Pierogi", "ciasto"], ["Sushi", "ryż"], ["Bigos", "kapusta"], ["Lody", "zimno"], ["Rosół", "niedziela"], ["Kebab", "noc"], ["Naleśniki", "patelnia"], ["Popcorn", "kino"], ["Czekolada", "słodkie"], ["Zapiekanka", "bułka"], ["Oscypek", "góry"], ["Pączek", "tłusty"], ["Hamburger", "bułka"], ["Spaghetti", "sos"], ["Gołąbki", "liść"], ["Schabowy", "panierka"], ["Żurek", "jajko"], ["Barszcz", "buraki"], ["Frytki", "ziemniak"], ["Jajecznica", "śniadanie"], ["Tost", "chleb"], ["Kanapka", "masło"], ["Sernik", "twaróg"], ["Szarlotka", "jabłko"], ["Makowiec", "święta"], ["Kiełbasa", "grill"], ["Kotlet mielony", "obiad"], ["Placki ziemniaczane", "tarka"], ["Pomidorówka", "makaron"], ["Ogórek kiszony", "słoik"], ["Kopytka", "kluski"], ["Lasagne", "warstwy"], ["Tacos", "Meksyk"], ["Kurczak", "skrzydełka"], ["Ryba", "ości"], ["Krewetki", "morze"], ["Ser żółty", "dziurki"], ["Jogurt", "kubek"], ["Płatki śniadaniowe", "mleko"], ["Owsianka", "rano"], ["Gofry", "bita śmietana"], ["Tiramisu", "kawa"], ["Ramen", "pałeczki"], ["Kluski śląskie", "dziurka"], ["Pasztet", "pieczywo"], ["Galaretka", "trzęsie się"], ["Chleb", "piekarnia"], ["Rogal", "Marcin"], ["Hot dog", "parówka"]], "Owoce i warzywa": [["Banan", "żółty"], ["Truskawka", "lato"], ["Arbuz", "pestki"], ["Ananas", "kolce"], ["Cytryna", "kwaśne"], ["Jabłko", "sad"], ["Gruszka", "kształt"], ["Winogrona", "kiść"], ["Pomarańcza", "witamina"], ["Mandarynka", "święta"], ["Kiwi", "włochate"], ["Mango", "egzotyka"], ["Wiśnia", "pestka"], ["Śliwka", "powidła"], ["Malina", "krzak"], ["Borówka", "las"], ["Kokos", "palma"], ["Awokado", "guacamole"], ["Ziemniak", "ziemia"], ["Marchewka", "królik"], ["Pomidor", "czerwony"], ["Ogórek", "zielony"], ["Cebula", "łzy"], ["Czosnek", "zapach"], ["Papryka", "kolory"], ["Brokuł", "drzewko"], ["Kalafior", "biały"], ["Kapusta", "głowa"], ["Sałata", "liście"], ["Dynia", "Halloween"], ["Kukurydza", "kolba"], ["Groszek", "strączek"], ["Fasola", "puszka"], ["Rzodkiewka", "chrupie"], ["Burak", "barszcz"], ["Pieczarka", "grzyb"], ["Szpinak", "Popeye"], ["Por", "długi"], ["Seler", "zupa"], ["Bakłażan", "fioletowy"]], "Napoje": [["Kawa", "poranek"], ["Herbata", "czajnik"], ["Piwo", "pianka"], ["Wino", "winnica"], ["Wódka", "wesele"], ["Sok pomarańczowy", "śniadanie"], ["Cola", "bąbelki"], ["Woda gazowana", "butelka"], ["Mleko", "krowa"], ["Kakao", "kubek"], ["Lemoniada", "lato"], ["Kompot", "obiad"], ["Szampan", "Sylwester"], ["Grzaniec", "jarmark"], ["Energetyk", "noc"], ["Koktajl", "blender"], ["Mojito", "mięta"], ["Drink z palemką", "wakacje"], ["Kefir", "kwaśne"], ["Zielona herbata", "zdrowie"], ["Espresso", "mała filiżanka"], ["Cappuccino", "pianka"], ["Bubble tea", "kulki"], ["Whisky", "lód"], ["Nalewka", "babcia"], ["Kisiel", "łyżka"], ["Herbata z cytryną", "przeziębienie"], ["Smoothie", "owoce"], ["Tonik", "gorzki"], ["Oranżada", "PRL"]], "Zwierzęta": [["Żyrafa", "szyja"], ["Pingwin", "lód"], ["Kangur", "skok"], ["Sowa", "noc"], ["Rekin", "morze"], ["Słoń", "duży"], ["Wiewiórka", "orzech"], ["Bocian", "gniazdo"], ["Żubr", "las"], ["Krokodyl", "rzeka"], ["Pszczoła", "miód"], ["Kot", "mruczenie"], ["Delfin", "woda"], ["Lis", "rudy"], ["Pies", "smycz"], ["Koń", "siodło"], ["Krowa", "łąka"], ["Świnia", "błoto"], ["Owca", "wełna"], ["Kura", "jajko"], ["Kaczka", "staw"], ["Żaba", "skrzek"], ["Wąż", "syk"], ["Lew", "grzywa"], ["Tygrys", "paski"], ["Zebra", "paski"], ["Małpa", "banan"], ["Niedźwiedź", "sen zimowy"], ["Wilk", "wycie"], ["Jeż", "kolce"], ["Kret", "kopiec"], ["Mysz", "ser"], ["Chomik", "kołowrotek"], ["Papuga", "gadanie"], ["Motyl", "skrzydła"], ["Pająk", "sieć"], ["Ślimak", "skorupa"], ["Wieloryb", "ocean"], ["Ośmiornica", "macki"], ["Flaming", "różowy"], ["Panda", "bambus"], ["Koala", "Australia"], ["Wielbłąd", "pustynia"], ["Hipopotam", "paszcza"], ["Nosorożec", "róg"], ["Bóbr", "tama"], ["Dzik", "las"], ["Jeleń", "poroże"], ["Kogut", "poranek"], ["Komar", "swędzenie"]], "Miejsca": [["Lotnisko", "walizka"], ["Szpital", "biały"], ["Plaża", "piasek"], ["Kino", "ciemność"], ["Biblioteka", "cisza"], ["Siłownia", "pot"], ["Zoo", "klatka"], ["Kościół", "dzwon"], ["Szkoła", "dzwonek"], ["Dworzec", "czekanie"], ["Wesele", "muzyka"], ["Sauna", "ciepło"], ["Basen", "woda"], ["Stacja benzynowa", "hot dog"], ["Supermarket", "koszyk"], ["Apteka", "recepta"], ["Bank", "pieniądze"], ["Restauracja", "menu"], ["Bar mleczny", "tanio"], ["Poczta", "kolejka"], ["Więzienie", "krata"], ["Cmentarz", "znicze"], ["Park", "ławka"], ["Las", "drzewa"], ["Góry", "szlak"], ["Jezioro", "łódka"], ["Camping", "namiot"], ["Hotel", "recepcja"], ["Muzeum", "eksponat"], ["Teatr", "kurtyna"], ["Stadion", "kibice"], ["Klub", "parkiet"], ["Fryzjer", "lustro"], ["Myjnia", "piana"], ["Warsztat", "klucz"], ["Plac zabaw", "huśtawka"], ["Zamek", "wieża"], ["Statek", "pokład"], ["Metro", "podziemie"], ["Winda", "przyciski"], ["Strych", "kurz"], ["Piwnica", "ciemno"], ["Kuchnia", "garnki"], ["Łazienka", "prysznic"], ["Biuro", "komputer"], ["Uczelnia", "wykład"], ["Lunapark", "karuzela"], ["Akwarium", "ryby"], ["Spa", "masaż"], ["Ogród", "grządki"]], "Zawody": [["Strażak", "czerwony"], ["Lekarz", "recepta"], ["Pilot", "niebo"], ["Kucharz", "nóż"], ["Nauczyciel", "kreda"], ["Policjant", "mundur"], ["Fryzjer", "nożyczki"], ["Programista", "ekran"], ["Listonosz", "torba"], ["Dentysta", "ból"], ["Kelner", "napiwek"], ["Rolnik", "pole"], ["Aktor", "scena"], ["Hydraulik", "rura"], ["Elektryk", "kabel"], ["Mechanik", "smar"], ["Piekarz", "wcześnie"], ["Kierowca", "droga"], ["Taksówkarz", "licznik"], ["Weterynarz", "zwierzęta"], ["Pielęgniarka", "zastrzyk"], ["Ratownik", "gwizdek"], ["Żołnierz", "koszary"], ["Prawnik", "paragraf"], ["Sędzia", "młotek"], ["Księgowy", "faktura"], ["Architekt", "projekt"], ["Budowlaniec", "kask"], ["Malarz", "pędzel"], ["Fotograf", "aparat"], ["Dziennikarz", "wywiad"], ["Sprzedawca", "kasa"], ["Kasjer", "paragon"], ["Bibliotekarz", "książki"], ["Ogrodnik", "sekator"], ["Stolarz", "drewno"], ["Krawiec", "igła"], ["Astronauta", "kosmos"], ["Naukowiec", "laboratorium"], ["Detektyw", "lupa"], ["Pszczelarz", "ul"], ["Rybak", "sieć"], ["Górnik", "kopalnia"], ["Kominiarz", "szczęście"], ["Ksiądz", "kazanie"], ["Muzyk", "koncert"], ["DJ", "impreza"], ["Youtuber", "kamera"], ["Influencer", "obserwujący"], ["Kurier", "paczka"], ["Barman", "shaker"], ["Trener", "gwizdek"], ["Psycholog", "kanapa"], ["Tłumacz", "języki"]], "Przedmioty": [["Parasol", "deszcz"], ["Lustro", "odbicie"], ["Klucz", "drzwi"], ["Okulary", "oczy"], ["Świeca", "ogień"], ["Plecak", "szkoła"], ["Zegarek", "czas"], ["Poduszka", "sen"], ["Drabina", "wysokość"], ["Pilot do TV", "kanapa"], ["Ładowarka", "prąd"], ["Walizka", "podróż"], ["Szczoteczka do zębów", "rano"], ["Latarka", "ciemność"], ["Nożyczki", "cięcie"], ["Długopis", "pisanie"], ["Portfel", "kieszeń"], ["Kubek", "ucho"], ["Widelec", "obiad"], ["Młotek", "gwóźdź"], ["Śrubokręt", "śruba"], ["Taśma klejąca", "rolka"], ["Zapalniczka", "płomień"], ["Grzebień", "włosy"], ["Ręcznik", "kąpiel"], ["Koc", "ciepło"], ["Budzik", "dzwonek"], ["Kalendarz", "daty"], ["Kłódka", "zamknięcie"], ["Wazon", "kwiaty"], ["Obraz", "ściana"], ["Doniczka", "roślina"], ["Wiadro", "woda"], ["Miotła", "podłoga"], ["Odkurzacz", "hałas"], ["Żelazko", "koszula"], ["Termometr", "gorączka"], ["Waga", "kilogramy"], ["Pędzel", "farba"], ["Ołówek", "gumka"], ["Linijka", "centymetry"], ["Kostka do gry", "szczęście"], ["Lornetka", "daleko"], ["Kompas", "północ"], ["Mapa", "droga"], ["Wieszak", "szafa"], ["Szczypce", "chwytanie"], ["Sznurek", "węzeł"], ["Gwizdek", "sędzia"], ["Torba", "zakupy"]], "Dom i AGD": [["Lodówka", "zimno"], ["Pralka", "pranie"], ["Zmywarka", "naczynia"], ["Mikrofalówka", "podgrzewanie"], ["Piekarnik", "ciasto"], ["Czajnik", "wrzątek"], ["Toster", "chleb"], ["Ekspres do kawy", "poranek"], ["Kanapa", "salon"], ["Łóżko", "sypialnia"], ["Szafa", "ubrania"], ["Wanna", "piana"], ["Prysznic", "woda"], ["Kominek", "ogień"], ["Kaloryfer", "zima"], ["Firanka", "okno"], ["Dywan", "podłoga"], ["Lampa", "światło"], ["Telewizor", "wieczór"], ["Biurko", "praca"], ["Krzesło", "siedzenie"], ["Stół", "obiad"], ["Półka", "książki"], ["Dzwonek do drzwi", "gość"], ["Wycieraczka", "buty"], ["Balkon", "widok"], ["Garaż", "samochód"], ["Kosz na śmieci", "worek"], ["Suszarka do włosów", "gorące powietrze"], ["Blender", "koktajl"], ["Robot sprzątający", "automat"], ["Klimatyzacja", "lato"], ["Wentylator", "wiatr"], ["Zamrażarka", "lód"], ["Kuchenka gazowa", "płomień"], ["Sedes", "łazienka"], ["Umywalka", "mydło"], ["Domofon", "przycisk"], ["Rolety", "słońce"], ["Hamak", "relaks"]], "Sport": [["Narty", "śnieg"], ["Szachy", "król"], ["Boks", "rękawice"], ["Rower", "pedały"], ["Tenis", "rakieta"], ["Piłka nożna", "bramka"], ["Siatkówka", "siatka"], ["Koszykówka", "kosz"], ["Pływanie", "basen"], ["Bieganie", "maraton"], ["Skoki narciarskie", "skocznia"], ["Hokej", "krążek"], ["Golf", "dołek"], ["Łyżwiarstwo", "lód"], ["Snowboard", "deska"], ["Surfing", "fala"], ["Kajakarstwo", "wiosło"], ["Żeglarstwo", "żagiel"], ["Wspinaczka", "lina"], ["Judo", "kimono"], ["Karate", "pas"], ["Szermierka", "szpada"], ["Łucznictwo", "strzała"], ["Podnoszenie ciężarów", "sztanga"], ["Formuła 1", "bolid"], ["Żużel", "tor"], ["Kolarstwo", "peleton"], ["Gimnastyka", "kółka"], ["Piłka ręczna", "rzut"], ["Rugby", "jajo"], ["Baseball", "kij"], ["Badminton", "lotka"], ["Ping-pong", "stół"], ["Darts", "tarcza"], ["Bilard", "kij"], ["Kręgle", "strike"], ["Jeździectwo", "koń"], ["Biathlon", "karabin"], ["Triathlon", "trzy"], ["Nurkowanie", "butla"], ["Skateboarding", "deska"], ["Paralotniarstwo", "niebo"], ["MMA", "klatka"], ["Curling", "szczotka"], ["Crossfit", "wysiłek"]], "Hobby i zabawy": [["Wędkarstwo", "cierpliwość"], ["Karaoke", "mikrofon"], ["Joga", "mata"], ["Gry planszowe", "kości"], ["Fotografia", "obiektyw"], ["Szydełkowanie", "włóczka"], ["Gotowanie", "przepis"], ["Ogrodnictwo", "nasiona"], ["Czytanie", "książka"], ["Malowanie", "płótno"], ["Taniec", "parkiet"], ["Grzybobranie", "koszyk"], ["Puzzle", "kawałki"], ["Origami", "papier"], ["Majsterkowanie", "narzędzia"], ["Kolekcjonowanie znaczków", "album"], ["Gry wideo", "pad"], ["Podróże", "paszport"], ["Escape room", "zagadki"], ["Paintball", "kulki"], ["Kręgle", "tor"], ["Bilard", "bila"], ["Sudoku", "liczby"], ["Krzyżówka", "hasło"], ["Rysowanie", "szkicownik"], ["Pisanie", "pamiętnik"], ["Pieczenie", "piekarnik"], ["Medytacja", "spokój"], ["Morsowanie", "przerębel"], ["Geocaching", "skrytka"], ["Modelarstwo", "klej"], ["Lepienie z gliny", "koło"], ["Robienie na drutach", "sweter"], ["Obserwowanie ptaków", "lornetka"], ["Astronomia", "teleskop"], ["Kalambury", "pokazywanie"], ["Chowany", "szukanie"], ["Berek", "gonienie"], ["Klocki Lego", "budowanie"], ["Latawiec", "wiatr"]], "Polska": [["Wawel", "smok"], ["Bałtyk", "zimna woda"], ["Tatry", "szczyt"], ["Wigilia", "opłatek"], ["Andrzejki", "wosk"], ["Malbork", "zamek"], ["Tłusty czwartek", "słodkie"], ["Śmigus-dyngus", "woda"], ["Kraków", "smok"], ["Mazury", "jeziora"], ["Pałac Kultury", "Warszawa"], ["Disco polo", "wesele"], ["Maluch", "samochód"], ["Majówka", "grill"], ["Zakopane", "Krupówki"], ["Gdańsk", "żuraw"], ["Wrocław", "krasnale"], ["Poznań", "koziołki"], ["Toruń", "pierniki"], ["Hel", "półwysep"], ["Bieszczady", "połoniny"], ["Sopot", "molo"], ["Wieliczka", "sól"], ["Częstochowa", "pielgrzymka"], ["Giewont", "krzyż"], ["Morskie Oko", "jezioro"], ["Wisła", "rzeka"], ["Syrenka", "miecz"], ["Kopernik", "planety"], ["Chopin", "fortepian"], ["Maria Skłodowska", "Nobel"], ["Mickiewicz", "Pan Tadeusz"], ["Lajkonik", "Kraków"], ["Pierniki", "Toruń"], ["Biedronka", "zakupy"], ["Żabka", "hot dog"], ["Polonez", "taniec"], ["Krakowiak", "taniec"], ["Mazurek", "hymn"], ["Kaszuby", "jeziora"], ["Puszcza Białowieska", "żubry"], ["Juwenalia", "studenci"], ["Woodstock", "muzyka"], ["Wielka Orkiestra", "serduszko"], ["Kolędy", "śpiew"], ["Pisanki", "Wielkanoc"], ["Zapiekanka z Kazimierza", "Kraków"], ["Kiełbasa krakowska", "wędlina"], ["Ptasie mleczko", "pianka"]], "Kraje i miasta świata": [["Paryż", "wieża"], ["Londyn", "zegar"], ["Rzym", "Koloseum"], ["Nowy Jork", "taksówka"], ["Tokio", "neon"], ["Egipt", "piramidy"], ["Hiszpania", "corrida"], ["Grecja", "wyspy"], ["Japonia", "sushi"], ["Chiny", "mur"], ["Indie", "przyprawy"], ["Brazylia", "karnawał"], ["Meksyk", "sombrero"], ["Australia", "kangur"], ["Kanada", "klon"], ["Norwegia", "fiordy"], ["Islandia", "wulkan"], ["Szwajcaria", "zegarki"], ["Holandia", "wiatraki"], ["Niemcy", "autostrada"], ["Rosja", "zima"], ["Turcja", "bazar"], ["Tajlandia", "plaże"], ["Wenecja", "gondola"], ["Barcelona", "Gaudí"], ["Amsterdam", "rowery"], ["Dubaj", "wieżowiec"], ["Las Vegas", "kasyno"], ["Hollywood", "gwiazdy"], ["Afryka", "safari"], ["Antarktyda", "lód"], ["Sahara", "piasek"], ["Amazonia", "dżungla"], ["Hawaje", "surfing"], ["Malediwy", "bungalow"], ["Kuba", "cygara"], ["Irlandia", "koniczyna"], ["Szkocja", "kilt"], ["Wiedeń", "walc"], ["Praga", "most"], ["Berlin", "mur"], ["Lizbona", "tramwaj"], ["Stambuł", "meczet"], ["Rio de Janeiro", "pomnik"], ["Himalaje", "szczyt"]], "Filmy i bajki": [["Titanic", "statek"], ["Shrek", "ogr"], ["Harry Potter", "różdżka"], ["Gwiezdne wojny", "miecz"], ["Król Lew", "sawanna"], ["Kraina Lodu", "śnieg"], ["Matrix", "pigułka"], ["Park Jurajski", "dinozaury"], ["Szczęki", "rekin"], ["Kevin sam w domu", "święta"], ["Toy Story", "zabawki"], ["Gdzie jest Nemo", "rybka"], ["Piraci z Karaibów", "statek"], ["Władca Pierścieni", "pierścień"], ["Avengers", "bohaterowie"], ["Batman", "noc"], ["Spider-Man", "sieć"], ["Kopciuszek", "pantofelek"], ["Śpiąca Królewna", "sen"], ["Królewna Śnieżka", "jabłko"], ["Mała Syrenka", "ocean"], ["Pinokio", "nos"], ["Piotruś Pan", "latanie"], ["Alicja w Krainie Czarów", "królik"], ["Kubuś Puchatek", "miód"], ["Smerfy", "niebieski"], ["Reksio", "pies"], ["Bolek i Lolek", "bracia"], ["Krecik", "kopiec"], ["Pszczółka Maja", "łąka"], ["Scooby-Doo", "zagadki"], ["Minionki", "żółte"], ["Kung Fu Panda", "sztuki walki"], ["Madagaskar", "zoo"], ["Epoka lodowcowa", "mamut"], ["Rocky", "boks"], ["Terminator", "robot"], ["Indiana Jones", "kapelusz"], ["James Bond", "agent"], ["Szybcy i wściekli", "samochody"], ["Barbie", "róż"], ["Kiler", "pomyłka"], ["Miś", "Bareja"], ["Seksmisja", "przyszłość"], ["Chłopaki nie płaczą", "kultowy"], ["Hobbit", "podróż"], ["Gremliny", "północ"], ["Avatar", "niebiescy"], ["Coco", "muzyka"], ["Auta", "wyścigi"]], "Postacie": [["Święty Mikołaj", "prezenty"], ["Zębowa wróżka", "moneta"], ["Dracula", "krew"], ["Frankenstein", "potwór"], ["Czarownica", "miotła"], ["Smok Wawelski", "jaskinia"], ["Robin Hood", "łuk"], ["Sherlock Holmes", "fajka"], ["Superman", "peleryna"], ["Myszka Miki", "uszy"], ["Kaczor Donald", "marynarz"], ["Garfield", "lasagne"], ["Mario", "wąsy"], ["Pikachu", "błyskawica"], ["Sonic", "szybkość"], ["Yoda", "mądrość"], ["Darth Vader", "oddech"], ["Gandalf", "czarodziej"], ["Hulk", "zielony"], ["Kapitan Hak", "hak"], ["Czerwony Kapturek", "wilk"], ["Jaś i Małgosia", "piernik"], ["Calineczka", "mała"], ["Pippi", "warkocze"], ["Asterix", "Galowie"], ["Tarzan", "dżungla"], ["Zorro", "maska"], ["Robocop", "policja"], ["Joker", "uśmiech"], ["Elsa", "lód"], ["Shrek", "bagno"], ["Kot w butach", "szpada"], ["Mumia", "bandaże"], ["Wampir", "kły"], ["Wilkołak", "pełnia"], ["Pirat", "skarb"], ["Rycerz", "zbroja"], ["Królowa", "korona"], ["Ninja", "cień"], ["Kowboj", "lasso"]], "Marki": [["Coca-Cola", "czerwona"], ["McDonald's", "frytki"], ["Apple", "jabłko"], ["Samsung", "telefon"], ["IKEA", "meble"], ["Lego", "klocki"], ["Nike", "swoosh"], ["Adidas", "paski"], ["Netflix", "serial"], ["Google", "wyszukiwanie"], ["Amazon", "paczka"], ["Tesla", "elektryk"], ["Ferrari", "czerwone"], ["Mercedes", "gwiazda"], ["BMW", "Bawaria"], ["Toyota", "Japonia"], ["Starbucks", "kawa"], ["KFC", "kurczak"], ["Allegro", "aukcja"], ["Orlen", "paliwo"], ["Biedronka", "owad"], ["Lidl", "promocja"], ["Żabka", "sklep"], ["InPost", "paczkomat"], ["Spotify", "muzyka"], ["YouTube", "filmiki"], ["Facebook", "znajomi"], ["Instagram", "zdjęcia"], ["TikTok", "taniec"], ["WhatsApp", "wiadomość"], ["Disney", "zamek"], ["Nutella", "krem"], ["Haribo", "żelki"], ["Red Bull", "skrzydła"], ["PlayStation", "konsola"], ["Nintendo", "Mario"], ["Microsoft", "okna"], ["Uber", "przejazd"], ["Pepsi", "niebieska"], ["Milka", "krowa"]], "Muzyka": [["Gitara", "struny"], ["Fortepian", "klawisze"], ["Perkusja", "pałeczki"], ["Skrzypce", "smyczek"], ["Trąbka", "dęcie"], ["Saksofon", "jazz"], ["Flet", "ustnik"], ["Akordeon", "miech"], ["Harmonijka", "kieszeń"], ["Mikrofon", "wokal"], ["Słuchawki", "uszy"], ["Gramofon", "winyl"], ["Koncert", "scena"], ["Festiwal", "namiot"], ["Opera", "aria"], ["Rap", "rymy"], ["Rock", "gitara elektryczna"], ["Jazz", "improwizacja"], ["Disco", "kula"], ["Techno", "bit"], ["Metal", "głośno"], ["Hymn", "wstawanie"], ["Kołysanka", "dziecko"], ["Chór", "głosy"], ["Orkiestra", "dyrygent"], ["Karaoke", "tekst"], ["Playlista", "lista"], ["Teledysk", "wideo"], ["Eurowizja", "głosowanie"], ["Bas", "niskie"], ["Harfa", "anioł"], ["Dzwonki", "święta"], ["Ukulele", "Hawaje"], ["Kontrabas", "duży"], ["Beatbox", "usta"], ["Nuty", "pięciolinia"], ["Metronom", "tempo"], ["Głośnik", "dźwięk"], ["Wzmacniacz", "moc"], ["DJ set", "konsola"]], "Technologia i internet": [["Smartfon", "ekran dotykowy"], ["Laptop", "klawiatura"], ["Tablet", "rysik"], ["Wi-Fi", "hasło"], ["Bluetooth", "parowanie"], ["Selfie", "uśmiech"], ["Emoji", "buźka"], ["Hasztag", "krzyżyk"], ["Mem", "śmieszne"], ["Influencer", "zasięgi"], ["Podcast", "rozmowa"], ["Streaming", "na żywo"], ["Chmura", "pliki"], ["Drukarka", "papier"], ["Router", "sygnał"], ["Pendrive", "USB"], ["Myszka", "kliknięcie"], ["Kamera internetowa", "wideo"], ["Dron", "latanie"], ["Robot", "automat"], ["Sztuczna inteligencja", "czat"], ["Wirtualna rzeczywistość", "gogle"], ["Smartwatch", "nadgarstek"], ["Powerbank", "bateria"], ["Konsola", "pad"], ["Aplikacja", "ikona"], ["Haker", "włamanie"], ["Wirus komputerowy", "antywirus"], ["Spam", "skrzynka"], ["Captcha", "obrazki"], ["Bitcoin", "kryptowaluta"], ["GPS", "nawigacja"], ["Kod QR", "kwadraty"], ["Zoom", "spotkanie"], ["Emaile", "skrzynka"], ["Aktualizacja", "pobieranie"], ["Ekran blokady", "PIN"], ["Ładowanie", "kabel"], ["Dark mode", "ciemny"], ["Hasło", "bezpieczeństwo"]], "Pojazdy": [["Samochód", "koła"], ["Rower", "łańcuch"], ["Motocykl", "kask"], ["Autobus", "przystanek"], ["Tramwaj", "szyny"], ["Pociąg", "peron"], ["Samolot", "skrzydła"], ["Helikopter", "śmigło"], ["Statek", "port"], ["Łódź podwodna", "głębina"], ["Kajak", "wiosło"], ["Hulajnoga", "miasto"], ["Deskorolka", "triki"], ["Taksówka", "licznik"], ["Karetka", "syrena"], ["Wóz strażacki", "drabina"], ["Radiowóz", "koguty"], ["Ciężarówka", "ładunek"], ["Traktor", "pole"], ["Koparka", "łyżka"], ["Dźwig", "budowa"], ["Balon", "kosz"], ["Rakieta", "start"], ["Gondola", "Wenecja"], ["Sanki", "górka"], ["Kolejka górska", "strach"], ["Wózek dziecięcy", "spacer"], ["Limuzyna", "luksus"], ["Kamper", "wakacje"], ["Quad", "błoto"], ["Skuter", "Włochy"], ["Jacht", "żagle"], ["Prom", "samochody"], ["Metro", "tunel"], ["Riksza", "pedały"], ["Monster truck", "wielkie koła"], ["Bolid", "wyścig"], ["Czołg", "wojsko"], ["Wózek widłowy", "magazyn"], ["Hulajnoga elektryczna", "aplikacja"]], "Ubrania": [["Piżama", "noc"], ["Garnitur", "krawat"], ["Sukienka", "wesele"], ["Dżinsy", "niebieskie"], ["Kurtka", "zima"], ["Czapka", "głowa"], ["Szalik", "szyja"], ["Rękawiczki", "dłonie"], ["Skarpetki", "pary"], ["Kapcie", "dom"], ["Szpilki", "obcas"], ["Trampki", "sznurówki"], ["Kalosze", "kałuża"], ["Klapki", "plaża"], ["Kostium kąpielowy", "basen"], ["Bluza z kapturem", "kaptur"], ["Sweter", "wełna"], ["Koszula", "guziki"], ["Krawat", "węzeł"], ["Mucha", "elegancja"], ["Pasek", "spodnie"], ["Kapelusz", "rondo"], ["Czapka z daszkiem", "słońce"], ["Płaszcz", "jesień"], ["Kamizelka", "bez rękawów"], ["Spódnica", "fałdy"], ["Szorty", "lato"], ["Dresy", "sport"], ["Fartuch", "kuchnia"], ["Mundurek", "szkoła"], ["Welon", "ślub"], ["Kimono", "Japonia"], ["Kilt", "Szkocja"], ["Okulary przeciwsłoneczne", "słońce"], ["Biżuteria", "błysk"], ["Zegarek", "nadgarstek"], ["Torebka", "damska"], ["Plecak", "szelki"], ["Strój karnawałowy", "przebranie"], ["Kominiarka", "zima"]], "Natura i pogoda": [["Tęcza", "kolory"], ["Burza", "grzmot"], ["Śnieg", "biały"], ["Deszcz", "parasol"], ["Mgła", "widoczność"], ["Wiatr", "liście"], ["Tornado", "wir"], ["Wulkan", "lawa"], ["Trzęsienie ziemi", "drgania"], ["Tsunami", "fala"], ["Wodospad", "szum"], ["Jaskinia", "stalaktyty"], ["Pustynia", "wielbłąd"], ["Dżungla", "liany"], ["Ocean", "sól"], ["Rzeka", "nurt"], ["Góra lodowa", "Titanic"], ["Zorza polarna", "północ"], ["Zachód słońca", "pomarańczowy"], ["Księżyc", "noc"], ["Gwiazdy", "niebo"], ["Kometa", "ogon"], ["Zaćmienie", "ciemność"], ["Grad", "kulki lodu"], ["Szron", "rano"], ["Upał", "pot"], ["Sopel", "dach"], ["Kałuża", "kalosze"], ["Błyskawica", "światło"], ["Lawina", "góry"], ["Bagno", "błoto"], ["Łąka", "kwiaty"], ["Wydma", "piasek"], ["Wyspa", "woda dookoła"], ["Klif", "przepaść"], ["Gejzer", "gorąca woda"], ["Słońce", "ciepło"], ["Chmura", "niebo"], ["Mróz", "minus"], ["Wiosna", "pąki"]], "Święta i okazje": [["Boże Narodzenie", "choinka"], ["Wielkanoc", "jajka"], ["Sylwester", "fajerwerki"], ["Walentynki", "serce"], ["Halloween", "dynia"], ["Urodziny", "tort"], ["Ślub", "obrączki"], ["Komunia", "biały strój"], ["Chrzciny", "dziecko"], ["Dzień Matki", "kwiaty"], ["Dzień Dziecka", "prezenty"], ["Mikołajki", "but"], ["Wszystkich Świętych", "znicz"], ["Dzień Kobiet", "tulipan"], ["Imieniny", "życzenia"], ["Baby shower", "brzuszek"], ["Wieczór kawalerski", "przyjaciele"], ["Osiemnastka", "dorosłość"], ["Studniówka", "polonez"], ["Matura", "egzamin"], ["Rocznica", "wspomnienia"], ["Parapetówka", "nowe mieszkanie"], ["Pogrzeb", "czarny"], ["Dożynki", "wieniec"], ["Noc Kupały", "wianki"], ["Karnawał", "maski"], ["Ostatki", "zabawa"], ["Wielki Piątek", "post"], ["Dzień Babci", "laurka"], ["Black Friday", "promocje"], ["Oktoberfest", "piwo"], ["Tłusty czwartek", "pączki"], ["Prima Aprilis", "żart"], ["Dzień Ojca", "krawat"], ["Pierwszy dzień szkoły", "tornister"], ["Święto Niepodległości", "flaga"], ["Trzech Króli", "kreda"], ["Gender reveal", "balon"], ["Zaręczyny", "pierścionek"], ["Wigilia firmowa", "szef"]], "Szkoła i praca": [["Tablica", "kreda"], ["Dziennik", "oceny"], ["Sprawdzian", "kartkówka"], ["Ściąga", "rękaw"], ["Przerwa", "dzwonek"], ["Wywiadówka", "rodzice"], ["Świadectwo", "czerwony pasek"], ["Plecak", "książki"], ["Piórnik", "długopisy"], ["Dyrektor", "gabinet"], ["Wycieczka szkolna", "autobus"], ["Wf", "sala gimnastyczna"], ["Stołówka", "obiad"], ["Wakacje", "lato"], ["Ferie", "zima"], ["Praca domowa", "zeszyt"], ["Korepetycje", "pomoc"], ["Studia", "sesja"], ["Egzamin", "stres"], ["Obrona", "dyplom"], ["Akademik", "współlokator"], ["Rozmowa kwalifikacyjna", "CV"], ["Szef", "decyzje"], ["Premia", "bonus"], ["Urlop", "odpoczynek"], ["Nadgodziny", "wieczór"], ["Zebranie", "prezentacja"], ["Open space", "biurka"], ["Home office", "kapcie"], ["Przerwa kawowa", "ekspres"], ["Excel", "tabelki"], ["Mail", "skrzynka"], ["Deadline", "termin"], ["Wypłata", "konto"], ["Zwolnienie", "L4"], ["Integracja", "impreza firmowa"], ["Delegacja", "podróż"], ["Awans", "wyżej"], ["Kalendarz", "spotkania"], ["Drukarka biurowa", "zacięcie"]], "Ciało i zdrowie": [["Serce", "bicie"], ["Mózg", "myślenie"], ["Zęby", "szczoteczka"], ["Oko", "widzenie"], ["Ucho", "słuch"], ["Nos", "zapach"], ["Język", "smak"], ["Włosy", "grzebień"], ["Paznokcie", "lakier"], ["Kolano", "zgięcie"], ["Łokieć", "ręka"], ["Brzuch", "pępek"], ["Plecy", "kręgosłup"], ["Stopa", "but"], ["Dłoń", "palce"], ["Kichanie", "katar"], ["Czkawka", "nagle"], ["Ziewanie", "zmęczenie"], ["Chrapanie", "noc"], ["Gorączka", "termometr"], ["Siniak", "fioletowy"], ["Plaster", "rana"], ["Gips", "złamanie"], ["Szczepionka", "igła"], ["Okulista", "litery"], ["Masaż", "relaks"], ["Tatuaż", "tusz"], ["Pieg", "twarz"], ["Zmarszczki", "wiek"], ["Dołeczki", "uśmiech"], ["Broda", "golenie"], ["Wąsy", "pod nosem"], ["Pępek", "brzuch"], ["Łaskotki", "śmiech"], ["Gęsia skórka", "zimno"], ["Sen", "łóżko"], ["Kac", "ból głowy"], ["Siwe włosy", "wiek"], ["Odciski", "but"], ["Opalenizna", "słońce"]], "Gry": [["Szachy", "mat"], ["Warcaby", "damka"], ["Chińczyk", "pionki"], ["Monopoly", "hotele"], ["Scrabble", "litery"], ["Uno", "kolory"], ["Makao", "karty"], ["Poker", "blef"], ["Jenga", "wieża"], ["Twister", "maty"], ["Kalambury", "pokazywanie"], ["Państwa-miasta", "litera"], ["Statki", "trafiony"], ["Kółko i krzyżyk", "trzy w rzędzie"], ["Wisielec", "litery"], ["Domino", "kostki"], ["Bingo", "numery"], ["Ruletka", "czerwone"], ["Minecraft", "bloki"], ["Fortnite", "battle royale"], ["Among Us", "impostor"], ["The Sims", "ludziki"], ["Tetris", "klocki"], ["Pac-Man", "kropki"], ["Super Mario", "grzybek"], ["FIFA", "piłka"], ["Wiedźmin", "Geralt"], ["Pokemon", "łapanie"], ["Angry Birds", "proca"], ["Candy Crush", "cukierki"], ["Grand Theft Auto", "samochody"], ["Call of Duty", "strzelanka"], ["League of Legends", "drużyna"], ["Saper", "miny"], ["Pasjans", "karty"], ["Mafia", "noc"], ["Pictionary", "rysowanie"], ["Dobble", "symbole"], ["Czarny Piotruś", "karta"], ["Sudoku", "cyfry"]], "Impreza": [["DJ", "muzyka"], ["Konfetti", "papierki"], ["Balony", "hel"], ["Tort", "świeczki"], ["Prezent", "kokarda"], ["Toast", "kieliszki"], ["Parkiet", "taniec"], ["Karaoke", "śpiew"], ["Selfie", "telefon"], ["Przebranie", "kostium"], ["Grill", "kiełbaski"], ["Ognisko", "gitara"], ["Fotobudka", "zdjęcia"], ["Kac", "poranek"], ["After party", "później"], ["Przekąski", "chipsy"], ["Poncz", "miska"], ["Beer pong", "kubki"], ["Piñata", "kij"], ["Sztuczne ognie", "niebo"], ["Kula dyskotekowa", "błysk"], ["Bramkarz", "wejście"], ["Lista gości", "zaproszenie"], ["Wodzirej", "zabawy"], ["Oczepiny", "welon"], ["Pierwszy taniec", "para młoda"], ["Sąsiad", "hałas"], ["Taksówka do domu", "noc"], ["Domówka", "mieszkanie"], ["Gra w butelkę", "kręcenie"], ["Prawda czy wyzwanie", "pytanie"], ["Limbo", "kij"], ["Pociąg taneczny", "wąż"], ["Okrzyk sto lat", "śpiew"], ["Dress code", "strój"], ["Open bar", "drinki"], ["Szampan", "korek"], ["Świeczki", "dmuchanie"], ["Neon", "światło"], ["Playlista", "piosenki"]]};
+
+const store={get(k,d){try{const v=localStorage.getItem('imp_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('imp_'+k,JSON.stringify(v))}catch(e){}}};
+const DEF={names:['Ania','Bartek','Celina','Darek'],impMode:'fixed',imp:1,min:1,max:2,cats:null,wordMode:'bank',word:'',hintOn:true,catOn:false,customCat:'',hintMode:'bank',hint:'',minutes:3,hostPlays:true,hostNick:''};
+let cfg=Object.assign({},DEF,store.get('cfg',{}));
+if(!Array.isArray(cfg.cats)||!store.get('v2',false)){cfg.cats=Object.keys(BANK);store.set('v2',true)}
+const save=()=>store.set('cfg',cfg);
+let recent=store.get('recent',[]);
+
+let mode='single'; // single | host | player
+let views=$$('[data-view]');
+let current='home';
+function show(v){current=v;views.forEach(s=>s.hidden=s.dataset.view!==v);window.scrollTo(0,0)}
+$$('[data-back]').forEach(b=>b.onclick=()=>{
+  const t=b.dataset.back||'home';
+  if(t==='home'&&mode==='player')leaveRoom();
+  if(t==='join'&&mode==='player'){show('join');return}
+  if(t==='home'&&mode==='host')stopHosting();
+  stopClock();show(t)});
+
+/* ---------- setup ---------- */
+function seg(id,key,after){
+  const el=$(id);
+  const paint=()=>el.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===cfg[key]));
+  el.querySelectorAll('button').forEach(b=>b.onclick=()=>{cfg[key]=b.dataset.v;save();paint();after&&after()});
+  paint();
+}
+const LIM={imp:[0,10],min:[0,10],max:[0,10],minutes:[0,10]};
+function paintSteps(){$$('.step').forEach(s=>s.querySelector('output').textContent=cfg[s.dataset.key])}
+$$('.step').forEach(s=>s.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+  const k=s.dataset.key,[lo,hi]=LIM[k];
+  cfg[k]=Math.max(lo,Math.min(hi,cfg[k]+(+b.dataset.d)));
+  if(k==='min'&&cfg.max<cfg.min)cfg.max=cfg.min;
+  if(k==='max'&&cfg.min>cfg.max)cfg.min=cfg.max;
+  save();paintSteps();validate()}));
+
+function paintMode(){
+  $('#impFixed').hidden=cfg.impMode!=='fixed';$('#impRange').hidden=cfg.impMode!=='range';
+  $('#cats').hidden=$('#catTools').hidden=cfg.wordMode!=='bank';$('#wordCustom').hidden=cfg.wordMode!=='custom';
+  $('#hintWrap').hidden=!cfg.hintOn;
+  $('#customCat').hidden=!(cfg.catOn&&cfg.wordMode==='custom');
+  const forceCustom=cfg.wordMode==='custom';
+  $('#hintSeg').hidden=forceCustom;
+  $('#hint').hidden=!forceCustom&&cfg.hintMode!=='custom';
+  validate();
+}
+seg('#impSeg','impMode',paintMode);seg('#wordSeg','wordMode',paintMode);seg('#hintSeg','hintMode',paintMode);
+
+function paintCats(){
+  const n=cfg.cats.reduce((a,c)=>a+(BANK[c]?BANK[c].length:0),0);
+  $('#catCount').textContent=n+' haseł w puli';
+  $('#cats').innerHTML=Object.keys(BANK).map(c=>`<button type="button" data-c="${esc(c)}" aria-pressed="${cfg.cats.includes(c)}">${esc(c)}</button>`).join('');
+  $('#cats').querySelectorAll('button').forEach(b=>b.onclick=()=>{
+    const c=b.dataset.c;cfg.cats=cfg.cats.includes(c)?cfg.cats.filter(x=>x!==c):[...cfg.cats,c];save();paintCats();validate()});
+}
+function paintNames(){
+  $('#names').innerHTML=cfg.names.map((n,i)=>`<div class="row"><input type="text" value="${esc(n)}" data-i="${i}" maxlength="20" aria-label="Gracz ${i+1}"><button type="button" class="ghost" data-del="${i}" aria-label="Usuń">✕</button></div>`).join('');
+  $('#names').querySelectorAll('input').forEach(inp=>inp.oninput=()=>{cfg.names[+inp.dataset.i]=inp.value;save();validate()});
+  $('#names').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{cfg.names.splice(+b.dataset.del,1);save();paintNames();validate()});
+}
+$('#addForm').onsubmit=e=>{e.preventDefault();const v=$('#newName').value.trim();if(!v)return;cfg.names.push(v);$('#newName').value='';save();paintNames();validate();$('#newName').focus()};
+[['#word','word'],['#hint','hint'],['#customCat','customCat'],['#hostNick','hostNick']].forEach(([s,k])=>{$(s).value=cfg[k];$(s).oninput=()=>{cfg[k]=$(s).value;save();validate();if(k==='hostNick'&&room)room.presence({as:'host',nick:hostNickVal()}).catch(()=>{})}});
+$('#catOn').checked=cfg.catOn;$('#catOn').onchange=()=>{cfg.catOn=$('#catOn').checked;save();paintMode()};
+$('#hintOn').checked=cfg.hintOn;$('#hintOn').onchange=()=>{cfg.hintOn=$('#hintOn').checked;save();paintMode()};
+$('#hostPlays').checked=cfg.hostPlays;$('#hostPlays').onchange=()=>{cfg.hostPlays=$('#hostPlays').checked;save();renderLobby()};
+
+function playerList(){
+  if(mode==='single')return cfg.names.map(n=>n.trim()).filter(Boolean).map(n=>({nick:n}));
+  return lobbyPlayers();
+}
+function validate(){
+  const n=playerList().length;let w='';
+  if(n<3)w='Potrzeba co najmniej 3 graczy.';
+  else{
+    const maxImp=cfg.impMode==='fixed'?cfg.imp:cfg.max;
+    if(cfg.impMode==='fixed'&&cfg.imp<1)w='Ustaw co najmniej 1 impostera albo wybierz losowy przedział.';
+    else if(maxImp>n-1)w=`Przy ${n} graczach może być najwyżej ${n-1} imposterów. Nadmiar zostanie obcięty.`;
+  }
+  if(cfg.wordMode==='bank'&&!cfg.cats.length)w='Wybierz co najmniej jedną kategorię.';
+  if(cfg.wordMode==='custom'&&!cfg.word.trim())w='Wpisz własne słowo.';
+  $('#setupWarn').textContent=w;
+  $('#startBtn').disabled=n<3||(cfg.wordMode==='bank'&&!cfg.cats.length)||(cfg.wordMode==='custom'&&!cfg.word.trim())||(cfg.impMode==='fixed'&&cfg.imp<1);
+}
+
+function makeRound(players){
+  const n=players.length;let word,hint='',cat='';
+  if(cfg.wordMode==='custom'){word=cfg.word.trim();hint=cfg.hint.trim();cat=cfg.customCat.trim()}
+  else{
+    let pool=cfg.cats.flatMap(c=>(BANK[c]||[]).map(p=>[p[0],p[1],c]));
+    const fresh=pool.filter(p=>!recent.includes(p[0]));if(fresh.length)pool=fresh;
+    const p=pool[rand(pool.length)];word=p[0];cat=p[2];hint=cfg.hintMode==='custom'&&cfg.hint.trim()?cfg.hint.trim():p[1];
+    recent=[word,...recent].slice(0,400);store.set('recent',recent);
+  }
+  if(!cfg.hintOn)hint='';
+  if(!cfg.catOn)cat='';
+  let k=cfg.impMode==='fixed'?cfg.imp:cfg.min+rand(cfg.max-cfg.min+1);
+  k=Math.max(0,Math.min(k,n-1));
+  const imps=new Set(shuffle([...Array(n).keys()]).slice(0,k));
+  const cards=players.map((p,i)=>imps.has(i)?{imp:true,hint,cat}:{imp:false,word,cat});
+  let starter=rand(n);
+  return {word,hint,cat,k,imps:[...imps].map(i=>players[i].nick),cards,starter:players[starter].nick};
+}
+
+function cardHTML(c){
+  if(!c)return '<div class="hid"><b>?</b>Brak karty</div>';
+  const ct=c.cat?`<div class="ct">Kategoria: <b>${esc(c.cat)}</b></div>`:'';
+  if(c.imp)return `<div>${ct}<div class="k">Twoja rola</div><div class="w wi">IMPOSTER</div>${c.hint?`<div class="h">Podpowiedź: <b>${esc(c.hint)}</b></div>`:'<div class="h">Bez podpowiedzi</div>'}<div class="s">Nie znasz słowa. Słuchaj i blefuj.</div></div>`;
+  const L=Math.max(...String(c.word).split(/\s+/).map(x=>x.length),1);const fs=Math.min(11,72/(L*.82)).toFixed(2);
+  return `<div>${ct}<div class="k">Tajne słowo</div><div class="w" style="font-size:clamp(16px,${fs}cqi,54px)">${esc(c.word)}</div><div class="s">Znajdź impostera, ale nie zdradź słowa.</div></div>`;
+}
+const HIDDEN='<div class="hid">Dotknij, aby odpakować kartę</div>';
+function bindCard(el,c){let open=false;const paint=()=>{el.className='card'+(open?(c&&c.imp?' imp':' civ'):'');el.innerHTML=open?cardHTML(c):HIDDEN};el.onclick=()=>{open=!open;paint();el.onreveal&&el.onreveal(open)};paint()}
+
+/* ---------- single phone ---------- */
+let round=null,passI=0;
+$('#goSingle').onclick=()=>{mode='single';$('#namesBox').hidden=false;$('#lobbyBox').hidden=true;$('#setupTitle').textContent='Ustawienia gry';$('#startBtn').textContent='Rozdaj karty';paintNames();validate();show('setup')};
+$('#startBtn').onclick=()=>{if(mode==='host')return hostStart();startSingle()};
+function startSingle(){round=makeRound(playerList());round.players=playerList();passI=0;showPass();show('pass')}
+function showPass(){
+  const p=round.players[passI];
+  $('#passCnt').textContent=`Gracz ${passI+1} z ${round.players.length}`;
+  $('#passWho').textContent=p.nick;
+  $('#passNext').disabled=true;
+  $('#passNext').textContent=passI===round.players.length-1?'Ukryj i zaczynamy':'Ukryj i podaj dalej';
+  const el=$('#passCard');el.onreveal=o=>{if(o)$('#passNext').disabled=false};bindCard(el,round.cards[passI]);
+}
+$('#passNext').onclick=()=>{passI++;if(passI<round.players.length)showPass();else toDisc()};
+function toDisc(){
+  $('#starter').textContent=round.starter;
+  $('#hostCardWrap').hidden=!(mode==='host'&&round.myCard);
+  if(mode==='host'&&round.myCard)bindCard($('#hostCard'),round.myCard);
+  resetClock();show('disc');
+}
+
+/* ---------- clock ---------- */
+let clk=null,left=0,total=0;
+function fmt(s){return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function paintClock(){$('#clock').textContent=fmt(left);$('#clock').classList.toggle('low',left<=10&&total>0);$('#barFill').style.width=total?(left/total*100)+'%':'0'}
+function resetClock(){stopClock();total=cfg.minutes*60;left=total;$('#clockWrap').hidden=!total;$('#clockBtn').hidden=$('#clockReset').hidden=!total;$('#clockBtn').textContent='Start czasu';paintClock()}
+function stopClock(){if(clk){clearInterval(clk);clk=null}}
+$('#clockBtn').onclick=()=>{if(clk){stopClock();$('#clockBtn').textContent='Wznów'}else{if(left<=0)return;clk=setInterval(()=>{left--;paintClock();if(left<=0){stopClock();$('#clockBtn').textContent='Koniec czasu'}},1000);$('#clockBtn').textContent='Pauza'}};
+$('#clockReset').onclick=resetClock;
+
+/* ---------- reveal ---------- */
+function paintReveal(r,isHostOrSingle){
+  $('#revImpK').textContent=r.imps.length===1?'Imposter':'Imposterzy';
+  $('#revImps').innerHTML=r.imps.length?r.imps.map(n=>`<span>${esc(n)}</span>`).join(''):'<span style="background:var(--sf2);color:var(--ink)">Nikt! Nie było impostera</span>';
+  $('#revWord').textContent=r.word;
+  $('#revHint').textContent=[r.cat?'Kategoria: '+r.cat:'',r.hint?'Podpowiedź impostera: '+r.hint:''].filter(Boolean).join(' · ');
+  $('#revActs').hidden=!isHostOrSingle;$('#revWait').hidden=isHostOrSingle;
+  show('reveal');
+}
+$('#revealBtn').onclick=()=>{stopClock();if(mode==='host'){hostState.phase='reveal';hostState.reveal={imps:round.imps,word:round.word,hint:round.hint,cat:round.cat};broadcast()}paintReveal(round,true)};
+$('#againBtn').onclick=()=>{if(mode==='host')hostStart();else startSingle()};
+$('#toSetup').onclick=()=>{if(mode==='host'){hostState={v:1,id:Date.now(),phase:'lobby'};broadcast();openHostSetup()}else show('setup')};
+
+/* ---------- multi-device (room) ---------- */
+let room=null,hostState=null,timer=null,myPeerCache=null;
+const enc=(o,k)=>{const s=unescape(encodeURIComponent(JSON.stringify(o)));let r='';for(let i=0;i<s.length;i++)r+=String.fromCharCode(s.charCodeAt(i)^k.charCodeAt(i%k.length));return btoa(r)};
+const dec=(b,k)=>{const s=atob(b);let r='';for(let i=0;i<s.length;i++)r+=String.fromCharCode(s.charCodeAt(i)^k.charCodeAt(i%k.length));return JSON.parse(decodeURIComponent(escape(r)))};
+const myPeer=()=>{if(myPeerCache)return myPeerCache;const p=room&&room.peers().find(x=>x.sameTab);return p?(myPeerCache=p.peer):null};
+const hostNickVal=()=>(cfg.hostNick||'').trim().slice(0,20)||'Host';
+
+function lobbyPlayers(){
+  if(!room)return[];
+  const seen={};const out=[];
+  if(cfg.hostPlays&&myPeer())out.push({peer:myPeer(),nick:hostNickVal()});
+  room.peers().forEach(p=>{
+    if(p.kind!=='viewer'||p.sameTab)return;
+    const pr=p.presence||{};if(pr.as!=='player')return;
+    out.push({peer:p.peer,nick:String(pr.nick||'Gracz').slice(0,20)||'Gracz'});
+  });
+  out.forEach(p=>{const n=p.nick;seen[n]=(seen[n]||0)+1;if(seen[n]>1)p.nick=n+' '+seen[n]});
+  return out;
+}
+function renderLobby(){
+  if(mode!=='host')return;
+  const ps=lobbyPlayers();
+  $('#lobbyCount').textContent='· '+ps.length;
+  $('#lobby').innerHTML=ps.length?ps.map(p=>`<li>${esc(p.nick)}${p.peer===myPeer()?'<span>Ty</span>':''}</li>`).join(''):'<li><span>Nikt jeszcze nie dołączył</span></li>';
+  $('#hostNick').parentElement.hidden=!cfg.hostPlays;
+  validate();
+}
+function broadcast(){if(room&&hostState)room.emit('state',hostState).catch(e=>{if(e&&e.code==='not_permitted'){$('#setupWarn').textContent='Tylko właściciel lub edytor tej strony może hostować grę.';stopHosting()}})}
+function openHostSetup(){$('#namesBox').hidden=true;$('#lobbyBox').hidden=false;$('#setupTitle').textContent='Hostujesz grę';$('#startBtn').textContent='Rozdaj karty wszystkim';renderLobby();show('setup')}
+$('#goHost').onclick=async()=>{
+  if(!room)return;mode='host';
+  room.presence({as:'host',nick:hostNickVal()}).catch(()=>{});
+  hostState={v:1,id:Date.now(),phase:'lobby'};
+  try{await room.emit('state',hostState)}catch(e){if(e&&e.code==='not_permitted'){mode='single';alertBox('Hostować może tylko właściciel lub edytor tej strony. Ty możesz dołączyć jako gracz.');return}}
+  clearInterval(timer);timer=setInterval(broadcast,4000);
+  openHostSetup();
+};
+function stopHosting(){clearInterval(timer);timer=null;if(room&&hostState){hostState={v:1,id:Date.now(),phase:'lobby'};broadcast()}hostState=null;if(room)room.presence({as:null,nick:null}).catch(()=>{});mode='single'}
+function hostStart(){
+  const players=lobbyPlayers();if(players.length<3){validate();return}
+  round=makeRound(players);round.players=players;
+  const cards={};players.forEach((p,i)=>{cards[p.peer]=enc(round.cards[i],p.peer)});
+  const mi=players.findIndex(p=>p.peer===myPeer());round.myCard=mi>=0?round.cards[mi]:null;
+  hostState={v:1,id:Date.now(),phase:'cards',starter:round.starter,cards};
+  broadcast();toDisc();
+}
+function alertBox(msg){const n=$('#roomNote');n.textContent=msg;n.style.color='var(--red)'}
+
+/* player side */
+let lastId=null;
+$('#goJoin').onclick=()=>{if(!room)return;mode='player';$('#nick').value=store.get('nick','');$('#joinForm').hidden=false;$('#joinWait').hidden=true;show('join');$('#nick').focus()};
+$('#joinForm').onsubmit=e=>{e.preventDefault();const n=$('#nick').value.trim().slice(0,20);if(!n)return;store.set('nick',n);
+  room.presence({as:'player',nick:n}).catch(()=>{});
+  $('#joinForm').hidden=true;$('#joinWait').hidden=false;$('#joinMsg').textContent='Jesteś w lobby, '+n;$('#joinSub2').textContent='Czekaj, aż host rozda karty.'};
+function leaveRoom(){if(room)room.presence({as:null,nick:null}).catch(()=>{});mode='single';lastId=null}
+function onState(m){
+  if(mode!=='player'||m.kind!=='viewer'||m.sameTab)return;
+  const d=m.data;if(!d||typeof d!=='object')return;
+  if($('#joinForm').hidden===false)return; // not joined yet
+  if(d.phase==='lobby'){if(current!=='join'){show('join')}$('#joinWait').hidden=false;$('#joinForm').hidden=true;$('#joinSub2').textContent='Czekaj, aż host rozda karty.';lastId=d.id;return}
+  if(d.phase==='cards'){
+    if(d.id===lastId&&current==='pcard')return;
+    const me=myPeer();const raw=d.cards&&me?d.cards[me]:null;
+    if(!raw){lastId=d.id;show('join');$('#joinSub2').textContent='Runda już trwa. Dołączysz w następnej.';return}
+    let c=null;try{c=dec(String(raw),me)}catch(e){}
+    if(!c||typeof c!=='object')return;
+    lastId=d.id;
+    bindCard($('#pCard'),{imp:!!c.imp,word:String(c.word||''),hint:String(c.hint||''),cat:String(c.cat||'')});
+    $('#pStarter').textContent=String(d.starter||'');
+    show('pcard');return;
+  }
+  if(d.phase==='reveal'&&d.reveal){
+    if(current==='reveal'&&lastId===d.id+'r')return;lastId=d.id+'r';
+    const r=d.reveal;paintReveal({imps:Array.isArray(r.imps)?r.imps.map(String):[],word:String(r.word||''),hint:String(r.hint||''),cat:String(r.cat||'')},false);
+  }
+}
+
+/* connect */
+const roomP=(window.claude&&typeof claude.use==='function')?claude.use('room'):Promise.resolve(null);
+roomP.then(r=>{
+  if(!r){$('#hostSub').textContent=$('#joinSub').textContent='Niedostępne w tym widoku';return}
+  room=r;
+  $('#goHost').disabled=$('#goJoin').disabled=false;
+  $('#hostSub').textContent='Ty ustawiasz grę, inni dołączają';
+  $('#joinSub').textContent='Host rozda Ci kartę';
+  room.on('state',onState,()=>{});
+  room.onPeers(ch=>{if(mode==='host'){renderLobby();if(ch.joined.length)broadcast()}},()=>{});
+}).catch(()=>{$('#hostSub').textContent=$('#joinSub').textContent='Niedostępne w tym widoku'});
+
+$('#catAll').onclick=()=>{cfg.cats=Object.keys(BANK);save();paintCats();validate()};
+$('#catNone').onclick=()=>{cfg.cats=[];save();paintCats();validate()};
+cfg.cats=cfg.cats.filter(c=>BANK[c]);
+['card-back','card-civ','card-imp','reveal'].forEach(n=>{const i=new Image();i.src='img/'+n+'.jpg'});
+paintSteps();paintCats();paintNames();paintMode();
+}
+</script>
+</body>
+</html>
