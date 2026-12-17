@@ -561,12 +561,13 @@ waMsg:'🎄 Play “Who’s the imposter?” with us 🎭\nRoom code: {c}\nJoin 
 /* ---------- storage & config ---------- */
 const store={get(k,d){try{const v=localStorage.getItem('imp_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('imp_'+k,JSON.stringify(v))}catch(e){}}};
 const navLang=(navigator.language||'').toLowerCase().startsWith('pl')?'pl':'en';
-const DEF={lang:navLang,names:null,impMode:'fixed',imp:1,min:1,max:2,cats:{},wordMode:'bank',word:'',hintOn:true,catOn:false,customCat:'',hintMode:'bank',hint:'',minutes:3,hostPlays:true,hostNick:''};
+const DEF={lang:navLang,names:null,impMode:'fixed',imp:1,min:1,max:2,cats:{},wordMode:'bank',word:'',hintOn:true,catOn:true,customCat:'',hintMode:'bank',hint:'',minutes:3,hostPlays:true,hostNick:''};
 let cfg=Object.assign({},DEF,store.get('cfg3',{}));
 if(!cfg.names)cfg.names=cfg.lang==='pl'?['Ania','Bartek','Celina','Darek']:['Anna','Ben','Chloe','David'];
 if(!cfg.cats||Array.isArray(cfg.cats))cfg.cats={};
 ['pl','en'].forEach(l=>{if(!Array.isArray(cfg.cats[l]))cfg.cats[l]=Object.keys(BANKS[l]);cfg.cats[l]=cfg.cats[l].filter(c=>BANKS[l][c])});
 const save=()=>store.set('cfg3',cfg);
+if(!store.get('catDefV1',false)){cfg.catOn=true;store.set('catDefV1',true);save()}
 const L=()=>cfg.lang;
 const t=(k,v)=>{let s=(T[L()]&&T[L()][k])??T.pl[k]??k;if(v)for(const x in v)s=s.split('{'+x+'}').join(v[x]);return s};
 const BANK=()=>BANKS[L()];
