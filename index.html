@@ -299,6 +299,22 @@ input[type=text]{min-height:44px}
 .card .s{font-size:clamp(12px,4.6cqi,19px);margin:0;max-width:92%;opacity:.92}
 .card .hid{position:absolute;left:50%;bottom:15.5%;transform:translateX(-50%);white-space:nowrap;margin:0;font-size:clamp(12px,4.4cqi,18px);padding:1.8cqi 5cqi}
 
+/* ---- winner choice ---- */
+.win{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:6px}
+.win button{min-height:52px;font-size:14px;padding:4px 6px;line-height:1.2}
+/* ---- card shine ---- */
+.card{overflow:hidden;isolation:isolate}
+.card>div{position:relative;z-index:2}
+.card .hid{z-index:2}
+.card::after{content:"";position:absolute;inset:-30% -60%;z-index:1;pointer-events:none;background:linear-gradient(110deg,transparent 42%,rgba(255,240,200,.10) 46%,rgba(255,255,255,.38) 50%,rgba(255,240,200,.10) 54%,transparent 58%);transform:translateX(-48%);animation:sheenLoop 6s ease-in-out 1.5s infinite}
+.card.civ::after,.card.imp::after{animation:sheen 1.1s ease-in-out .1s 1 both}
+.card.civ,.card.imp{animation:cardGlow 1.4s ease-out 1}
+.card.civ>div:not(.hid),.card.imp>div:not(.hid){animation:cardPop .45s cubic-bezier(.2,.8,.2,1) 1}
+@keyframes sheen{from{transform:translateX(-48%)}to{transform:translateX(48%)}}
+@keyframes sheenLoop{0%{transform:translateX(-48%)}22%,100%{transform:translateX(48%)}}
+@keyframes cardGlow{0%{box-shadow:0 0 0 0 #f2c14ecc,0 10px 30px #0005}100%{box-shadow:0 0 0 16px #f2c14e00,0 10px 30px #0005}}
+@keyframes cardPop{from{transform:scale(.94);opacity:0}to{transform:none;opacity:1}}
+
 </style>
 </head>
 <body>
@@ -427,7 +443,7 @@ input[type=text]{min-height:44px}
       <div class="row" style="flex-wrap:nowrap"><button style="flex:1" id="clockBtn"></button><button class="ghost" style="flex:1" id="clockReset" data-t="reset"></button></div>
       <button class="pri" id="revealBtn" data-t="revealBtn"></button>
     </div>
-    <h3 class="rulesh" data-t="rulesT"></h3><ol class="rules"><li data-t="r1"></li><li data-t="r2"></li><li data-t="r3"></li><li data-t="r4"></li><li data-t="r5"></li></ol>
+    <h3 class="rulesh" data-t="rulesT"></h3><ol class="rules"><li data-t="r1"></li><li data-t="r2"></li><li data-t="r3"></li><li data-t="r4"></li><li data-t="r5"></li><li data-t="r6"></li></ol>
   </div>
 </section>
 
@@ -442,7 +458,7 @@ input[type=text]{min-height:44px}
     <div class="k" id="revHint"></div>
     <div id="winBox" hidden>
       <div class="k" data-t="whoWon"></div>
-      <div class="row win"><button type="button" id="winImp" data-t="winImp"></button><button type="button" id="winPl" data-t="winPl"></button></div>
+      <div class="win"><button type="button" id="winPl" data-t="winPl"></button><button type="button" id="winImp" data-t="winImp"></button><button type="button" id="winGuess" data-t="winGuess"></button></div>
       <p class="note" data-t="pointsRule" style="margin-top:6px"></p>
     </div>
     <div id="revScoresWrap" hidden><div class="k" data-t="scoresT"></div><ol class="scores" id="revScores"></ol></div>
@@ -482,7 +498,7 @@ input[type=text]{min-height:44px}
     <div class="big starter" id="pStarter"></div>
     <div id="pTimer" hidden><div class="k" data-t="timerHead"></div><div class="clock" id="pClock">0:00</div><div class="bar"><i id="pBar"></i></div><div class="note" id="pTimerState" style="margin:-8px 0 12px"></div></div>
     <p class="note" data-t="pcardNote"></p>
-    <h3 class="rulesh" data-t="rulesT"></h3><ol class="rules"><li data-t="r1"></li><li data-t="r2"></li><li data-t="r3"></li><li data-t="r4"></li><li data-t="r5"></li></ol>
+    <h3 class="rulesh" data-t="rulesT"></h3><ol class="rules"><li data-t="r1"></li><li data-t="r2"></li><li data-t="r3"></li><li data-t="r4"></li><li data-t="r5"></li><li data-t="r6"></li></ol>
   </div>
 </section>
 
@@ -531,11 +547,11 @@ wPlayers:'Potrzeba co najmniej 3 graczy.',wImp:'Ustaw co najmniej 1 impostera al
 passT:'Rozdawanie',passCnt:'Gracz {i} z {n}',passNext:'Ukryj i podaj dalej',passLast:'Ukryj i zaczynamy',
 cardHidden:'Dotknij, aby odpakować kartę',role:'Twoja rola',hint:'Podpowiedź',noHint:'Bez podpowiedzi',impSub:'Nie znasz słowa. Słuchaj i blefuj.',secret:'Tajne słowo',civSub:'Znajdź impostera, ale nie zdradź słowa.',category:'Kategoria',noCard:'Brak karty',
 discT:'Dyskusja',starts:'Pierwsze skojarzenie mówi',startTimer:'Start czasu',pause:'Pauza',resume:'Wznów',timeUp:'Koniec czasu',reset:'Od nowa',revealBtn:'Pokaż imposterów',discInfo:'Karty dostało {n} graczy.',
-rulesT:'Jak grać',r1:'Po kolei każdy mówi jedno słowo kojarzące się z tajnym słowem.',r2:'Imposter nie zna słowa, więc musi zgadywać i blefować.',r3:'Po 1–2 rundach skojarzeń jest runda dyskusji: rozmawiacie, kto jest kim, a każdy może wyjaśnić swoje słowa. Do tego służy licznik czasu. Host może go włączyć, ale nie musi.',r4:'Na koniec głosujecie, kto jest imposterem.',r5:'Złapany imposter może jeszcze wygrać, jeśli zgadnie tajne słowo.',timerHead:'Czas na dyskusję',timerPaused:'Pauza',
+rulesT:'Jak grać',r1:'Po kolei każdy mówi jedno słowo kojarzące się z tajnym słowem.',r2:'Imposter nie zna słowa, więc musi zgadywać i blefować.',r3:'Po 1–2 rundach skojarzeń jest runda dyskusji: rozmawiacie, kto jest kim, a każdy może wyjaśnić swoje słowa. Do tego służy licznik czasu. Host może go włączyć, ale nie musi.',r4:'Na koniec głosujecie, kto jest imposterem.',r5:'Złapany imposter ma jedną próbę odgadnięcia tajnego słowa. Jeśli trafi, i tak zdobywa punkt.',r6:'Punktacja: imposter niezłapany +2 · złapany, ale zgadł słowo +1 · gracze, którzy złapali impostera (a on nie zgadł) +1 każdy.',timerHead:'Czas na dyskusję',timerPaused:'Pauza',
 revT:'Odkrycie',revAlt:'Imposter złapany: przyjaciele wskazują na niego palcami i się śmieją',imp1:'Imposter',impN:'Imposterzy',nobody:'Nikt! Nie było impostera',hintOf:'Podpowiedź impostera: {h}',catOf:'Kategoria: {c}',again:'Nowa runda',change:'Zmień ustawienia',waitHost:'Czekaj, aż host zacznie nową rundę.',
 joinT:'Dołącz do gry',nickT:'Twój nick',nickPh:'np. Kasia',joinBtn:'Dołącz',connecting:'Łączenie…',notFound:'Nie znaleziono pokoju {c}. Sprawdź kod i czy host ma otwartą grę.',netErr:'Problem z połączeniem. Spróbuj ponownie.',
 inLobby:'Jesteś w lobby, {n}!',waitDeal:'Czekaj, aż host rozda karty.',roundOn:'Runda już trwa. Dołączysz w następnej.',hostLeft:'Połączenie z hostem zostało przerwane.',kicked:'Host usunął Cię z gry.',retry:'Połącz ponownie',pcardT:'Twoja karta',pcardNote:'Dotknij karty, aby ją odkryć lub schować. Host zdecyduje, kiedy pokazać imposterów.',
-dealtTo:'w grze',shareWa:'WhatsApp',shareMore:'Udostępnij',copyCode:'Kopiuj kod',qrBig:'QR na cały ekran',logT:'Dziennik gry',scoresT:'Wyniki',resetScores:'Wyzeruj wyniki',resetSure:'Na pewno? Dotknij ponownie',show:'Pokaż kartę',hide:'Schowaj kartę',autoHide:'Karta sama się schowa po 10 sekundach albo gdy wyjdziesz z aplikacji.',whoWon:'Kto wygrał tę rundę?',winImp:'🎭 Imposter',winPl:'👥 Gracze',pointsRule:'Wygrywają gracze: +1 dla każdego · Wygrywa imposter: +2',invite:'Zaproś kogoś',scanHint:'Zeskanuj aparatem telefonu albo wyślij link.',close:'Zamknij',round:'runda {n}',
+dealtTo:'w grze',shareWa:'WhatsApp',shareMore:'Udostępnij',copyCode:'Kopiuj kod',qrBig:'QR na cały ekran',logT:'Dziennik gry',scoresT:'Wyniki',resetScores:'Wyzeruj wyniki',resetSure:'Na pewno? Dotknij ponownie',show:'Pokaż kartę',hide:'Schowaj kartę',autoHide:'Karta sama się schowa po 10 sekundach albo gdy wyjdziesz z aplikacji.',whoWon:'Kto wygrał tę rundę?',winImp:'🎭 Niezłapany',winPl:'👥 Złapany',winGuess:'🎯 Zgadł słowo',pointsRule:'Złapany: gracze +1 każdy · Niezłapany: imposter +2 · Złapany, ale zgadł słowo: imposter +1',logWinGuess:'Runda {r}: imposter złapany, ale zgadł słowo ({n})',invite:'Zaproś kogoś',scanHint:'Zeskanuj aparatem telefonu albo wyślij link.',close:'Zamknij',round:'runda {n}',
 waMsg:'🎄 Zagraj z nami w „Kto jest imposterem?” 🎭\nKod pokoju: {c}\nDołącz tutaj: {u}',logRoom:'Pokój {c} otwarty',logJoin:'{n} dołącza',logBack:'{n} wraca do gry',logLeft:'{n} wychodzi',logKick:'Usunięto: {n}',logDeal:'Runda {r} rozdana · graczy: {p}',logReveal:'Runda {r}: odkrycie imposterów',logWinImp:'Runda {r}: wygrywa imposter ({n})',logWinPl:'Runda {r}: wygrywają gracze',logReset:'Wyniki wyzerowane',toastJoin:'{n} dołącza!',showAll:'Pokaż też nieobecnych',scoreKey:'Wyniki zapisane dla pokoju {c}. Gracze z tym samym imieniem dostają swoje punkty z powrotem.',scoreKeySingle:'Wyniki zapisane na tym telefonie dla tych imion.',newRoom:'Nowy kod pokoju',langNext:'Nowy język słów działa od następnej rundy.',langHost:'Słowa przychodzą w języku hosta.',hostLang:'Słowa w tej grze są w języku hosta: {l}.',toastLeft:'{n} wychodzi'},
 en:{title:'Who’s the imposter? · Osjaków 2026',h1:'Who’s the <em>imposter?</em>',intro:'Christmas edition. Everyone knows the secret word, except one person. Give clues, bluff and vote.',heroAlt:'A winter village at night: a group of friends in festive hats, and in the middle a masked imposter in a red hood',
 mSingle:'One phone',mSingleSub:'Pass the device around the table',mHost:'Host a game',mHostSub:'You set it up, others join with a code',mJoin:'Join a game',mJoinSub:'Enter the room code from the host',homeNote:'Playing on several phones works best when everyone is on the same Wi-Fi. Connections are encrypted and the game stores nothing.',
@@ -550,11 +566,11 @@ wPlayers:'You need at least 3 players.',wImp:'Set at least 1 imposter, or choose
 passT:'Dealing',passCnt:'Player {i} of {n}',passNext:'Hide and pass it on',passLast:'Hide and let’s start',
 cardHidden:'Tap to unwrap your card',role:'Your role',hint:'Hint',noHint:'No hint',impSub:'You don’t know the word. Listen and bluff.',secret:'Secret word',civSub:'Find the imposter, but don’t give the word away.',category:'Category',noCard:'No card',
 discT:'Discussion',starts:'The first clue comes from',startTimer:'Start timer',pause:'Pause',resume:'Resume',timeUp:'Time’s up',reset:'Restart',revealBtn:'Reveal the imposters',discInfo:'{n} players got cards.',
-rulesT:'How to play',r1:'Take turns saying one word linked to the secret word.',r2:'The imposter doesn’t know the word, so they have to guess and bluff.',r3:'After 1–2 rounds of clues comes a discussion round: talk about who is who, and everyone gets to explain their words. That’s what the timer is for. The host can start it, but doesn’t have to.',r4:'Finally, vote on who the imposter is.',r5:'A caught imposter can still win by guessing the secret word.',timerHead:'Discussion time',timerPaused:'Paused',
+rulesT:'How to play',r1:'Take turns saying one word linked to the secret word.',r2:'The imposter doesn’t know the word, so they have to guess and bluff.',r3:'After 1–2 rounds of clues comes a discussion round: talk about who is who, and everyone gets to explain their words. That’s what the timer is for. The host can start it, but doesn’t have to.',r4:'Finally, vote on who the imposter is.',r5:'A caught imposter gets one try to guess the secret word. If they get it right, they still score a point.',r6:'Scoring: imposter not caught +2 · caught but guessed the word +1 · players who caught the imposter (and they didn\u2019t guess) +1 each.',timerHead:'Discussion time',timerPaused:'Paused',
 revT:'The reveal',revAlt:'The imposter is caught: friends point and laugh while the mask slips off',imp1:'Imposter',impN:'Imposters',nobody:'Nobody! There was no imposter',hintOf:'Imposter’s hint: {h}',catOf:'Category: {c}',again:'New round',change:'Change settings',waitHost:'Wait for the host to start a new round.',
 joinT:'Join a game',nickT:'Your nickname',nickPh:'e.g. Kate',joinBtn:'Join',connecting:'Connecting…',notFound:'Room {c} not found. Check the code and that the host has the game open.',netErr:'Connection problem. Please try again.',
 inLobby:'You’re in the lobby, {n}!',waitDeal:'Wait for the host to deal the cards.',roundOn:'A round is already going. You’ll join the next one.',hostLeft:'The connection to the host was lost.',kicked:'The host removed you from the game.',retry:'Reconnect',pcardT:'Your card',pcardNote:'Tap the card to show or hide it. The host decides when to reveal the imposters.',
-dealtTo:'playing',shareWa:'WhatsApp',shareMore:'Share',copyCode:'Copy code',qrBig:'Full-screen QR',logT:'Game log',scoresT:'Scoreboard',resetScores:'Reset scores',resetSure:'Sure? Tap again',show:'Show card',hide:'Hide card',autoHide:'The card hides itself after 10 seconds or when you leave the app.',whoWon:'Who won this round?',winImp:'🎭 Imposter',winPl:'👥 Players',pointsRule:'Players win: +1 each · Imposter wins: +2',invite:'Invite someone',scanHint:'Scan with a phone camera, or send the link.',close:'Close',round:'round {n}',
+dealtTo:'playing',shareWa:'WhatsApp',shareMore:'Share',copyCode:'Copy code',qrBig:'Full-screen QR',logT:'Game log',scoresT:'Scoreboard',resetScores:'Reset scores',resetSure:'Sure? Tap again',show:'Show card',hide:'Hide card',autoHide:'The card hides itself after 10 seconds or when you leave the app.',whoWon:'Who won this round?',winImp:'🎭 Not caught',winPl:'👥 Caught',winGuess:'🎯 Guessed the word',pointsRule:'Caught: players +1 each · Not caught: imposter +2 · Caught but guessed the word: imposter +1',logWinGuess:'Round {r}: imposter caught but guessed the word ({n})',invite:'Invite someone',scanHint:'Scan with a phone camera, or send the link.',close:'Close',round:'round {n}',
 waMsg:'🎄 Play “Who’s the imposter?” with us 🎭\nRoom code: {c}\nJoin here: {u}',logRoom:'Room {c} opened',logJoin:'{n} joined',logBack:'{n} is back',logLeft:'{n} left',logKick:'Removed: {n}',logDeal:'Round {r} dealt · players: {p}',logReveal:'Round {r}: imposters revealed',logWinImp:'Round {r}: the imposter wins ({n})',logWinPl:'Round {r}: the players win',logReset:'Scores reset',toastJoin:'{n} joined!',showAll:'Show absent players too',scoreKey:'Scores are saved for room {c}. Players who use the same name get their points back.',scoreKeySingle:'Scores are saved on this phone for these names.',newRoom:'New room code',langNext:'The new word language applies from the next round.',langHost:'Words come in the host\u2019s language.',hostLang:'Words in this game are in the host\u2019s language: {l}.',toastLeft:'{n} left'}
 };
 
@@ -567,6 +583,7 @@ if(!cfg.names)cfg.names=cfg.lang==='pl'?['Ania','Bartek','Celina','Darek']:['Ann
 if(!cfg.cats||Array.isArray(cfg.cats))cfg.cats={};
 ['pl','en'].forEach(l=>{if(!Array.isArray(cfg.cats[l]))cfg.cats[l]=Object.keys(BANKS[l]);cfg.cats[l]=cfg.cats[l].filter(c=>BANKS[l][c])});
 const save=()=>store.set('cfg3',cfg);
+if(!store.get('catsAddV2',false)){const NEW={pl:['Sci-fi i fantasy','Matematyka','Programowanie i IT','Fizyka i astrofizyka','Szachy, go i łamigłówki','Kryptografia i cyberbezpieczeństwo'],en:['Sci-fi and Fantasy','Maths','Programming and IT','Physics and Astrophysics','Chess, Go and Puzzles','Cryptography and Cybersecurity']};['pl','en'].forEach(l=>NEW[l].forEach(c=>{if(BANKS[l][c]&&!cfg.cats[l].includes(c))cfg.cats[l].push(c)}));store.set('catsAddV2',true);save()}
 if(!store.get('catDefV1',false)){cfg.catOn=true;store.set('catDefV1',true);save()}
 const L=()=>cfg.lang;
 const t=(k,v)=>{let s=(T[L()]&&T[L()][k])??T.pl[k]??k;if(v)for(const x in v)s=s.split('{'+x+'}').join(v[x]);return s};
@@ -862,19 +879,19 @@ const normName=n=>String(n).normalize('NFC').trim().replace(/\s+/g,' ').toLowerC
 const pidOf=p=>'n:'+normName(p.baseNick||p.nick);
 function recordRound(){const ids=round.players.map(pidOf);round.players.forEach((p,i)=>match.names[ids[i]]=p.baseNick||p.nick);match.rounds.push({n:match.rounds.length+1,ids,imps:round.players.map((p,i)=>round.imps.includes(p.nick)?ids[i]:null).filter(Boolean),winner:null});match.rounds=match.rounds.slice(-200);saveMatch();paintScores()}
 function present(){return playerList().map(p=>({id:pidOf(p),nick:p.nick}))}
-function scoreTable(){const pts={};match.rounds.forEach(r=>{if(r.winner==='imp')r.imps.forEach(id=>pts[id]=(pts[id]||0)+2);if(r.winner==='pl')r.ids.filter(id=>!r.imps.includes(id)).forEach(id=>pts[id]=(pts[id]||0)+1)});
+function scoreTable(){const pts={};match.rounds.forEach(r=>{if(r.winner==='imp')r.imps.forEach(id=>pts[id]=(pts[id]||0)+2);if(r.winner==='pl')r.ids.filter(id=>!r.imps.includes(id)).forEach(id=>pts[id]=(pts[id]||0)+1);if(r.winner==='guess')r.imps.forEach(id=>pts[id]=(pts[id]||0)+1)});
   const here=present();let rows=here.map(p=>[p.nick,pts[p.id]||0,1]);
   if(showAll){const ids=new Set(here.map(p=>p.id));Object.keys(match.names).forEach(id=>{if(!ids.has(id))rows.push([match.names[id],pts[id]||0,0])})}
   return rows.sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]))}
 function scoresHTML(tbl){if(!tbl.length)return '';const mx=Math.max(1,...tbl.map(x=>x[1]));let rank=0,prev=null;return tbl.map(([n,p,here],i)=>{if(p!==prev){rank=i+1;prev=p}return `<li class="${rank===1&&p>0?'top':''}${here===0?' away':''}"><span class="rk">${rank===1&&p>0?'🏆':rank+'.'}</span><span><span class="pl"><span class="av">${av(n)}</span>${esc(n)}</span><div class="bar2" style="width:${Math.max(3,Math.round(p/mx*100))}%"></div></span><b>${p}</b></li>`}).join('')}
 function paintScores(){const any=match.rounds.some(r=>r.winner);$('#scoreBox').hidden=!any;$('#showAll').setAttribute('aria-pressed',showAll);$('#scoreKey').textContent=mode==='host'&&roomCode?t('scoreKey',{c:roomCode}):t('scoreKeySingle');$('#scores').innerHTML=scoresHTML(scoreTable());$('#roundNo').textContent=match.rounds.length?'· '+t('round',{n:match.rounds.length}):''}
-function paintWin(){const r=match.rounds[match.rounds.length-1];$('#winImp').setAttribute('aria-pressed',!!r&&r.winner==='imp');$('#winPl').setAttribute('aria-pressed',!!r&&r.winner==='pl');$('#revScoresWrap').hidden=!match.rounds.some(x=>x.winner);$('#revScores').innerHTML=scoresHTML(scoreTable())}
-function setWinner(w){const r=match.rounds[match.rounds.length-1];if(!r)return;r.winner=r.winner===w?null:w;saveMatch();paintWin();paintScores();if(r.winner){log(t(r.winner==='imp'?'logWinImp':'logWinPl',{r:r.n,n:(round&&round.imps.join(', '))||''}));burst()}sendScores()}
+function paintWin(){const r=match.rounds[match.rounds.length-1];$('#winImp').setAttribute('aria-pressed',!!r&&r.winner==='imp');$('#winPl').setAttribute('aria-pressed',!!r&&r.winner==='pl');$('#winGuess').setAttribute('aria-pressed',!!r&&r.winner==='guess');$('#revScoresWrap').hidden=!match.rounds.some(x=>x.winner);$('#revScores').innerHTML=scoresHTML(scoreTable())}
+function setWinner(w){const r=match.rounds[match.rounds.length-1];if(!r)return;r.winner=r.winner===w?null:w;saveMatch();paintWin();paintScores();if(r.winner){log(t(r.winner==='imp'?'logWinImp':r.winner==='guess'?'logWinGuess':'logWinPl',{r:r.n,n:(round&&round.imps.join(', '))||''}));burst()}sendScores()}
 function sendScores(){if(mode==='host')sendAll({t:'score',table:scoreTable().filter(r=>r[2]).map(r=>[r[0],r[1]])})}
 $('#showAll').onclick=()=>{showAll=!showAll;paintScores()};
 $('#newRoom').onclick=()=>{const b=$('#newRoom');if(!b._arm){b._arm=setTimeout(()=>{b._arm=null;b.textContent=t('newRoom')},3000);b.textContent=t('resetSure');return}clearTimeout(b._arm);b._arm=null;b.textContent=t('newRoom');
   const old=peer;peer=null;sendAll({t:'bye'});setTimeout(()=>{try{old&&old.destroy()}catch(e){}},200);conns=new Map();hostRound=null;banned=new Set();store.set('lastRoom',null);roomCode='';loadMatch('match_pending');renderLobby();setTimeout(()=>startRoom(0),400)};
-$('#winImp').onclick=()=>setWinner('imp');$('#winPl').onclick=()=>setWinner('pl');
+$('#winImp').onclick=()=>setWinner('imp');$('#winGuess').onclick=()=>setWinner('guess');$('#winPl').onclick=()=>setWinner('pl');
 let resetArm=null;$('#resetScores').onclick=()=>{const b=$('#resetScores');if(!resetArm){b.textContent=t('resetSure');resetArm=setTimeout(()=>{resetArm=null;b.textContent=t('resetScores')},3000);return}clearTimeout(resetArm);resetArm=null;b.textContent=t('resetScores');match={v:3,rounds:[],names:{}};saveMatch();paintScores();paintWin();log(t('logReset'));sendScores()};
 let shareCode='';
 const waText=c=>t('waMsg',{c,u:joinUrl(c)});

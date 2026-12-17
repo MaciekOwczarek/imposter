@@ -6,10 +6,10 @@ Christmas party game in Polish and English (PL / EN switch).
 - **Jeden telefon / One phone:** urządzenie wędruje z rąk do rąk.
 - **Hostuj / Dołącz (Host / Join):** każdy gra na swoim telefonie. Host pokazuje kod pokoju i QR, gracze otwierają link i wpisują nick.
 - **Lobby i dziennik:** host widzi, kto dołącza i wychodzi (powiadomienia + dziennik gry), może usunąć gracza.
-- **Wyniki:** po każdej rundzie host zaznacza, kto wygrał (gracze +1 każdy, imposter +2). Tabela wyników jest u wszystkich.
+- **Wyniki:** po każdej rundzie host zaznacza wynik: złapany (gracze +1 każdy), niezłapany (imposter +2) albo złapany, ale zgadł słowo (imposter +1). Tabela wyników jest u wszystkich.
 - **Karta:** przycisk Pokaż/Schowaj, karta chowa się sama po 10 s lub po wyjściu z aplikacji.
 - **Udostępnianie:** WhatsApp, menu udostępniania telefonu, kopiuj kod/link, kod QR na cały ekran (także u graczy: „Zaproś kogoś”).
-- 1318 haseł PL i 1493 haseł EN w 31 kategoriach, z podpowiedziami dla impostera.
+- 1575 haseł PL i 1751 haseł EN w 37 kategoriach (w tym sci-fi, matematyka, programowanie, fizyka, szachy i go, kryptografia), z podpowiedziami dla impostera.
 
 ## Publikacja na GitHub Pages
 1. Na github.com utwórz nowe **publiczne** repozytorium, np. `imposter`.
